@@ -384,16 +384,16 @@ export default function FeeDiscountView({
         </div>
 
         {/* Breadcrumb matching screenshot: 👛 Fees Collection / Fee Discount */}
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
           <span className="text-sm">👛</span>
           <button
             onClick={() => onNavigate?.('collect-fee')}
-            className="hover:text-[#80229a] transition cursor-pointer"
+            className="hover:text-[#fe4f29] transition cursor-pointer"
           >
             Fees Collection
           </button>
-          <ChevronRight className="h-3 w-3 text-slate-400" />
-          <span className="text-[#80229a] font-semibold">Fee Discount</span>
+          <ChevronRight className="h-3 w-3 text-slate-600" />
+          <span className="text-[#fe4f29] font-semibold">Fee Discount</span>
         </div>
       </div>
 
@@ -412,7 +412,7 @@ export default function FeeDiscountView({
               <button
                 type="button"
                 onClick={resetForm}
-                className="text-[11px] text-[#80229a] hover:underline flex items-center gap-1"
+                className="text-[11px] text-[#fe4f29] hover:underline flex items-center gap-1"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>Cancel Edit</span>
@@ -430,7 +430,7 @@ export default function FeeDiscountView({
                 value={feeType}
                 onChange={(e) => setFeeType(e.target.value)}
                 required
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
               >
                 <option value="">select</option>
                 {FEES_TYPES.map((t) => (
@@ -452,7 +452,7 @@ export default function FeeDiscountView({
                 placeholder="Enter discount name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition"
               />
             </div>
 
@@ -465,7 +465,7 @@ export default function FeeDiscountView({
                 value={discountType}
                 onChange={(e) => setDiscountType(e.target.value)}
                 required
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
               >
                 <option value="">Select</option>
                 {DISCOUNT_TYPES.map((d) => (
@@ -489,7 +489,7 @@ export default function FeeDiscountView({
                 placeholder="Enter amount"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition"
               />
             </div>
 
@@ -503,7 +503,7 @@ export default function FeeDiscountView({
                 placeholder=""
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition resize-y"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition resize-y"
               />
             </div>
 
@@ -512,7 +512,7 @@ export default function FeeDiscountView({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
+                className="px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
               >
                 {isSubmitting ? 'Saving...' : 'Save'}
               </button>
@@ -534,7 +534,7 @@ export default function FeeDiscountView({
             {/* Purple "Waived Off Reasons" Button matching screenshot */}
             <button
               onClick={() => setShowReasonsModal(true)}
-              className="px-4 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center justify-center gap-1.5"
+              className="px-4 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center justify-center gap-1.5"
             >
               <span>Waived Off Reasons</span>
             </button>
@@ -544,7 +544,7 @@ export default function FeeDiscountView({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             {/* Export Icons & Column Visibility */}
             <div className="flex items-center gap-2 flex-wrap">
-              <div className="flex items-center bg-[#80229a] text-white rounded-lg p-0.5 shadow-sm">
+              <div className="flex items-center bg-[#fe4f29] text-white rounded-lg p-0.5 shadow-sm">
                 <button
                   onClick={handleCopy}
                   title="Copy Table"
@@ -572,7 +572,7 @@ export default function FeeDiscountView({
               <div className="relative">
                 <button
                   onClick={() => setShowColumnDropdown(!showColumnDropdown)}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-[#80229a] text-white text-xs font-semibold rounded-lg hover:bg-[#68167f] transition shadow-sm"
+                  className="flex items-center gap-1 px-3 py-1.5 bg-[#fe4f29] text-white text-xs font-semibold rounded-lg hover:bg-[#e03e22] transition shadow-sm"
                 >
                   <span>Column visibility</span>
                   <span className="text-[10px]">▼</span>
@@ -580,29 +580,29 @@ export default function FeeDiscountView({
 
                 {showColumnDropdown && (
                   <div className="absolute left-0 mt-1 w-44 bg-white border border-slate-200 rounded-xl shadow-xl z-20 py-2 text-xs">
-                    <label className="flex items-center px-3 py-1.5 hover:bg-purple-50 cursor-pointer">
+                    <label className="flex items-center px-3 py-1.5 hover:bg-[#fff1ed] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={visibleColumns.feeType}
                         onChange={(e) =>
                           setVisibleColumns({ ...visibleColumns, feeType: e.target.checked })
                         }
-                        className="rounded text-[#80229a] mr-2"
+                        className="rounded text-[#fe4f29] mr-2"
                       />
                       <span>Fee Type</span>
                     </label>
-                    <label className="flex items-center px-3 py-1.5 hover:bg-purple-50 cursor-pointer">
+                    <label className="flex items-center px-3 py-1.5 hover:bg-[#fff1ed] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={visibleColumns.name}
                         onChange={(e) =>
                           setVisibleColumns({ ...visibleColumns, name: e.target.checked })
                         }
-                        className="rounded text-[#80229a] mr-2"
+                        className="rounded text-[#fe4f29] mr-2"
                       />
                       <span>Name</span>
                     </label>
-                    <label className="flex items-center px-3 py-1.5 hover:bg-purple-50 cursor-pointer">
+                    <label className="flex items-center px-3 py-1.5 hover:bg-[#fff1ed] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={visibleColumns.discountType}
@@ -612,18 +612,18 @@ export default function FeeDiscountView({
                             discountType: e.target.checked,
                           })
                         }
-                        className="rounded text-[#80229a] mr-2"
+                        className="rounded text-[#fe4f29] mr-2"
                       />
                       <span>Discount Type</span>
                     </label>
-                    <label className="flex items-center px-3 py-1.5 hover:bg-purple-50 cursor-pointer">
+                    <label className="flex items-center px-3 py-1.5 hover:bg-[#fff1ed] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={visibleColumns.amount}
                         onChange={(e) =>
                           setVisibleColumns({ ...visibleColumns, amount: e.target.checked })
                         }
-                        className="rounded text-[#80229a] mr-2"
+                        className="rounded text-[#fe4f29] mr-2"
                       />
                       <span>Amount</span>
                     </label>
@@ -634,7 +634,7 @@ export default function FeeDiscountView({
 
             {/* Search Input matching screenshot */}
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-500 font-medium">Search:</span>
+              <span className="text-xs text-slate-600 font-medium">Search:</span>
               <input
                 type="text"
                 placeholder=""
@@ -643,7 +643,7 @@ export default function FeeDiscountView({
                   setTableSearch(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] w-48 sm:w-56"
+                className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] w-48 sm:w-56"
               />
             </div>
           </div>
@@ -659,11 +659,11 @@ export default function FeeDiscountView({
                         setSortField('feeType');
                         setSortAsc(!sortAsc);
                       }}
-                      className="py-3 px-3 cursor-pointer hover:text-[#80229a] transition"
+                      className="py-3 px-3 cursor-pointer hover:text-[#fe4f29] transition"
                     >
                       <div className="flex items-center gap-1">
                         <span>FEE TYPE</span>
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -673,11 +673,11 @@ export default function FeeDiscountView({
                         setSortField('name');
                         setSortAsc(!sortAsc);
                       }}
-                      className="py-3 px-3 cursor-pointer hover:text-[#80229a] transition"
+                      className="py-3 px-3 cursor-pointer hover:text-[#fe4f29] transition"
                     >
                       <div className="flex items-center gap-1">
                         <span>NAME</span>
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -693,14 +693,14 @@ export default function FeeDiscountView({
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 {loading ? (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-slate-400">
-                      <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#80229a] border-t-transparent mb-2"></div>
+                    <td colSpan={5} className="py-8 text-center text-slate-600">
+                      <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#fe4f29] border-t-transparent mb-2"></div>
                       <div>Loading fee discounts...</div>
                     </td>
                   </tr>
                 ) : paginated.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-slate-400 font-medium">
+                    <td colSpan={5} className="py-8 text-center text-slate-600 font-medium">
                       No data available in table
                     </td>
                   </tr>
@@ -708,8 +708,8 @@ export default function FeeDiscountView({
                   paginated.map((rec) => (
                     <tr
                       key={rec._id}
-                      className={`hover:bg-purple-50/30 transition ${
-                        editingId === rec._id ? 'bg-purple-50/60' : ''
+                      className={`hover:bg-[#fff1ed]/30 transition ${
+                        editingId === rec._id ? 'bg-[#fff1ed]/60' : ''
                       }`}
                     >
                       {visibleColumns.feeType && (
@@ -719,9 +719,9 @@ export default function FeeDiscountView({
                       )}
                       {visibleColumns.name && (
                         <td className="py-3 px-3">
-                          <span className="text-[#80229a] font-bold">{rec.name}</span>
+                          <span className="text-[#fe4f29] font-bold">{rec.name}</span>
                           {rec.description && (
-                            <p className="text-[10px] text-slate-400 line-clamp-1">
+                            <p className="text-[10px] text-slate-600 line-clamp-1">
                               {rec.description}
                             </p>
                           )}
@@ -753,7 +753,7 @@ export default function FeeDiscountView({
                             <button
                               onClick={() => handleEdit(rec)}
                               title="Edit Discount"
-                              className="p-1.5 hover:bg-purple-100 text-[#80229a] rounded-md transition"
+                              className="p-1.5 hover:bg-[#fff1ed] text-[#fe4f29] rounded-md transition"
                             >
                               <Edit2 className="h-3.5 w-3.5" />
                             </button>
@@ -775,7 +775,7 @@ export default function FeeDiscountView({
           </div>
 
           {/* Table Footer: Showing X to Y entries & Pagination matching screenshot */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-500">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-600">
             <div>
               Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1} to{' '}
               {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length} entries
@@ -795,7 +795,7 @@ export default function FeeDiscountView({
                   onClick={() => setCurrentPage(i + 1)}
                   className={`px-3 py-1 rounded font-semibold text-xs transition ${
                     currentPage === i + 1
-                      ? 'bg-[#80229a] text-white shadow-sm'
+                      ? 'bg-[#fe4f29] text-white shadow-sm'
                       : 'border border-slate-200 hover:bg-slate-50 text-slate-700'
                   }`}
                 >
@@ -818,7 +818,7 @@ export default function FeeDiscountView({
       {showReasonsModal && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-2xl overflow-hidden animate-scale-up">
-            <div className="bg-[#80229a] px-6 py-4 flex items-center justify-between text-white">
+            <div className="bg-[#fe4f29] px-6 py-4 flex items-center justify-between text-white">
               <div className="flex items-center gap-2">
                 <span className="text-base">📋</span>
                 <h3 className="font-bold text-sm tracking-wide">Waived Off Reasons</h3>
@@ -851,7 +851,7 @@ export default function FeeDiscountView({
                       placeholder="e.g. Financial Hardship, Merit"
                       value={newReason}
                       onChange={(e) => setNewReason(e.target.value)}
-                      className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                      className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                     />
                   </div>
                   <div>
@@ -863,14 +863,14 @@ export default function FeeDiscountView({
                       placeholder="Optional notes or eligibility criteria"
                       value={newReasonDesc}
                       onChange={(e) => setNewReasonDesc(e.target.value)}
-                      className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                      className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                     />
                   </div>
                 </div>
                 <div className="flex justify-end pt-1">
                   <button
                     type="submit"
-                    className="flex items-center gap-1.5 px-4 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition"
+                    className="flex items-center gap-1.5 px-4 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Reason</span>
@@ -883,21 +883,21 @@ export default function FeeDiscountView({
                 <h4 className="font-bold text-xs text-slate-700">Existing Waived Off Reasons</h4>
                 <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl">
                   {reasonsLoading ? (
-                    <div className="p-4 text-center text-xs text-slate-400">Loading reasons...</div>
+                    <div className="p-4 text-center text-xs text-slate-600">Loading reasons...</div>
                   ) : reasons.length === 0 ? (
-                    <div className="p-4 text-center text-xs text-slate-400">
+                    <div className="p-4 text-center text-xs text-slate-600">
                       No waived off reasons configured yet.
                     </div>
                   ) : (
                     reasons.map((r, i) => (
                       <div
                         key={r._id || i}
-                        className="p-3 flex items-center justify-between hover:bg-purple-50/20 text-xs"
+                        className="p-3 flex items-center justify-between hover:bg-[#fff1ed]/20 text-xs"
                       >
                         <div>
                           <p className="font-semibold text-slate-800">{r.reason}</p>
                           {r.description && (
-                            <p className="text-[11px] text-slate-400 mt-0.5">{r.description}</p>
+                            <p className="text-[11px] text-slate-600 mt-0.5">{r.description}</p>
                           )}
                         </div>
                         <button

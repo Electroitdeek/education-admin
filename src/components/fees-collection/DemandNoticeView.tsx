@@ -249,21 +249,21 @@ export default function DemandNoticeView({
       {/* ─── Breadcrumb & Title Bar ─────────────────────────────── */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="h-7 w-7 rounded-lg bg-[#80229a] text-white flex items-center justify-center shadow-sm">
+          <div className="h-7 w-7 rounded-lg bg-[#fe4f29] text-white flex items-center justify-center shadow-sm">
             <Mail className="h-4 w-4" />
           </div>
           <h1 className="text-lg md:text-xl font-bold text-slate-800 tracking-tight">
             Demand Notice
           </h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <button
             onClick={() => onNavigate?.('dashboard')}
-            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             👛 Fees Collection
           </button>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
           <span className="font-semibold text-slate-800">Demand Notice</span>
         </div>
       </div>
@@ -289,7 +289,7 @@ export default function DemandNoticeView({
           {(course || semester || notice) && (
             <button
               onClick={handleReset}
-              className="text-xs text-slate-400 hover:text-slate-600 underline cursor-pointer"
+              className="text-xs text-slate-600 hover:text-slate-600 underline cursor-pointer"
             >
               Reset Filters
             </button>
@@ -306,7 +306,7 @@ export default function DemandNoticeView({
               <select
                 value={course}
                 onChange={(e) => setCourse(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
+                className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
               >
                 <option value="">Select Course</option>
                 {COURSES.map((c) => (
@@ -325,7 +325,7 @@ export default function DemandNoticeView({
               <select
                 value={semester}
                 onChange={(e) => setSemester(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
+                className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
               >
                 <option value="">Select Semester</option>
                 {SEMESTERS.map((s) => (
@@ -344,7 +344,7 @@ export default function DemandNoticeView({
               <select
                 value={notice}
                 onChange={(e) => setNotice(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
+                className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
               >
                 <option value="">Select</option>
                 {NOTICE_TYPES.map((n) => (
@@ -359,7 +359,7 @@ export default function DemandNoticeView({
           <div className="flex justify-end pt-2">
             <button
               type="submit"
-              className="flex items-center gap-1.5 px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
+              className="flex items-center gap-1.5 px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
             >
               <Search className="h-3.5 w-3.5" />
               Search
@@ -385,7 +385,7 @@ export default function DemandNoticeView({
             {selectedIds.length > 0 && (
               <button
                 onClick={() => setShowBatchModal(true)}
-                className="flex items-center gap-1.5 px-4 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
               >
                 <Send className="h-3.5 w-3.5" />
                 Dispatch Notice ({selectedIds.length})
@@ -401,7 +401,7 @@ export default function DemandNoticeView({
                   setTableSearch(e.target.value);
                   setPage(1);
                 }}
-                className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#80229a] bg-white w-32 md:w-44"
+                className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#fe4f29] bg-white w-32 md:w-44"
                 placeholder=""
               />
             </div>
@@ -418,7 +418,7 @@ export default function DemandNoticeView({
                     type="checkbox"
                     checked={records.length > 0 && selectedIds.length === records.length}
                     onChange={toggleSelectAll}
-                    className="rounded text-[#80229a] h-3.5 w-3.5 cursor-pointer"
+                    className="rounded text-[#fe4f29] h-3.5 w-3.5 cursor-pointer"
                   />
                 </th>
                 <th className="px-3 py-3 w-10 text-[11px] font-bold text-slate-700">#</th>
@@ -452,44 +452,44 @@ export default function DemandNoticeView({
             <tbody className="divide-y divide-slate-100">
               {paginatedRecords.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="py-12 text-center text-slate-400 text-xs font-medium">
+                  <td colSpan={10} className="py-12 text-center text-slate-600 text-xs font-medium">
                     {loading ? 'Loading...' : 'No fee defaulter records found'}
                   </td>
                 </tr>
               ) : (
                 paginatedRecords.map((r, idx) => (
-                  <tr key={r._id || idx} className="hover:bg-purple-50/30 transition">
+                  <tr key={r._id || idx} className="hover:bg-[#fff1ed]/30 transition">
                     <td className="px-3 py-3 text-center">
                       <input
                         type="checkbox"
                         checked={selectedIds.includes(r._id!)}
                         onChange={() => toggleSelectOne(r._id!)}
-                        className="rounded text-[#80229a] h-3.5 w-3.5 cursor-pointer"
+                        className="rounded text-[#fe4f29] h-3.5 w-3.5 cursor-pointer"
                       />
                     </td>
-                    <td className="px-3 py-3 text-slate-500 font-mono text-xs">
+                    <td className="px-3 py-3 text-slate-600 font-mono text-xs">
                       {(page - 1) * pageSize + idx + 1}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-[#80229a]">
+                    <td className="px-4 py-3 font-semibold text-[#fe4f29]">
                       {r.admissionNo}
                     </td>
                     <td className="px-4 py-3 font-medium text-slate-800">
                       <div>{r.studentName}</div>
-                      <div className="text-[11px] text-slate-400 font-mono">{r.phone}</div>
+                      <div className="text-[11px] text-slate-600 font-mono">{r.phone}</div>
                     </td>
                     <td className="px-4 py-3 text-slate-600">
                       {r.fatherName || '—'}
                     </td>
                     <td className="px-4 py-3 text-slate-600">
                       <div className="font-medium text-slate-700">{r.course}</div>
-                      <div className="text-[11px] text-slate-400">{r.semester}</div>
+                      <div className="text-[11px] text-slate-600">{r.semester}</div>
                     </td>
                     <td className="px-4 py-3 text-right font-bold text-rose-600">
                       ₹{Number(r.balanceDue).toLocaleString()}
                     </td>
                     <td className="px-4 py-3 text-slate-700">
                       <div className="font-semibold text-xs">{r.noticeType || '1st Demand Notice'}</div>
-                      {r.dueDate && <div className="text-[11px] text-slate-400">Due: {r.dueDate}</div>}
+                      {r.dueDate && <div className="text-[11px] text-slate-600">Due: {r.dueDate}</div>}
                     </td>
                     <td className="px-4 py-3 text-center whitespace-nowrap">
                       {renderStatus(r.status)}
@@ -499,14 +499,14 @@ export default function DemandNoticeView({
                         <button
                           onClick={() => handleQuickSend(r)}
                           title="Dispatch Demand Notice"
-                          className="px-2 py-1 bg-purple-50 text-[#80229a] hover:bg-purple-100 rounded text-xs font-semibold transition cursor-pointer"
+                          className="px-2 py-1 bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] rounded text-xs font-semibold transition cursor-pointer"
                         >
                           Send Notice
                         </button>
                         <button
                           onClick={() => setPrintItem(r)}
                           title="Print Official Notice"
-                          className="p-1 text-slate-600 hover:text-[#80229a] hover:bg-purple-50 rounded transition cursor-pointer"
+                          className="p-1 text-slate-600 hover:text-[#fe4f29] hover:bg-[#fff1ed] rounded transition cursor-pointer"
                         >
                           <Printer className="h-4 w-4" />
                         </button>
@@ -521,7 +521,7 @@ export default function DemandNoticeView({
 
         {/* Pagination Footer */}
         <div className="flex items-center justify-between px-5 py-3.5 border-t border-slate-100 bg-slate-50/40">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Showing {filteredRecords.length === 0 ? 0 : (page - 1) * pageSize + 1} to{' '}
             {Math.min(page * pageSize, filteredRecords.length)} of {filteredRecords.length} entries
           </p>
@@ -529,7 +529,7 @@ export default function DemandNoticeView({
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+              className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
             >
               Previous
             </button>
@@ -539,8 +539,8 @@ export default function DemandNoticeView({
                 onClick={() => setPage(pg)}
                 className={`w-7 h-7 rounded text-xs font-semibold flex items-center justify-center transition cursor-pointer ${
                   pg === page
-                    ? 'bg-[#80229a] text-white shadow-sm'
-                    : 'text-slate-700 hover:bg-purple-50'
+                    ? 'bg-[#fe4f29] text-white shadow-sm'
+                    : 'text-slate-700 hover:bg-[#fff1ed]'
                 }`}
               >
                 {pg}
@@ -549,7 +549,7 @@ export default function DemandNoticeView({
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+              className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
             >
               Next
             </button>
@@ -558,7 +558,7 @@ export default function DemandNoticeView({
       </div>
 
       {/* ─── Footer Branding Matching Screenshot ──────────────────── */}
-      <div className="text-center text-xs text-slate-400 py-3">
+      <div className="text-center text-xs text-slate-600 py-3">
         Copyright © 2026 NLET. All rights reserved. Version (5.6)
       </div>
 
@@ -568,7 +568,7 @@ export default function DemandNoticeView({
       {showBatchModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between px-6 py-4 bg-[#80229a] text-white">
+            <div className="flex items-center justify-between px-6 py-4 bg-[#fe4f29] text-white">
               <div className="flex items-center gap-2 font-bold text-sm">
                 <Send className="h-4 w-4" />
                 Dispatch Notice to {selectedIds.length} Student(s)
@@ -633,7 +633,7 @@ export default function DemandNoticeView({
                   type="button"
                   disabled={isSending}
                   onClick={handleSendBatch}
-                  className="px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm"
+                  className="px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm"
                 >
                   {isSending ? 'Sending...' : 'Dispatch Notices'}
                 </button>
@@ -649,7 +649,7 @@ export default function DemandNoticeView({
       {printItem && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-lg overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 bg-[#80229a] text-white">
+            <div className="flex items-center justify-between px-6 py-4 bg-[#fe4f29] text-white">
               <div className="flex items-center gap-2 font-bold text-sm">
                 <Printer className="h-4 w-4" />
                 Official Fee Demand Notice
@@ -664,22 +664,22 @@ export default function DemandNoticeView({
 
             <div className="p-6 space-y-4 text-xs text-slate-700">
               <div className="text-center border-b border-slate-100 pb-3">
-                <h3 className="font-bold text-sm uppercase text-[#80229a]">
+                <h3 className="font-bold text-sm uppercase text-[#fe4f29]">
                   ELECTRO INSTITUTE OF NURSING AND PARAMEDICAL SCIENCES
                 </h3>
-                <p className="text-[11px] text-slate-400">Accounts & Fee Collection Department</p>
+                <p className="text-[11px] text-slate-600">Accounts & Fee Collection Department</p>
                 <div className="mt-2 inline-block px-3 py-1 bg-rose-50 text-rose-700 font-bold text-xs rounded-full border border-rose-200">
                   {printItem.noticeType || 'DEMAND NOTICE'}
                 </div>
               </div>
 
               <div className="space-y-1 text-xs">
-                <p><span className="font-semibold text-slate-500">Student Name:</span> {printItem.studentName}</p>
-                <p><span className="font-semibold text-slate-500">Father Name:</span> {printItem.fatherName || '—'}</p>
-                <p><span className="font-semibold text-slate-500">Admission No:</span> {printItem.admissionNo}</p>
-                <p><span className="font-semibold text-slate-500">Course & Semester:</span> {printItem.course} ({printItem.semester})</p>
-                <p><span className="font-semibold text-slate-500">Notice Date:</span> {printItem.noticeDate || '17-10-2026'}</p>
-                <p><span className="font-semibold text-slate-500">Due Date to Clear:</span> <span className="font-bold text-rose-600">{printItem.dueDate || '25-10-2026'}</span></p>
+                <p><span className="font-semibold text-slate-600">Student Name:</span> {printItem.studentName}</p>
+                <p><span className="font-semibold text-slate-600">Father Name:</span> {printItem.fatherName || '—'}</p>
+                <p><span className="font-semibold text-slate-600">Admission No:</span> {printItem.admissionNo}</p>
+                <p><span className="font-semibold text-slate-600">Course & Semester:</span> {printItem.course} ({printItem.semester})</p>
+                <p><span className="font-semibold text-slate-600">Notice Date:</span> {printItem.noticeDate || '17-10-2026'}</p>
+                <p><span className="font-semibold text-slate-600">Due Date to Clear:</span> <span className="font-bold text-rose-600">{printItem.dueDate || '25-10-2026'}</span></p>
               </div>
 
               <div className="p-3.5 bg-rose-50/70 border border-rose-100 rounded-xl flex items-center justify-between font-bold text-sm">
@@ -687,7 +687,7 @@ export default function DemandNoticeView({
                 <span className="text-rose-600 text-base">₹{Number(printItem.balanceDue).toLocaleString()}</span>
               </div>
 
-              <p className="text-[11px] text-slate-500 leading-relaxed">
+              <p className="text-[11px] text-slate-600 leading-relaxed">
                 {printItem.message || 'Please deposit the outstanding tuition and lab fees in the institute accounts office before the due date to ensure uninterrupted academic services and exam eligibility.'}
               </p>
 
@@ -702,7 +702,7 @@ export default function DemandNoticeView({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-5 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm"
+                  className="px-5 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm"
                 >
                   Print Letter
                 </button>

@@ -260,16 +260,16 @@ export default function FeeGroupView({
         </div>
 
         {/* Breadcrumb matching screenshot: 👛 Fees Collection / Fee Group */}
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
           <span className="text-sm">👛</span>
           <button
             onClick={() => onNavigate?.('collect-fee')}
-            className="hover:text-[#80229a] transition cursor-pointer"
+            className="hover:text-[#fe4f29] transition cursor-pointer"
           >
             Fees Collection
           </button>
-          <ChevronRight className="h-3 w-3 text-slate-400" />
-          <span className="text-[#80229a] font-semibold">Fee Group</span>
+          <ChevronRight className="h-3 w-3 text-slate-600" />
+          <span className="text-[#fe4f29] font-semibold">Fee Group</span>
         </div>
       </div>
 
@@ -288,7 +288,7 @@ export default function FeeGroupView({
               <button
                 type="button"
                 onClick={resetForm}
-                className="text-[11px] text-[#80229a] hover:underline flex items-center gap-1"
+                className="text-[11px] text-[#fe4f29] hover:underline flex items-center gap-1"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>Cancel Edit</span>
@@ -308,7 +308,7 @@ export default function FeeGroupView({
                 placeholder="Enter name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition"
               />
             </div>
 
@@ -322,7 +322,7 @@ export default function FeeGroupView({
                 placeholder=""
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition resize-y"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition resize-y"
               />
             </div>
 
@@ -331,7 +331,7 @@ export default function FeeGroupView({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
+                className="px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
               >
                 {isSubmitting ? 'Saving...' : 'Save'}
               </button>
@@ -349,7 +349,7 @@ export default function FeeGroupView({
                 Fee Group List
               </h2>
             </div>
-            <span className="bg-purple-100 text-[#80229a] text-xs font-bold px-2.5 py-0.5 rounded-full">
+            <span className="bg-[#fff1ed] text-[#fe4f29] text-xs font-bold px-2.5 py-0.5 rounded-full">
               {filtered.length} Groups
             </span>
           </div>
@@ -358,7 +358,7 @@ export default function FeeGroupView({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             {/* Export Icons & Column Visibility */}
             <div className="flex items-center gap-2 flex-wrap">
-              <div className="flex items-center bg-[#80229a] text-white rounded-lg p-0.5 shadow-sm">
+              <div className="flex items-center bg-[#fe4f29] text-white rounded-lg p-0.5 shadow-sm">
                 <button
                   onClick={handleCopy}
                   title="Copy Table"
@@ -386,7 +386,7 @@ export default function FeeGroupView({
               <div className="relative column-visibility-container">
                 <button
                   onClick={() => setShowColumnDropdown(!showColumnDropdown)}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-[#80229a] text-white text-xs font-semibold rounded-lg hover:bg-[#68167f] transition shadow-sm"
+                  className="flex items-center gap-1 px-3 py-1.5 bg-[#fe4f29] text-white text-xs font-semibold rounded-lg hover:bg-[#e03e22] transition shadow-sm"
                 >
                   <span>Column visibility</span>
                   <span className="text-[10px]">▼</span>
@@ -394,25 +394,25 @@ export default function FeeGroupView({
 
                 {showColumnDropdown && (
                   <div className="absolute left-0 mt-1 w-40 bg-white border border-slate-200 rounded-xl shadow-xl z-20 py-2 text-xs">
-                    <label className="flex items-center px-3 py-1.5 hover:bg-purple-50 cursor-pointer">
+                    <label className="flex items-center px-3 py-1.5 hover:bg-[#fff1ed] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={visibleColumns.name}
                         onChange={(e) =>
                           setVisibleColumns({ ...visibleColumns, name: e.target.checked })
                         }
-                        className="rounded text-[#80229a] mr-2"
+                        className="rounded text-[#fe4f29] mr-2"
                       />
                       <span>Name</span>
                     </label>
-                    <label className="flex items-center px-3 py-1.5 hover:bg-purple-50 cursor-pointer">
+                    <label className="flex items-center px-3 py-1.5 hover:bg-[#fff1ed] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={visibleColumns.action}
                         onChange={(e) =>
                           setVisibleColumns({ ...visibleColumns, action: e.target.checked })
                         }
-                        className="rounded text-[#80229a] mr-2"
+                        className="rounded text-[#fe4f29] mr-2"
                       />
                       <span>Action</span>
                     </label>
@@ -423,7 +423,7 @@ export default function FeeGroupView({
 
             {/* Search Input matching screenshot */}
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-500 font-medium">Search:</span>
+              <span className="text-xs text-slate-600 font-medium">Search:</span>
               <input
                 type="text"
                 placeholder=""
@@ -432,7 +432,7 @@ export default function FeeGroupView({
                   setTableSearch(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] w-48 sm:w-56"
+                className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] w-48 sm:w-56"
               />
             </div>
           </div>
@@ -445,11 +445,11 @@ export default function FeeGroupView({
                   {visibleColumns.name && (
                     <th
                       onClick={() => setSortAsc(!sortAsc)}
-                      className="py-3 px-4 cursor-pointer hover:text-[#80229a] transition"
+                      className="py-3 px-4 cursor-pointer hover:text-[#fe4f29] transition"
                     >
                       <div className="flex items-center justify-between">
                         <span>NAME</span>
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -461,14 +461,14 @@ export default function FeeGroupView({
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 {loading ? (
                   <tr>
-                    <td colSpan={2} className="py-8 text-center text-slate-400">
-                      <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#80229a] border-t-transparent mb-2"></div>
+                    <td colSpan={2} className="py-8 text-center text-slate-600">
+                      <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#fe4f29] border-t-transparent mb-2"></div>
                       <div>Loading fee groups...</div>
                     </td>
                   </tr>
                 ) : paginated.length === 0 ? (
                   <tr>
-                    <td colSpan={2} className="py-8 text-center text-slate-400 font-medium">
+                    <td colSpan={2} className="py-8 text-center text-slate-600 font-medium">
                       No data available in table
                     </td>
                   </tr>
@@ -476,18 +476,18 @@ export default function FeeGroupView({
                   paginated.map((rec) => (
                     <tr
                       key={rec._id}
-                      className={`hover:bg-purple-50/30 transition ${
-                        editingId === rec._id ? 'bg-purple-50/60' : ''
+                      className={`hover:bg-[#fff1ed]/30 transition ${
+                        editingId === rec._id ? 'bg-[#fff1ed]/60' : ''
                       }`}
                     >
                       {visibleColumns.name && (
                         <td className="py-3.5 px-4 font-semibold text-slate-800">
                           <div>
-                            <span className="text-slate-800 hover:text-[#80229a] transition">
+                            <span className="text-slate-800 hover:text-[#fe4f29] transition">
                               {rec.name}
                             </span>
                             {rec.description && (
-                              <p className="text-[11px] text-slate-400 font-normal line-clamp-1 mt-0.5">
+                              <p className="text-[11px] text-slate-600 font-normal line-clamp-1 mt-0.5">
                                 {rec.description}
                               </p>
                             )}
@@ -502,7 +502,7 @@ export default function FeeGroupView({
                               onClick={() =>
                                 setOpenActionId(openActionId === rec._id ? null : rec._id || '')
                               }
-                              className="px-3 py-1 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-md shadow-sm transition inline-flex items-center gap-1.5"
+                              className="px-3 py-1 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-md shadow-sm transition inline-flex items-center gap-1.5"
                             >
                               <span>Action</span>
                               <span className="text-[9px]">▾</span>
@@ -513,9 +513,9 @@ export default function FeeGroupView({
                                 <button
                                   type="button"
                                   onClick={() => handleEdit(rec)}
-                                  className="w-full text-left px-3 py-1.5 text-xs text-slate-700 hover:bg-purple-50 hover:text-[#80229a] flex items-center gap-2 font-medium"
+                                  className="w-full text-left px-3 py-1.5 text-xs text-slate-700 hover:bg-[#fff1ed] hover:text-[#fe4f29] flex items-center gap-2 font-medium"
                                 >
-                                  <Edit2 className="h-3.5 w-3.5 text-[#80229a]" />
+                                  <Edit2 className="h-3.5 w-3.5 text-[#fe4f29]" />
                                   <span>Edit</span>
                                 </button>
                                 <button
@@ -539,7 +539,7 @@ export default function FeeGroupView({
           </div>
 
           {/* Table Footer: Showing 1 to 10 of 22 entries matching screenshot */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-500">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-600">
             <div>
               Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1} to{' '}
               {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length} entries
@@ -559,7 +559,7 @@ export default function FeeGroupView({
                   onClick={() => setCurrentPage(i + 1)}
                   className={`px-3 py-1 rounded font-semibold text-xs transition ${
                     currentPage === i + 1
-                      ? 'bg-[#80229a] text-white shadow-sm'
+                      ? 'bg-[#fe4f29] text-white shadow-sm'
                       : 'border border-slate-200 hover:bg-slate-50 text-slate-700'
                   }`}
                 >

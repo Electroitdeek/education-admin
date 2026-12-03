@@ -14,7 +14,8 @@ import {
   RefreshCw,
 } from 'lucide-react';
 
-export const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3045';
+import { API_BASE, authFetch } from '@/lib/api';
+export { API_BASE };
 
 export interface FieldDef {
   name: string;
@@ -110,7 +111,7 @@ export default function ErpCrudView({
         if (v) params.set(k, v);
       });
       const qs = params.toString() ? `?${params.toString()}` : '';
-      const res = await fetch(`${API_BASE}/${endpoint}${qs}`);
+      const res = await authFetch(`${API_BASE}/${endpoint}${qs}`);
       if (!res.ok) throw new Error('Failed to load records');
       const data = await res.json();
       setRows(Array.isArray(data) ? data : data.items || []);
@@ -139,9 +140,8 @@ export default function ErpCrudView({
       });
       const url = editingId ? `${API_BASE}/${endpoint}/${editingId}` : `${API_BASE}/${endpoint}`;
       const method = editingId ? 'PATCH' : 'POST';
-      const res = await fetch(url, {
+      const res = await authFetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
       if (!res.ok) {
@@ -173,7 +173,7 @@ export default function ErpCrudView({
   const handleDelete = async (id: string) => {
     if (!confirm('Delete this record?')) return;
     try {
-      const res = await fetch(`${API_BASE}/${endpoint}/${id}`, { method: 'DELETE' });
+      const res = await authFetch(`${API_BASE}/${endpoint}/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Delete failed');
       notify('Deleted successfully');
       await loadRows();
@@ -217,7 +217,7 @@ export default function ErpCrudView({
                 type="checkbox"
                 checked={Boolean(form[f.name])}
                 onChange={(e) => setForm((p) => ({ ...p, [f.name]: e.target.checked }))}
-                className="rounded border-slate-300 text-[#80229a] focus:ring-[#80229a]"
+                className="rounded border-slate-300 text-[#fe4f29] focus:ring-[#fe4f29]"
               />
               {f.label}
             </label>
@@ -231,7 +231,7 @@ export default function ErpCrudView({
                   required={f.required}
                   value={form[f.name] ?? ''}
                   onChange={(e) => setForm((p) => ({ ...p, [f.name]: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                 >
                   <option value="">Select {f.label}</option>
                   {(f.options || []).map((opt) => (
@@ -247,7 +247,7 @@ export default function ErpCrudView({
                   value={form[f.name] ?? ''}
                   placeholder={f.placeholder || `Enter ${f.label.toLowerCase()}`}
                   onChange={(e) => setForm((p) => ({ ...p, [f.name]: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                 />
               ) : (
                 <input
@@ -256,7 +256,7 @@ export default function ErpCrudView({
                   value={form[f.name] ?? ''}
                   placeholder={f.placeholder || `Enter ${f.label.toLowerCase()}`}
                   onChange={(e) => setForm((p) => ({ ...p, [f.name]: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                 />
               )}
             </>
@@ -283,7 +283,7 @@ export default function ErpCrudView({
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-slate-800">{title}</h1>
-          <p className="text-xs text-slate-500 mt-0.5">{breadcrumb}</p>
+          <p className="text-xs text-slate-600 mt-0.5">{breadcrumb}</p>
         </div>
         <div className="flex items-center gap-2">
           {headerExtra}
@@ -294,7 +294,7 @@ export default function ErpCrudView({
                 setEditingId(null);
                 setModalOpen(true);
               }}
-              className="px-4 py-2 rounded-lg bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-semibold flex items-center gap-1.5 transition"
+              className="px-4 py-2 rounded-lg bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold flex items-center gap-1.5 transition"
             >
               <Plus className="h-4 w-4" /> Add {title}
             </button>
@@ -336,7 +336,7 @@ export default function ErpCrudView({
             <div className="flex gap-2">
               <button
                 onClick={loadRows}
-                className="px-4 py-2 rounded-lg bg-[#80229a] text-white text-xs font-semibold flex items-center gap-1.5"
+                className="px-4 py-2 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold flex items-center gap-1.5"
               >
                 <Search className="h-3.5 w-3.5" /> Search
               </button>
@@ -369,7 +369,7 @@ export default function ErpCrudView({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-lg bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-semibold transition disabled:opacity-60"
+                  className="px-5 py-2 rounded-lg bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold transition disabled:opacity-60"
                 >
                   {saving ? 'Saving...' : editingId ? 'Update' : 'Save'}
                 </button>
@@ -400,14 +400,14 @@ export default function ErpCrudView({
             <div className="flex items-center gap-2">
               <button
                 onClick={exportCsv}
-                className="px-3 py-1.5 rounded-lg bg-[#80229a] text-white text-xs font-semibold flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold flex items-center gap-1"
                 title="Export CSV"
               >
                 <Download className="h-3.5 w-3.5" /> CSV
               </button>
               <button
                 onClick={() => window.print()}
-                className="px-3 py-1.5 rounded-lg bg-[#80229a] text-white text-xs font-semibold flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold flex items-center gap-1"
                 title="Print"
               >
                 <Printer className="h-3.5 w-3.5" /> Print
@@ -421,13 +421,13 @@ export default function ErpCrudView({
               </button>
             </div>
             <div className="relative">
-              <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="h-3.5 w-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search..."
-                className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
               />
             </div>
           </div>
@@ -450,20 +450,20 @@ export default function ErpCrudView({
               <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
                 {loading ? (
                   <tr>
-                    <td colSpan={columns.length + 2} className="py-8 text-center text-slate-400">
+                    <td colSpan={columns.length + 2} className="py-8 text-center text-slate-600">
                       Loading...
                     </td>
                   </tr>
                 ) : filteredRows.length === 0 ? (
                   <tr>
-                    <td colSpan={columns.length + 2} className="py-8 text-center text-slate-400">
+                    <td colSpan={columns.length + 2} className="py-8 text-center text-slate-600">
                       No data available in table
                     </td>
                   </tr>
                 ) : (
                   filteredRows.map((row, idx) => (
                     <tr key={row._id || idx} className="hover:bg-slate-50/80 transition">
-                      <td className="px-3 py-2.5 text-slate-400">{idx + 1}</td>
+                      <td className="px-3 py-2.5 text-slate-600">{idx + 1}</td>
                       {columns.map((c) => (
                         <td key={c.key} className="px-3 py-2.5">
                           {c.render ? c.render(row) : String(row[c.key] ?? '-')}
@@ -477,7 +477,7 @@ export default function ErpCrudView({
                               onClick={() => act.onClick(row, loadRows, notify)}
                               className={
                                 act.className ||
-                                'px-2 py-1 rounded bg-purple-50 text-[#80229a] hover:bg-purple-100 font-semibold text-[11px]'
+                                'px-2 py-1 rounded bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] font-semibold text-[11px]'
                               }
                             >
                               {act.label}
@@ -509,7 +509,7 @@ export default function ErpCrudView({
               </tbody>
             </table>
           </div>
-          <div className="mt-3 text-xs text-slate-500">
+          <div className="mt-3 text-xs text-slate-600">
             Showing {filteredRows.length} of {rows.length} entries
           </div>
         </div>
@@ -523,7 +523,7 @@ export default function ErpCrudView({
               <h3 className="text-base font-bold text-slate-800">
                 {editingId ? `Edit ${title}` : `Add ${title}`}
               </h3>
-              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setModalOpen(false)} className="text-slate-600 hover:text-slate-600">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -540,7 +540,7 @@ export default function ErpCrudView({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-lg bg-[#80229a] text-white text-xs font-semibold"
+                  className="px-5 py-2 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold"
                 >
                   {saving ? 'Saving...' : editingId ? 'Update' : 'Save'}
                 </button>

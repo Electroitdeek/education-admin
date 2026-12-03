@@ -376,18 +376,18 @@ export default function AddExpenseView({ onNavigate }: Props) {
       {/* Top Header & Breadcrumbs matching Screenshot media_1793708958229_2f1f5277.png */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 font-medium mb-1">
+          <div className="flex items-center gap-2 text-xs text-slate-600 font-medium mb-1">
             <span
               onClick={() => onNavigate?.('dashboard')}
-              className="hover:text-[#80229a] cursor-pointer"
+              className="hover:text-[#fe4f29] cursor-pointer"
             >
               Expense
             </span>
             <span>/</span>
-            <span className="text-[#80229a] font-semibold">Add Expense</span>
+            <span className="text-[#fe4f29] font-semibold">Add Expense</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-purple-100 flex items-center justify-center text-[#80229a]">
+            <div className="h-9 w-9 rounded-xl bg-[#fff1ed] flex items-center justify-center text-[#fe4f29]">
               <Wallet className="w-5 h-5" />
             </div>
             <h1 className="text-xl font-bold text-slate-800">Add Expense</h1>
@@ -398,14 +398,14 @@ export default function AddExpenseView({ onNavigate }: Props) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => onNavigate?.('expense-search')}
-            className="flex items-center gap-1.5 px-3 py-2 bg-purple-50 hover:bg-purple-100 text-[#80229a] rounded-xl text-xs font-semibold transition-all"
+            className="flex items-center gap-1.5 px-3 py-2 bg-[#fff1ed] hover:bg-[#fff1ed] text-[#fe4f29] rounded-xl text-xs font-semibold transition-all"
           >
             <Search className="w-3.5 h-3.5" />
             <span>Expense Search</span>
           </button>
           <button
             onClick={() => onNavigate?.('expense-head')}
-            className="flex items-center gap-1.5 px-3 py-2 bg-purple-50 hover:bg-purple-100 text-[#80229a] rounded-xl text-xs font-semibold transition-all"
+            className="flex items-center gap-1.5 px-3 py-2 bg-[#fff1ed] hover:bg-[#fff1ed] text-[#fe4f29] rounded-xl text-xs font-semibold transition-all"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>Expense Head</span>
@@ -419,7 +419,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
         <div className="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
             <div className="flex items-center gap-2">
-              <FileEdit className="w-4 h-4 text-[#80229a]" />
+              <FileEdit className="w-4 h-4 text-[#fe4f29]" />
               <h2 className="text-sm font-bold text-slate-800">
                 {editingId ? 'Edit Expense' : 'Add / Edit Expense'}
               </h2>
@@ -441,7 +441,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                 required
                 value={formData.expenseHead}
                 onChange={(e) => setFormData({ ...formData, expenseHead: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-white"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-white"
               >
                 <option value="">Select</option>
                 {heads.map((h) => (
@@ -464,7 +464,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                   const firstAcc = ACCOUNT_NAMES[newType]?.[0] || 'Select';
                   setFormData({ ...formData, accountType: newType, accountName: firstAcc });
                 }}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-white"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-white"
               >
                 {ACCOUNT_TYPES.map((type) => (
                   <option key={type} value={type}>
@@ -482,7 +482,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
               <select
                 value={formData.accountName}
                 onChange={(e) => setFormData({ ...formData, accountName: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-white"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-white"
               >
                 {currentAccountNames.map((name) => (
                   <option key={name} value={name}>
@@ -500,7 +500,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
               <select
                 value={formData.expenseFrom}
                 onChange={(e) => setFormData({ ...formData, expenseFrom: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-white"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-white"
               >
                 {EXPENSE_FROM_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -522,7 +522,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                   placeholder="Enter Other"
                   value={formData.other}
                   onChange={(e) => setFormData({ ...formData, other: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                 />
               </div>
             )}
@@ -540,7 +540,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                 placeholder="Enter amount"
                 value={formData.amount}
                 onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
               />
             </div>
 
@@ -555,7 +555,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                 placeholder="54"
                 value={formData.invoiceNo}
                 onChange={(e) => setFormData({ ...formData, invoiceNo: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-slate-50 font-mono"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-slate-50 font-mono"
               />
             </div>
 
@@ -570,7 +570,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                 value={toYYYYMMDD(formData.date)}
                 onChange={(e) => setFormData({ ...formData, date: toDDMMYYYY(e.target.value) })}
                 onClick={(e) => (e.currentTarget as any).showPicker?.()}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-white cursor-pointer"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-white cursor-pointer"
               />
             </div>
 
@@ -583,7 +583,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                 required
                 value={formData.paymentMode}
                 onChange={(e) => setFormData({ ...formData, paymentMode: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-white"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-white"
               >
                 {PAYMENT_MODES.map((mode) => (
                   <option key={mode} value={mode}>
@@ -599,7 +599,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                 Attach Document
               </label>
               <div className="flex items-center gap-2">
-                <label className="cursor-pointer px-3 py-1.5 bg-[#80229a] text-white rounded-lg hover:bg-[#6c1c82] transition text-xs font-semibold shadow-sm inline-flex items-center gap-1.5">
+                <label className="cursor-pointer px-3 py-1.5 bg-[#fe4f29] text-white rounded-lg hover:bg-[#6c1c82] transition text-xs font-semibold shadow-sm inline-flex items-center gap-1.5">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Choose File</span>
                   <input
@@ -613,14 +613,14 @@ export default function AddExpenseView({ onNavigate }: Props) {
                     }}
                   />
                 </label>
-                <span className="text-xs text-slate-500 truncate max-w-[160px]">
+                <span className="text-xs text-slate-600 truncate max-w-[160px]">
                   {formData.attachDocument || 'No file chosen'}
                 </span>
                 {formData.attachDocument && (
                   <button
                     type="button"
                     onClick={() => setFormData({ ...formData, attachDocument: '' })}
-                    className="text-slate-400 hover:text-rose-500"
+                    className="text-slate-600 hover:text-rose-500"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -638,7 +638,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                 placeholder=""
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] resize-none"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] resize-none"
               />
             </div>
 
@@ -656,7 +656,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-xl font-bold transition shadow-sm disabled:opacity-50"
+                className="px-6 py-2 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-xl font-bold transition shadow-sm disabled:opacity-50"
               >
                 {saving ? 'Saving...' : 'Save'}
               </button>
@@ -669,10 +669,10 @@ export default function AddExpenseView({ onNavigate }: Props) {
           {/* Header */}
           <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
             <div className="flex items-center gap-2">
-              <ListFilter className="w-4 h-4 text-[#80229a]" />
+              <ListFilter className="w-4 h-4 text-[#fe4f29]" />
               <h2 className="text-sm font-bold text-slate-800">Expense List</h2>
             </div>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-purple-50 text-[#80229a] font-bold">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#fff1ed] text-[#fe4f29] font-bold">
               {filteredItems.length} records
             </span>
           </div>
@@ -683,28 +683,28 @@ export default function AddExpenseView({ onNavigate }: Props) {
             <div className="flex items-center gap-1 relative">
               <button
                 onClick={handleCopy}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Copy to Clipboard"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
               <button
                 onClick={handleExportCSV}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Export as CSV"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={handleExportCSV}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Export as Excel"
               >
                 <FileText className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={handlePrint}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Print List"
               >
                 <Printer className="w-3.5 h-3.5" />
@@ -714,7 +714,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
               <div className="relative">
                 <button
                   onClick={() => setShowColMenu(!showColMenu)}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#80229a] text-white text-xs font-semibold hover:bg-[#6c1c82] transition ml-1"
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold hover:bg-[#6c1c82] transition ml-1"
                 >
                   <Columns className="w-3.5 h-3.5" />
                   <span>Column visibility ▾</span>
@@ -729,7 +729,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                           onChange={() =>
                             setVisibleColumns({ ...visibleColumns, [col]: !val })
                           }
-                          className="rounded text-[#80229a] focus:ring-purple-200"
+                          className="rounded text-[#fe4f29] focus:ring-[#ffd5cb]"
                         />
                         <span>{col.replace(/([A-Z])/g, ' $1')}</span>
                       </label>
@@ -760,7 +760,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="px-2 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] w-28 sm:w-36"
+                  className="px-2 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] w-28 sm:w-36"
                 />
               </div>
             </div>
@@ -775,7 +775,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                     <th className="py-3 px-3">
                       <div className="flex items-center gap-1">
                         <span>EXPENSE HEAD</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                        <ArrowUpDown className="w-3 h-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -783,7 +783,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                     <th className="py-3 px-3">
                       <div className="flex items-center gap-1">
                         <span>EXPENSE FROM</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                        <ArrowUpDown className="w-3 h-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -791,7 +791,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                     <th className="py-3 px-3">
                       <div className="flex items-center gap-1">
                         <span>ACCOUNT NAME</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                        <ArrowUpDown className="w-3 h-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -799,7 +799,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                     <th className="py-3 px-3">
                       <div className="flex items-center gap-1">
                         <span>INVOICE NUMBER</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                        <ArrowUpDown className="w-3 h-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -807,7 +807,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                     <th className="py-3 px-3 text-right">
                       <div className="flex items-center justify-end gap-1">
                         <span>AMOUNT</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                        <ArrowUpDown className="w-3 h-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -815,7 +815,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                     <th className="py-3 px-3">
                       <div className="flex items-center gap-1">
                         <span>DATE</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                        <ArrowUpDown className="w-3 h-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -825,16 +825,16 @@ export default function AddExpenseView({ onNavigate }: Props) {
               <tbody className="divide-y divide-slate-100 text-xs">
                 {loading ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-400">
+                    <td colSpan={7} className="py-8 text-center text-slate-600">
                       <div className="flex items-center justify-center gap-2">
-                        <RefreshCw className="w-4 h-4 animate-spin text-[#80229a]" />
+                        <RefreshCw className="w-4 h-4 animate-spin text-[#fe4f29]" />
                         <span>Loading expenses...</span>
                       </div>
                     </td>
                   </tr>
                 ) : filteredItems.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-400">
+                    <td colSpan={7} className="py-8 text-center text-slate-600">
                       No data available in table
                     </td>
                   </tr>
@@ -854,12 +854,12 @@ export default function AddExpenseView({ onNavigate }: Props) {
                         </td>
                       )}
                       {visibleColumns.accountName && (
-                        <td className="py-3 px-3 text-slate-500">
+                        <td className="py-3 px-3 text-slate-600">
                           {row.accountName || ''}
                         </td>
                       )}
                       {visibleColumns.invoiceNumber && (
-                        <td className="py-3 px-3 font-mono font-bold text-[#80229a]">
+                        <td className="py-3 px-3 font-mono font-bold text-[#fe4f29]">
                           {row.invoiceNo}
                         </td>
                       )}
@@ -878,21 +878,21 @@ export default function AddExpenseView({ onNavigate }: Props) {
                           <div className="flex items-center justify-center gap-1">
                             <button
                               onClick={() => setVoucherItem(row)}
-                              className="p-1 text-slate-500 hover:text-purple-600 hover:bg-purple-50 rounded"
+                              className="p-1 text-slate-600 hover:text-[#e03e22] hover:bg-[#fff1ed] rounded"
                               title="View Debit Voucher"
                             >
                               <Eye className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleEdit(row)}
-                              className="p-1 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded"
+                              className="p-1 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded"
                               title="Edit"
                             >
                               <Edit className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleDelete(row._id)}
-                              className="p-1 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded"
+                              className="p-1 text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded"
                               title="Delete"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -908,7 +908,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
           </div>
 
           {/* Table Footer */}
-          <div className="p-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+          <div className="p-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
             <span>
               Showing {filteredItems.length ? 1 : 0} to{' '}
               {Math.min(pageSize, filteredItems.length)} of {filteredItems.length} entries
@@ -917,7 +917,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
               <button disabled className="px-2.5 py-1 rounded border border-slate-200 text-slate-300 cursor-not-allowed">
                 Previous
               </button>
-              <button className="px-2.5 py-1 rounded bg-[#80229a] text-white font-bold">
+              <button className="px-2.5 py-1 rounded bg-[#fe4f29] text-white font-bold">
                 1
               </button>
               <button disabled className="px-2.5 py-1 rounded border border-slate-200 text-slate-300 cursor-not-allowed">
@@ -941,7 +941,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
               </div>
               <button
                 onClick={() => setVoucherItem(null)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                className="text-slate-600 hover:text-slate-600 p-1 rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -949,10 +949,10 @@ export default function AddExpenseView({ onNavigate }: Props) {
 
             <div className="p-6 space-y-4">
               <div className="text-center pb-3 border-b border-slate-100">
-                <h2 className="text-sm font-extrabold text-[#80229a] uppercase tracking-wide">
+                <h2 className="text-sm font-extrabold text-[#fe4f29] uppercase tracking-wide">
                   Electro Institute of Nursing and Paramedical Sciences
                 </h2>
-                <p className="text-[10px] text-slate-500">
+                <p className="text-[10px] text-slate-600">
                   Campus Institutional Expenditure & Accounts Division
                 </p>
                 <span className="inline-block mt-2 px-3 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-full text-[10px] font-bold">
@@ -962,23 +962,23 @@ export default function AddExpenseView({ onNavigate }: Props) {
 
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Invoice Number</span>
-                  <span className="font-mono font-bold text-[#80229a]">#{voucherItem.invoiceNo}</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Invoice Number</span>
+                  <span className="font-mono font-bold text-[#fe4f29]">#{voucherItem.invoiceNo}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Transaction Date</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Transaction Date</span>
                   <span className="font-medium text-slate-700">{voucherItem.date}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Expense Head</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Expense Head</span>
                   <span className="font-semibold text-slate-800">{voucherItem.expenseHead}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Payment Mode</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Payment Mode</span>
                   <span className="font-medium text-slate-700">{voucherItem.paymentMode}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Paid To</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Paid To</span>
                   <span className="font-medium text-slate-800">
                     {voucherItem.expenseFrom === 'Other' && voucherItem.other
                       ? voucherItem.other
@@ -986,14 +986,14 @@ export default function AddExpenseView({ onNavigate }: Props) {
                   </span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Debited From</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Debited From</span>
                   <span className="font-medium text-slate-700">{voucherItem.accountName || 'Main Cash Counter'}</span>
                 </div>
               </div>
 
               {voucherItem.description && (
                 <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs">
-                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">Description / Remarks</span>
+                  <span className="text-slate-600 block text-[10px] uppercase font-semibold">Description / Remarks</span>
                   <p className="text-slate-700 mt-0.5">{voucherItem.description}</p>
                 </div>
               )}
@@ -1005,7 +1005,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
                 </span>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-600">
                 <span>Receiver's Sign</span>
                 <span>Accountant / Bursar</span>
               </div>
@@ -1020,7 +1020,7 @@ export default function AddExpenseView({ onNavigate }: Props) {
               </button>
               <button
                 onClick={() => window.print()}
-                className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-xl shadow-sm transition"
+                className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-xl shadow-sm transition"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print Voucher</span>

@@ -330,7 +330,7 @@ export default function FormView({
           {viewMode === 'add_edit' ? (
             <Users className="h-5 w-5 text-slate-700" />
           ) : (
-            <div className="h-6 w-6 rounded bg-[#80229a] text-white flex items-center justify-center text-xs font-bold shadow-sm">
+            <div className="h-6 w-6 rounded bg-[#fe4f29] text-white flex items-center justify-center text-xs font-bold shadow-sm">
               📥
             </div>
           )}
@@ -338,23 +338,23 @@ export default function FormView({
             Form
           </h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <button
             onClick={() => onNavigate?.('dashboard')}
-            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             💼 Front Office
           </button>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
           <button
             onClick={() => setViewMode('list')}
-            className="font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             Form
           </button>
           {viewMode === 'add_edit' && (
             <>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+              <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
               <span className="font-semibold text-slate-800">
                 {editingRecord ? 'Edit Form' : 'Add Form'}
               </span>
@@ -396,7 +396,7 @@ export default function FormView({
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className="text-xs font-semibold text-[#80229a] hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#fe4f29] hover:underline flex items-center gap-1 cursor-pointer"
             >
               ← Back to List
             </button>
@@ -421,7 +421,7 @@ export default function FormView({
                   placeholder="Enter name"
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 placeholder-slate-400 outline-none transition"
+                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 placeholder-slate-500 outline-none transition"
                 />
               </div>
 
@@ -433,7 +433,7 @@ export default function FormView({
                   <select
                     value={form.maritalGender}
                     onChange={(e) => setForm((f) => ({ ...f, maritalGender: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
+                    className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
                   >
                     <option value="">Select</option>
                     {GENDER_OPTIONS.map((g) => (
@@ -442,7 +442,7 @@ export default function FormView({
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-3.5 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="absolute right-3.5 top-3 h-4 w-4 text-slate-600 pointer-events-none" />
                 </div>
               </div>
 
@@ -456,7 +456,7 @@ export default function FormView({
                   placeholder="Enter number"
                   value={form.phone}
                   onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 placeholder-slate-400 outline-none transition"
+                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 placeholder-slate-500 outline-none transition"
                 />
               </div>
             </div>
@@ -485,7 +485,7 @@ export default function FormView({
                   placeholder="Enter father_name"
                   value={form.fatherName}
                   onChange={(e) => setForm((f) => ({ ...f, fatherName: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 placeholder-slate-400 outline-none transition"
+                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 placeholder-slate-500 outline-none transition"
                 />
               </div>
 
@@ -494,7 +494,7 @@ export default function FormView({
                   Image
                 </label>
                 <div className="flex items-center gap-3 p-1.5 border border-slate-200 rounded-xl bg-white">
-                  <label className="px-3.5 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg cursor-pointer shadow-sm transition">
+                  <label className="px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg cursor-pointer shadow-sm transition">
                     Choose File
                     <input
                       type="file"
@@ -507,7 +507,7 @@ export default function FormView({
                       }}
                     />
                   </label>
-                  <span className="text-xs text-slate-500 truncate">
+                  <span className="text-xs text-slate-600 truncate">
                     {form.image || 'No file chosen'}
                   </span>
                 </div>
@@ -519,7 +519,7 @@ export default function FormView({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-8 py-2.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                className="px-8 py-2.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save'}
               </button>
@@ -539,7 +539,7 @@ export default function FormView({
             </div>
             <button
               onClick={openCreate}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow transition active:scale-95 cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow transition active:scale-95 cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Add
@@ -576,7 +576,7 @@ export default function FormView({
               <div className="relative" ref={colMenuRef}>
                 <button
                   onClick={() => setShowColMenu(!showColMenu)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-white bg-[#80229a] hover:bg-[#68167f] rounded-lg shadow-sm transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-white bg-[#fe4f29] hover:bg-[#e03e22] rounded-lg shadow-sm transition cursor-pointer"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   Column visibility
@@ -585,19 +585,19 @@ export default function FormView({
 
                 {showColMenu && (
                   <div className="absolute left-0 mt-1 w-48 bg-white border border-slate-200 rounded-xl shadow-xl z-30 p-2 space-y-1">
-                    <p className="text-[10px] uppercase font-bold text-slate-400 px-2 py-1">
+                    <p className="text-[10px] uppercase font-bold text-slate-600 px-2 py-1">
                       Toggle Columns
                     </p>
                     {ALL_COLUMNS.map((col) => (
                       <label
                         key={col.key}
-                        className="flex items-center gap-2 px-2 py-1 text-xs text-slate-700 hover:bg-purple-50 rounded cursor-pointer"
+                        className="flex items-center gap-2 px-2 py-1 text-xs text-slate-700 hover:bg-[#fff1ed] rounded cursor-pointer"
                       >
                         <input
                           type="checkbox"
                           checked={visibleCols.includes(col.key)}
                           onChange={() => toggleCol(col.key)}
-                          className="rounded text-[#80229a] h-3.5 w-3.5"
+                          className="rounded text-[#fe4f29] h-3.5 w-3.5"
                         />
                         {col.label}
                       </label>
@@ -617,7 +617,7 @@ export default function FormView({
                   setTableSearch(e.target.value);
                   setPage(1);
                 }}
-                className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#80229a] bg-white w-32 md:w-44"
+                className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#fe4f29] bg-white w-32 md:w-44"
                 placeholder=""
               />
             </div>
@@ -635,7 +635,7 @@ export default function FormView({
                     >
                       <div className="flex items-center gap-1">
                         FORM ID
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -647,7 +647,7 @@ export default function FormView({
                     >
                       <div className="flex items-center gap-1">
                         NAME
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -659,7 +659,7 @@ export default function FormView({
                     >
                       <div className="flex items-center gap-1">
                         FATHER NAME
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -671,7 +671,7 @@ export default function FormView({
                     >
                       <div className="flex items-center gap-1">
                         NUMBER
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -683,7 +683,7 @@ export default function FormView({
                     >
                       <div className="flex items-center gap-1">
                         GENDER
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -695,7 +695,7 @@ export default function FormView({
                     >
                       <div className="flex items-center gap-1">
                         DOB
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -703,7 +703,7 @@ export default function FormView({
                   <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700 text-right pr-6">
                     <div className="flex items-center justify-end gap-1">
                       ACTION
-                      <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                      <ArrowUpDown className="h-3 w-3 text-slate-600" />
                     </div>
                   </th>
                 </tr>
@@ -714,16 +714,16 @@ export default function FormView({
                   <tr>
                     <td
                       colSpan={visibleCols.length + 1}
-                      className="py-12 text-center text-slate-400 text-xs font-medium"
+                      className="py-12 text-center text-slate-600 text-xs font-medium"
                     >
                       {loading ? 'Loading...' : 'No data available in table'}
                     </td>
                   </tr>
                 ) : (
                   paginatedRecords.map((r) => (
-                    <tr key={r._id} className="hover:bg-purple-50/30 transition">
+                    <tr key={r._id} className="hover:bg-[#fff1ed]/30 transition">
                       {visibleCols.includes('formId') && (
-                        <td className="px-4 py-3 font-semibold text-[#80229a]">
+                        <td className="px-4 py-3 font-semibold text-[#fe4f29]">
                           {r.formId || '—'}
                         </td>
                       )}
@@ -785,7 +785,7 @@ export default function FormView({
 
           {/* Pagination Footer */}
           <div className="flex items-center justify-between px-5 py-3.5 border-t border-slate-100 bg-slate-50/40">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Showing {filteredRecords.length === 0 ? 0 : (page - 1) * pageSize + 1} to{' '}
               {Math.min(page * pageSize, filteredRecords.length)} of {filteredRecords.length} entries
             </p>
@@ -793,7 +793,7 @@ export default function FormView({
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+                className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
               >
                 Previous
               </button>
@@ -803,8 +803,8 @@ export default function FormView({
                   onClick={() => setPage(pg)}
                   className={`w-7 h-7 rounded-lg text-xs font-semibold flex items-center justify-center transition cursor-pointer ${
                     pg === page
-                      ? 'bg-[#80229a] text-white shadow-sm'
-                      : 'text-slate-700 hover:bg-purple-50'
+                      ? 'bg-[#fe4f29] text-white shadow-sm'
+                      : 'text-slate-700 hover:bg-[#fff1ed]'
                   }`}
                 >
                   {pg}
@@ -813,7 +813,7 @@ export default function FormView({
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+                className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
               >
                 Next
               </button>

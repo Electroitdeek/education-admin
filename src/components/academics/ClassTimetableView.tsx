@@ -238,7 +238,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
             <button
               type="button"
               onClick={() => onNavigate?.('subjects')}
-              className="inline-flex items-center gap-1.5 text-[#80229a] hover:underline font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[#fe4f29] hover:underline font-medium cursor-pointer"
             >
               <GraduationCap className="w-4 h-4" />
               Academics
@@ -267,7 +267,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
                 <select
                   value={courseFilter}
                   onChange={(e) => setCourseFilter(e.target.value)}
-                  className="w-full h-10 px-3 text-sm bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#80229a]/30 focus:border-[#80229a] text-gray-700"
+                  className="w-full h-10 px-3 text-sm bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30 focus:border-[#fe4f29] text-gray-700"
                 >
                   <option value="">Select Course</option>
                   {COURSES.map((c) => (
@@ -285,7 +285,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
                 <select
                   value={semesterFilter}
                   onChange={(e) => setSemesterFilter(e.target.value)}
-                  className="w-full h-10 px-3 text-sm bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#80229a]/30 focus:border-[#80229a] text-gray-700"
+                  className="w-full h-10 px-3 text-sm bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30 focus:border-[#fe4f29] text-gray-700"
                 >
                   <option value="">Select Semester</option>
                   {SEMESTERS.map((s) => (
@@ -310,7 +310,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-semibold shadow-xs transition disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold shadow-xs transition disabled:opacity-60 cursor-pointer"
               >
                 {loading ? (
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -347,7 +347,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
                 <button
                   type="button"
                   onClick={handleOpenAddModal}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-semibold shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold shadow-xs cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add Slot
                 </button>
@@ -369,7 +369,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
                     onClick={() => setActiveDay(day)}
                     className={`px-3.5 py-2 text-xs font-medium border-b-2 transition cursor-pointer ${
                       active
-                        ? 'border-[#80229a] text-[#80229a]'
+                        ? 'border-[#fe4f29] text-[#fe4f29]'
                         : 'border-transparent text-gray-500 hover:text-gray-800'
                     }`}
                   >
@@ -381,7 +381,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
 
             {loading ? (
               <div className="p-12 flex items-center justify-center gap-2 text-sm text-gray-500">
-                <RefreshCw className="w-4 h-4 animate-spin text-[#80229a]" />
+                <RefreshCw className="w-4 h-4 animate-spin text-[#fe4f29]" />
                 Loading timetable...
               </div>
             ) : (
@@ -407,9 +407,9 @@ export default function ClassTimetableView({ onNavigate }: Props) {
                       </tr>
                     ) : (
                       displayedSlots.map((slot) => (
-                        <tr key={slot._id} className="hover:bg-purple-50/30">
+                        <tr key={slot._id} className="hover:bg-[#fff1ed]/30">
                           <td className="px-4 py-3 font-medium text-gray-800">{slot.day}</td>
-                          <td className="px-4 py-3 font-semibold text-[#80229a]">{slot.subject}</td>
+                          <td className="px-4 py-3 font-semibold text-[#fe4f29]">{slot.subject}</td>
                           <td className="px-4 py-3 text-gray-700">
                             <span className="inline-flex items-center gap-1">
                               <User className="w-3.5 h-3.5 text-gray-400" />
@@ -429,7 +429,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
                             </span>
                           </td>
                           <td className="px-4 py-3">
-                            <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-purple-100 text-[#80229a]">
+                            <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#fff1ed] text-[#fe4f29]">
                               {slot.classType}
                             </span>
                           </td>
@@ -461,7 +461,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
             onSubmit={handleCreateSlot}
             className="bg-white rounded-xl shadow-xl w-full max-w-lg overflow-hidden"
           >
-            <div className="px-5 py-4 bg-[#80229a] text-white flex items-center justify-between">
+            <div className="px-5 py-4 bg-[#fe4f29] text-white flex items-center justify-between">
               <span className="font-semibold text-sm">Add Timetable Slot</span>
               <button
                 type="button"
@@ -612,7 +612,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save Slot'}
               </button>
@@ -622,7 +622,7 @@ export default function ClassTimetableView({ onNavigate }: Props) {
       )}
 
       {/* NLET ERP Footer */}
-      <footer className="bg-[#80229a] text-white text-center py-3 px-4 text-xs mt-8">
+      <footer className="bg-[#fe4f29] text-white text-center py-3 px-4 text-xs mt-8">
         Copyright © 2026 NLET. All rights reserved. <span className="font-semibold">Version (5.6)</span>
       </footer>
     </div>

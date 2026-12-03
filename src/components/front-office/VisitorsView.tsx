@@ -392,7 +392,7 @@ export default function VisitorsView({
 
   const handlePrint = () => window.print();
 
-  const inp = 'w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 transition bg-white';
+  const inp = 'w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 transition bg-white';
   const lbl = 'block text-xs font-semibold text-slate-700 mb-1';
 
   return (
@@ -403,14 +403,14 @@ export default function VisitorsView({
           <FileText className="h-5 w-5 text-slate-700" />
           <h1 className="text-lg md:text-xl font-bold text-slate-800 tracking-tight">Visitors Book</h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <button
             onClick={() => onNavigate?.('dashboard')}
-            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             💼 Front Office
           </button>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
           <span className="font-semibold text-slate-800">Visitors Book</span>
         </div>
       </div>
@@ -545,8 +545,8 @@ export default function VisitorsView({
             {/* In Time */}
             <div>
               <label className={lbl}>In Time</label>
-              <div className="flex rounded-lg overflow-hidden border border-slate-200 focus-within:border-[#80229a] focus-within:ring-1 focus-within:ring-[#80229a]/20">
-                <span className="bg-[#80229a] text-white px-3 flex items-center justify-center shrink-0">
+              <div className="flex rounded-lg overflow-hidden border border-slate-200 focus-within:border-[#fe4f29] focus-within:ring-1 focus-within:ring-[#fe4f29]/20">
+                <span className="bg-[#fe4f29] text-white px-3 flex items-center justify-center shrink-0">
                   <Clock className="h-3.5 w-3.5" />
                 </span>
                 <input
@@ -562,8 +562,8 @@ export default function VisitorsView({
             {/* Out Time */}
             <div>
               <label className={lbl}>Out Time</label>
-              <div className="flex rounded-lg overflow-hidden border border-slate-200 focus-within:border-[#80229a] focus-within:ring-1 focus-within:ring-[#80229a]/20">
-                <span className="bg-[#80229a] text-white px-3 flex items-center justify-center shrink-0">
+              <div className="flex rounded-lg overflow-hidden border border-slate-200 focus-within:border-[#fe4f29] focus-within:ring-1 focus-within:ring-[#fe4f29]/20">
+                <span className="bg-[#fe4f29] text-white px-3 flex items-center justify-center shrink-0">
                   <Clock className="h-3.5 w-3.5" />
                 </span>
                 <input
@@ -586,7 +586,7 @@ export default function VisitorsView({
                     name="attachmentType"
                     checked={attachmentType === 'upload'}
                     onChange={() => setAttachmentType('upload')}
-                    className="accent-[#80229a]"
+                    className="accent-[#fe4f29]"
                   />
                   <span>Upload</span>
                 </label>
@@ -596,7 +596,7 @@ export default function VisitorsView({
                     name="attachmentType"
                     checked={attachmentType === 'capture'}
                     onChange={() => setAttachmentType('capture')}
-                    className="accent-[#80229a]"
+                    className="accent-[#fe4f29]"
                   />
                   <span>Capture</span>
                 </label>
@@ -604,20 +604,20 @@ export default function VisitorsView({
 
               {attachmentType === 'upload' ? (
                 <div className="border border-dashed border-slate-200 rounded-lg p-2.5 text-center bg-slate-50/50 hover:bg-slate-50 transition cursor-pointer">
-                  <Upload className="h-4 w-4 text-slate-400 mx-auto mb-1" />
+                  <Upload className="h-4 w-4 text-slate-600 mx-auto mb-1" />
                   <input
                     type="file"
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) setForm((f) => ({ ...f, attachment: file.name }));
                     }}
-                    className="text-[11px] text-slate-500 w-full"
+                    className="text-[11px] text-slate-600 w-full"
                   />
                 </div>
               ) : (
-                <div className="border border-dashed border-purple-200 rounded-lg p-3 text-center bg-purple-50/40">
-                  <Camera className="h-4 w-4 text-[#80229a] mx-auto mb-1" />
-                  <p className="text-[11px] text-[#80229a] font-medium">Capture photo via webcam</p>
+                <div className="border border-dashed border-[#ffb8a8] rounded-lg p-3 text-center bg-[#fff1ed]/40">
+                  <Camera className="h-4 w-4 text-[#fe4f29] mx-auto mb-1" />
+                  <p className="text-[11px] text-[#fe4f29] font-medium">Capture photo via webcam</p>
                 </div>
               )}
             </div>
@@ -648,7 +648,7 @@ export default function VisitorsView({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2 bg-[#80229a] hover:bg-[#68167f] disabled:opacity-60 text-white text-xs font-semibold rounded-lg shadow transition active:scale-95"
+                className="px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] disabled:opacity-60 text-white text-xs font-semibold rounded-lg shadow transition active:scale-95"
               >
                 {saving ? 'Saving...' : editingId ? 'Update' : 'Save'}
               </button>
@@ -710,7 +710,7 @@ export default function VisitorsView({
                   onClick={() => setShowColMenu(!showColMenu)}
                   className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition"
                 >
-                  <Eye className="h-3.5 w-3.5 text-[#80229a]" />
+                  <Eye className="h-3.5 w-3.5 text-[#fe4f29]" />
                   Column visibility
                   <ChevronDown
                     className={`h-3 w-3 transition-transform ${showColMenu ? 'rotate-180' : ''}`}
@@ -721,7 +721,7 @@ export default function VisitorsView({
                     {ALL_COLUMNS.map((col) => (
                       <label
                         key={col.key}
-                        className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-purple-50 cursor-pointer text-xs text-slate-700"
+                        className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-[#fff1ed] cursor-pointer text-xs text-slate-700"
                       >
                         <input
                           type="checkbox"
@@ -733,7 +733,7 @@ export default function VisitorsView({
                                 : visibleCols.filter((k) => k !== col.key)
                             );
                           }}
-                          className="accent-[#80229a]"
+                          className="accent-[#fe4f29]"
                         />
                         {col.label}
                       </label>
@@ -745,7 +745,7 @@ export default function VisitorsView({
 
             {/* Right: Search */}
             <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5">
-              <span className="text-xs text-slate-500 font-medium">Search:</span>
+              <span className="text-xs text-slate-600 font-medium">Search:</span>
               <input
                 type="text"
                 placeholder=""
@@ -754,7 +754,7 @@ export default function VisitorsView({
                   setTableSearch(e.target.value);
                   setPage(1);
                 }}
-                className="w-36 text-xs text-slate-700 placeholder-slate-400 bg-transparent focus:outline-none"
+                className="w-36 text-xs text-slate-700 placeholder-slate-500 bg-transparent focus:outline-none"
               />
             </div>
           </div>
@@ -762,13 +762,13 @@ export default function VisitorsView({
           {/* Table */}
           {loading ? (
             <div className="py-20 text-center">
-              <div className="inline-block h-7 w-7 animate-spin rounded-full border-4 border-[#80229a]/20 border-t-[#80229a]" />
-              <p className="mt-3 text-xs text-slate-400">Loading visitors...</p>
+              <div className="inline-block h-7 w-7 animate-spin rounded-full border-4 border-[#fe4f29]/20 border-t-[#fe4f29]" />
+              <p className="mt-3 text-xs text-slate-600">Loading visitors...</p>
             </div>
           ) : pagedRecords.length === 0 ? (
             <div className="py-20 text-center">
               <FileText className="h-10 w-10 text-slate-200 mx-auto mb-3" />
-              <p className="text-slate-400 text-sm font-medium">No visitor records found</p>
+              <p className="text-slate-600 text-sm font-medium">No visitor records found</p>
               <p className="text-slate-300 text-xs mt-1">
                 Fill the &quot;Add Visitors&quot; form on the left to add a record
               </p>
@@ -787,7 +787,7 @@ export default function VisitorsView({
                           pagedRecords.every((r) => selectedIds.includes(r._id!))
                         }
                         onChange={(e) => handleSelectAll(e.target.checked)}
-                        className="accent-[#80229a] cursor-pointer"
+                        className="accent-[#fe4f29] cursor-pointer"
                       />
                     </th>
 
@@ -802,7 +802,7 @@ export default function VisitorsView({
                       >
                         <div className="flex items-center gap-1">
                           PURPOSE
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                     )}
@@ -814,7 +814,7 @@ export default function VisitorsView({
                       >
                         <div className="flex items-center gap-1">
                           NAME
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                     )}
@@ -850,7 +850,7 @@ export default function VisitorsView({
                       >
                         <div className="flex items-center gap-1">
                           DATE
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                     )}
@@ -879,8 +879,8 @@ export default function VisitorsView({
                     return (
                       <tr
                         key={r._id}
-                        className={`hover:bg-purple-50/30 transition ${
-                          isSelected ? 'bg-purple-50/50' : ''
+                        className={`hover:bg-[#fff1ed]/30 transition ${
+                          isSelected ? 'bg-[#fff1ed]/50' : ''
                         }`}
                       >
                         {/* Row Checkbox */}
@@ -889,7 +889,7 @@ export default function VisitorsView({
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => handleToggleRow(r._id!)}
-                            className="accent-[#80229a] cursor-pointer"
+                            className="accent-[#fe4f29] cursor-pointer"
                           />
                         </td>
 
@@ -991,7 +991,7 @@ export default function VisitorsView({
           {/* Table Bottom Pagination */}
           {!loading && filteredRecords.length > 0 && (
             <div className="flex items-center justify-between px-5 py-3.5 border-t border-slate-100 bg-slate-50/40">
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Showing{' '}
                 <span className="font-semibold text-slate-700">
                   {(page - 1) * pageSize + 1}
@@ -1008,7 +1008,7 @@ export default function VisitorsView({
                 <button
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition"
+                  className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition"
                 >
                   Previous
                 </button>
@@ -1018,8 +1018,8 @@ export default function VisitorsView({
                     onClick={() => setPage(pg)}
                     className={`w-7 h-7 rounded-lg text-xs font-semibold flex items-center justify-center transition ${
                       pg === page
-                        ? 'bg-[#80229a] text-white shadow-sm'
-                        : 'text-slate-700 hover:bg-purple-50'
+                        ? 'bg-[#fe4f29] text-white shadow-sm'
+                        : 'text-slate-700 hover:bg-[#fff1ed]'
                     }`}
                   >
                     {pg}
@@ -1028,7 +1028,7 @@ export default function VisitorsView({
                 <button
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
-                  className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition"
+                  className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition"
                 >
                   Next
                 </button>
@@ -1041,7 +1041,7 @@ export default function VisitorsView({
       {/* Floating Scroll to Top button */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="fixed bottom-6 right-6 h-10 w-10 rounded-full bg-[#80229a] hover:bg-[#68167f] text-white flex items-center justify-center shadow-lg transition active:scale-95 z-20"
+        className="fixed bottom-6 right-6 h-10 w-10 rounded-full bg-[#fe4f29] hover:bg-[#e03e22] text-white flex items-center justify-center shadow-lg transition active:scale-95 z-20"
         title="Scroll to Top"
       >
         <ChevronUp className="h-5 w-5" />

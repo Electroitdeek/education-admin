@@ -199,10 +199,10 @@ export default function ExaminationReportsView({ onNavigate }: Props) {
           <FileText className="w-6 h-6 text-slate-700" />
           <h1 className="text-xl font-bold text-slate-800">Examination Reports</h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <span
             onClick={() => onNavigate?.('term-list')}
-            className="text-[#80229a] font-medium cursor-pointer hover:underline"
+            className="text-[#fe4f29] font-medium cursor-pointer hover:underline"
           >
             Examination
           </span>
@@ -226,8 +226,8 @@ export default function ExaminationReportsView({ onNavigate }: Props) {
               }}
               className={`bg-white rounded-xl p-4 flex items-center gap-3.5 text-left transition cursor-pointer shadow-sm border ${
                 isActive
-                  ? 'border-[#80229a]/40 border-b-4 border-b-[#80229a]'
-                  : 'border-slate-200/80 hover:border-purple-200'
+                  ? 'border-[#fe4f29]/40 border-b-4 border-b-[#fe4f29]'
+                  : 'border-slate-200/80 hover:border-[#ffb8a8]'
               }`}
             >
               <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center shrink-0">
@@ -238,8 +238,8 @@ export default function ExaminationReportsView({ onNavigate }: Props) {
                 )}
               </div>
               <div>
-                <div className="text-xs font-bold tracking-wide text-[#80229a]">{card.title}</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">{card.subtitle}</div>
+                <div className="text-xs font-bold tracking-wide text-[#fe4f29]">{card.title}</div>
+                <div className="text-[11px] text-slate-600 mt-0.5">{card.subtitle}</div>
               </div>
             </button>
           );
@@ -328,7 +328,7 @@ export default function ExaminationReportsView({ onNavigate }: Props) {
                 type="button"
                 onClick={handleSearch}
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#80229a] hover:bg-[#6b1b82] rounded-lg shadow-sm transition cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#fe4f29] hover:bg-[#6b1b82] rounded-lg shadow-sm transition cursor-pointer disabled:opacity-60"
               >
                 <Search className="w-3.5 h-3.5" /> {loading ? 'Searching...' : 'Search'}
               </button>
@@ -346,14 +346,14 @@ export default function ExaminationReportsView({ onNavigate }: Props) {
               <button
                 type="button"
                 onClick={exportCsv}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#80229a] text-white text-xs font-semibold rounded-lg cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#fe4f29] text-white text-xs font-semibold rounded-lg cursor-pointer"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" /> CSV
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#80229a] text-white text-xs font-semibold rounded-lg cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#fe4f29] text-white text-xs font-semibold rounded-lg cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" /> Print
               </button>
@@ -377,7 +377,7 @@ export default function ExaminationReportsView({ onNavigate }: Props) {
               <tbody className="divide-y divide-slate-100">
                 {rows.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-8 text-center text-slate-400">
+                    <td colSpan={8} className="px-4 py-8 text-center text-slate-600">
                       No records found for selected criteria
                     </td>
                   </tr>
@@ -394,7 +394,7 @@ export default function ExaminationReportsView({ onNavigate }: Props) {
                       <td className="px-4 py-2.5">
                         {r.totalMarks} / {r.maxMarks}
                       </td>
-                      <td className="px-4 py-2.5 font-bold text-[#80229a]">{r.grade}</td>
+                      <td className="px-4 py-2.5 font-bold text-[#fe4f29]">{r.grade}</td>
                       <td className="px-4 py-2.5">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${

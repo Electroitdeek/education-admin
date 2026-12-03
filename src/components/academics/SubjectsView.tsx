@@ -180,7 +180,7 @@ export default function SubjectsView({ onNavigate }: Props) {
             <button
               type="button"
               onClick={() => onNavigate?.('class-timetable')}
-              className="inline-flex items-center gap-1.5 text-[#80229a] hover:underline font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[#fe4f29] hover:underline font-medium cursor-pointer"
             >
               <GraduationCap className="w-4 h-4" />
               Academics
@@ -211,7 +211,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                     setCredits('0');
                     setType('Theory');
                   }}
-                  className="text-xs text-[#80229a] hover:underline cursor-pointer"
+                  className="text-xs text-[#fe4f29] hover:underline cursor-pointer"
                 >
                   Cancel Edit
                 </button>
@@ -229,7 +229,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter name"
-                  className="w-full h-9 px-3 border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                  className="w-full h-9 px-3 border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -240,7 +240,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
                   placeholder="Enter code"
-                  className="w-full h-9 px-3 border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                  className="w-full h-9 px-3 border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -252,7 +252,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                   value={credits}
                   onChange={(e) => setCredits(e.target.value)}
                   placeholder="Enter credits"
-                  className="w-full h-9 px-3 border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                  className="w-full h-9 px-3 border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -268,7 +268,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                         name="subType"
                         checked={type === t}
                         onChange={() => setType(t)}
-                        className="accent-[#80229a]"
+                        className="accent-[#fe4f29]"
                       />
                       <span className="text-gray-700">{t}</span>
                     </label>
@@ -280,7 +280,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 rounded-md bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-semibold shadow-xs transition disabled:opacity-60 cursor-pointer"
+                  className="px-4 py-2 rounded-md bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold shadow-xs transition disabled:opacity-60 cursor-pointer"
                 >
                   {saving ? 'Saving...' : 'Save'}
                 </button>
@@ -297,7 +297,7 @@ export default function SubjectsView({ onNavigate }: Props) {
 
             <div className="p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-1 bg-[#80229a] rounded-md p-1">
+                <div className="flex items-center gap-1 bg-[#fe4f29] rounded-md p-1">
                   <button
                     type="button"
                     onClick={() =>
@@ -342,7 +342,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="h-8 px-2.5 border border-gray-300 rounded focus:outline-none focus:border-[#80229a]"
+                    className="h-8 px-2.5 border border-gray-300 rounded focus:outline-none focus:border-[#fe4f29]"
                   />
                 </div>
               </div>
@@ -362,7 +362,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                     {loading ? (
                       <tr>
                         <td colSpan={5} className="px-4 py-10 text-center text-gray-500">
-                          <RefreshCw className="w-4 h-4 animate-spin inline mr-2 text-[#80229a]" />
+                          <RefreshCw className="w-4 h-4 animate-spin inline mr-2 text-[#fe4f29]" />
                           Loading subjects...
                         </td>
                       </tr>
@@ -374,7 +374,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                       </tr>
                     ) : (
                       filtered.map((s) => (
-                        <tr key={s._id} className="hover:bg-purple-50/30">
+                        <tr key={s._id} className="hover:bg-[#fff1ed]/30">
                           <td className="px-4 py-3 font-medium text-gray-800">{s.name}</td>
                           <td className="px-4 py-3 text-gray-700">{s.type}</td>
                           <td className="px-4 py-3 text-gray-600">{s.code || ''}</td>
@@ -385,7 +385,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                               onClick={() =>
                                 setOpenActionId(openActionId === s._id ? null : s._id)
                               }
-                              className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#80229a] text-white text-xs font-medium cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#fe4f29] text-white text-xs font-medium cursor-pointer"
                             >
                               Action <ChevronDown className="w-3 h-3" />
                             </button>
@@ -394,7 +394,7 @@ export default function SubjectsView({ onNavigate }: Props) {
                                 <button
                                   type="button"
                                   onClick={() => handleEdit(s)}
-                                  className="w-full px-3 py-1.5 text-xs text-gray-700 hover:bg-purple-50 cursor-pointer"
+                                  className="w-full px-3 py-1.5 text-xs text-gray-700 hover:bg-[#fff1ed] cursor-pointer"
                                 >
                                   Edit
                                 </button>
@@ -419,7 +419,7 @@ export default function SubjectsView({ onNavigate }: Props) {
         </div>
       </div>
 
-      <footer className="bg-[#80229a] text-white text-center py-3 px-4 text-xs mt-8">
+      <footer className="bg-[#fe4f29] text-white text-center py-3 px-4 text-xs mt-8">
         Copyright © 2026 NLET. All rights reserved. <span className="font-semibold">Version (5.6)</span>
       </footer>
     </div>

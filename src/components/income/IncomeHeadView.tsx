@@ -208,7 +208,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           {/* Hand holding cash symbol */}
-          <div className="text-xl text-[#80229a] font-bold">
+          <div className="text-xl text-[#fe4f29] font-bold">
             💰
           </div>
           <h1 className="text-xl font-bold text-slate-800">Income Head</h1>
@@ -217,11 +217,11 @@ export default function IncomeHeadView({ onNavigate }: Props) {
         <div className="flex items-center gap-2 text-xs font-semibold">
           <span
             onClick={() => onNavigate?.('add-income')}
-            className="text-[#80229a] hover:underline cursor-pointer flex items-center gap-1"
+            className="text-[#fe4f29] hover:underline cursor-pointer flex items-center gap-1"
           >
             <span>💵</span> Income
           </span>
-          <span className="text-slate-400">/</span>
+          <span className="text-slate-600">/</span>
           <span className="text-slate-600">Income Head</span>
         </div>
       </div>
@@ -232,7 +232,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
         <div className="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
             <div className="flex items-center gap-2">
-              <FileEdit className="w-4 h-4 text-[#80229a]" />
+              <FileEdit className="w-4 h-4 text-[#fe4f29]" />
               <h2 className="text-sm font-bold text-slate-800">
                 {editingId ? 'Edit Income Head' : 'Add / Edit Income Head'}
               </h2>
@@ -256,7 +256,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
                 placeholder="Enter Income Head"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
               />
             </div>
 
@@ -272,7 +272,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
                 placeholder="Enter Amount"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
               />
             </div>
 
@@ -285,7 +285,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] resize-none"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] resize-none"
               />
             </div>
 
@@ -303,7 +303,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-xl font-bold transition shadow-sm disabled:opacity-50"
+                className="px-6 py-2 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-xl font-bold transition shadow-sm disabled:opacity-50"
               >
                 {saving ? 'Saving...' : 'Save'}
               </button>
@@ -316,10 +316,10 @@ export default function IncomeHeadView({ onNavigate }: Props) {
           {/* Header */}
           <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
             <div className="flex items-center gap-2">
-              <ListFilter className="w-4 h-4 text-[#80229a]" />
+              <ListFilter className="w-4 h-4 text-[#fe4f29]" />
               <h2 className="text-sm font-bold text-slate-800">Income Head List</h2>
             </div>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-purple-50 text-[#80229a] font-bold">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#fff1ed] text-[#fe4f29] font-bold">
               {sortedAndFilteredHeads.length} heads
             </span>
           </div>
@@ -330,28 +330,28 @@ export default function IncomeHeadView({ onNavigate }: Props) {
             <div className="flex items-center gap-1 relative">
               <button
                 onClick={handleCopy}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Copy to Clipboard"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
               <button
                 onClick={handleExportCSV}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Export as CSV"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={handleExportCSV}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Export as Excel"
               >
                 <FileText className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => window.print()}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Print List"
               >
                 <Printer className="w-3.5 h-3.5" />
@@ -361,7 +361,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
               <div className="relative">
                 <button
                   onClick={() => setShowColMenu(!showColMenu)}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#80229a] text-white text-xs font-semibold hover:bg-[#6c1c82] transition ml-1"
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold hover:bg-[#6c1c82] transition ml-1"
                 >
                   <Columns className="w-3.5 h-3.5" />
                   <span>Column visibility ▾</span>
@@ -379,7 +379,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
                           onChange={() =>
                             setVisibleColumns({ ...visibleColumns, [col]: !val })
                           }
-                          className="rounded text-[#80229a] focus:ring-purple-200"
+                          className="rounded text-[#fe4f29] focus:ring-[#ffd5cb]"
                         />
                         <span>{col}</span>
                       </label>
@@ -396,7 +396,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] w-36 sm:w-44"
+                className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] w-36 sm:w-44"
               />
             </div>
           </div>
@@ -413,7 +413,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
                     >
                       <div className="flex items-center gap-1.5">
                         <span>INCOME HEAD</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                        <ArrowUpDown className="w-3 h-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -424,16 +424,16 @@ export default function IncomeHeadView({ onNavigate }: Props) {
               <tbody className="divide-y divide-slate-100 text-xs">
                 {loading ? (
                   <tr>
-                    <td colSpan={3} className="py-8 text-center text-slate-400">
+                    <td colSpan={3} className="py-8 text-center text-slate-600">
                       <div className="flex items-center justify-center gap-2">
-                        <RefreshCw className="w-4 h-4 animate-spin text-[#80229a]" />
+                        <RefreshCw className="w-4 h-4 animate-spin text-[#fe4f29]" />
                         <span>Processing...</span>
                       </div>
                     </td>
                   </tr>
                 ) : sortedAndFilteredHeads.length === 0 ? (
                   <tr>
-                    <td colSpan={3} className="py-8 text-center text-slate-400">
+                    <td colSpan={3} className="py-8 text-center text-slate-600">
                       No data available in table
                     </td>
                   </tr>
@@ -459,7 +459,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
                               onClick={() =>
                                 setOpenActionId(openActionId === head._id ? null : head._id)
                               }
-                              className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#80229a] hover:bg-[#6c1c82] text-white text-[11px] font-semibold transition"
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#fe4f29] hover:bg-[#6c1c82] text-white text-[11px] font-semibold transition"
                             >
                               <span>Action</span>
                               <ChevronDown className="w-3 h-3" />
@@ -471,7 +471,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
                                 <button
                                   type="button"
                                   onClick={() => handleEdit(head)}
-                                  className="w-full text-left px-3 py-1.5 hover:bg-purple-50 text-slate-700 hover:text-[#80229a] flex items-center gap-2"
+                                  className="w-full text-left px-3 py-1.5 hover:bg-[#fff1ed] text-slate-700 hover:text-[#fe4f29] flex items-center gap-2"
                                 >
                                   <Edit className="w-3.5 h-3.5 text-blue-600" />
                                   <span>Edit</span>
@@ -497,7 +497,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
           </div>
 
           {/* Table Footer matching Screenshot: Showing 1 to 2 of 2 entries */}
-          <div className="p-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+          <div className="p-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
             <span>
               Showing {sortedAndFilteredHeads.length ? 1 : 0} to{' '}
               {sortedAndFilteredHeads.length} of {sortedAndFilteredHeads.length} entries
@@ -509,7 +509,7 @@ export default function IncomeHeadView({ onNavigate }: Props) {
               >
                 Previous
               </button>
-              <button className="px-2.5 py-1 rounded bg-[#80229a] text-white font-bold">
+              <button className="px-2.5 py-1 rounded bg-[#fe4f29] text-white font-bold">
                 1
               </button>
               <button

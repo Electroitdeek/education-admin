@@ -358,21 +358,21 @@ export default function GatePassView({
       {/* ─── Breadcrumb & Title Bar ─────────────────────────────── */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="h-6 w-6 rounded bg-[#80229a] text-white flex items-center justify-center text-xs font-bold shadow-sm">
+          <div className="h-6 w-6 rounded bg-[#fe4f29] text-white flex items-center justify-center text-xs font-bold shadow-sm">
             📇
           </div>
           <h1 className="text-lg md:text-xl font-bold text-slate-800 tracking-tight">
             Gate Pass
           </h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <button
             onClick={() => onNavigate?.('dashboard')}
-            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             💼 Front Office
           </button>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
           <span className="font-semibold text-slate-800">Gate Pass</span>
         </div>
       </div>
@@ -409,7 +409,7 @@ export default function GatePassView({
               <button
                 type="button"
                 onClick={handleCancel}
-                className="text-xs text-slate-400 hover:text-slate-600 underline cursor-pointer"
+                className="text-xs text-slate-600 hover:text-slate-600 underline cursor-pointer"
               >
                 Cancel
               </button>
@@ -432,12 +432,12 @@ export default function GatePassView({
                 <select
                   value={form.type}
                   onChange={(e) => setForm((f) => ({ ...f, type: e.target.value }))}
-                  className="w-full px-3.5 py-2 text-xs border border-purple-300 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-purple-50/20 text-slate-700 outline-none transition appearance-none cursor-pointer"
+                  className="w-full px-3.5 py-2 text-xs border border-[#ffb8a8] focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-[#fff1ed]/20 text-slate-700 outline-none transition appearance-none cursor-pointer"
                 >
                   <option value="Student">Student</option>
                   <option value="Staff">Staff</option>
                 </select>
-                <ChevronDown className="absolute right-3.5 top-2.5 h-4 w-4 text-slate-400 pointer-events-none" />
+                <ChevronDown className="absolute right-3.5 top-2.5 h-4 w-4 text-slate-600 pointer-events-none" />
               </div>
             </div>
 
@@ -453,7 +453,7 @@ export default function GatePassView({
                   placeholder=""
                   value={form.studentName}
                   onChange={(e) => setForm((f) => ({ ...f, studentName: e.target.value }))}
-                  className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 placeholder-slate-400 outline-none transition"
+                  className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 placeholder-slate-500 outline-none transition"
                 />
               </div>
             ) : (
@@ -467,7 +467,7 @@ export default function GatePassView({
                   placeholder=""
                   value={form.staffName}
                   onChange={(e) => setForm((f) => ({ ...f, staffName: e.target.value }))}
-                  className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 placeholder-slate-400 outline-none transition"
+                  className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 placeholder-slate-500 outline-none transition"
                 />
               </div>
             )}
@@ -505,8 +505,8 @@ export default function GatePassView({
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 In Time
               </label>
-              <div className="flex items-stretch rounded-xl overflow-hidden border border-slate-200 focus-within:border-[#80229a]">
-                <div className="bg-[#80229a] text-white px-3 flex items-center justify-center">
+              <div className="flex items-stretch rounded-xl overflow-hidden border border-slate-200 focus-within:border-[#fe4f29]">
+                <div className="bg-[#fe4f29] text-white px-3 flex items-center justify-center">
                   <Clock className="h-4 w-4" />
                 </div>
                 <input
@@ -514,7 +514,7 @@ export default function GatePassView({
                   placeholder="In time"
                   value={form.inTime}
                   onChange={(e) => setForm((f) => ({ ...f, inTime: e.target.value }))}
-                  className="w-full px-3.5 py-2 text-xs bg-[#eef2f8] text-slate-700 placeholder-slate-400 outline-none"
+                  className="w-full px-3.5 py-2 text-xs bg-[#eef2f8] text-slate-700 placeholder-slate-500 outline-none"
                 />
               </div>
             </div>
@@ -524,8 +524,8 @@ export default function GatePassView({
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Out Time
               </label>
-              <div className="flex items-stretch rounded-xl overflow-hidden border border-slate-200 focus-within:border-[#80229a]">
-                <div className="bg-[#80229a] text-white px-3 flex items-center justify-center">
+              <div className="flex items-stretch rounded-xl overflow-hidden border border-slate-200 focus-within:border-[#fe4f29]">
+                <div className="bg-[#fe4f29] text-white px-3 flex items-center justify-center">
                   <Clock className="h-4 w-4" />
                 </div>
                 <input
@@ -533,7 +533,7 @@ export default function GatePassView({
                   placeholder="Out time"
                   value={form.outTime}
                   onChange={(e) => setForm((f) => ({ ...f, outTime: e.target.value }))}
-                  className="w-full px-3.5 py-2 text-xs bg-[#eef2f8] text-slate-700 placeholder-slate-400 outline-none"
+                  className="w-full px-3.5 py-2 text-xs bg-[#eef2f8] text-slate-700 placeholder-slate-500 outline-none"
                 />
               </div>
             </div>
@@ -547,7 +547,7 @@ export default function GatePassView({
                 rows={4}
                 value={form.note}
                 onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))}
-                className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none resize-y transition"
+                className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none resize-y transition"
               />
             </div>
 
@@ -565,7 +565,7 @@ export default function GatePassView({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                className="px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Saving...' : editingId ? 'Update' : 'Save'}
               </button>
@@ -613,7 +613,7 @@ export default function GatePassView({
               <div className="relative" ref={colMenuRef}>
                 <button
                   onClick={() => setShowColMenu(!showColMenu)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-white bg-[#80229a] hover:bg-[#68167f] rounded-lg shadow-sm transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-white bg-[#fe4f29] hover:bg-[#e03e22] rounded-lg shadow-sm transition cursor-pointer"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   Column visibility
@@ -622,19 +622,19 @@ export default function GatePassView({
 
                 {showColMenu && (
                   <div className="absolute left-0 mt-1 w-48 bg-white border border-slate-200 rounded-xl shadow-xl z-30 p-2 space-y-1">
-                    <p className="text-[10px] uppercase font-bold text-slate-400 px-2 py-1">
+                    <p className="text-[10px] uppercase font-bold text-slate-600 px-2 py-1">
                       Toggle Columns
                     </p>
                     {ALL_COLUMNS.map((col) => (
                       <label
                         key={col.key}
-                        className="flex items-center gap-2 px-2 py-1 text-xs text-slate-700 hover:bg-purple-50 rounded cursor-pointer"
+                        className="flex items-center gap-2 px-2 py-1 text-xs text-slate-700 hover:bg-[#fff1ed] rounded cursor-pointer"
                       >
                         <input
                           type="checkbox"
                           checked={visibleCols.includes(col.key)}
                           onChange={() => toggleCol(col.key)}
-                          className="rounded text-[#80229a] h-3.5 w-3.5"
+                          className="rounded text-[#fe4f29] h-3.5 w-3.5"
                         />
                         {col.label}
                       </label>
@@ -654,7 +654,7 @@ export default function GatePassView({
                   setTableSearch(e.target.value);
                   setPage(1);
                 }}
-                className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#80229a] bg-white w-32 md:w-44"
+                className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#fe4f29] bg-white w-32 md:w-44"
                 placeholder=""
               />
             </div>
@@ -668,7 +668,7 @@ export default function GatePassView({
                   <th className="px-3 py-3 w-10 text-[11px] font-bold text-slate-700">
                     <div className="flex items-center gap-1">
                       #
-                      <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                      <ArrowUpDown className="h-3 w-3 text-slate-600" />
                     </div>
                   </th>
 
@@ -679,7 +679,7 @@ export default function GatePassView({
                     >
                       <div className="flex items-center gap-1">
                         STUDENT NAME
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -691,7 +691,7 @@ export default function GatePassView({
                     >
                       <div className="flex items-center gap-1">
                         STAFF NAME
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -703,7 +703,7 @@ export default function GatePassView({
                     >
                       <div className="flex items-center gap-1">
                         START DATE
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -715,7 +715,7 @@ export default function GatePassView({
                     >
                       <div className="flex items-center gap-1">
                         END DATE
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -749,15 +749,15 @@ export default function GatePassView({
                   <tr>
                     <td
                       colSpan={visibleCols.length + 2}
-                      className="py-12 text-center text-slate-400 text-xs font-medium"
+                      className="py-12 text-center text-slate-600 text-xs font-medium"
                     >
                       {loading ? 'Loading...' : 'No data available in table'}
                     </td>
                   </tr>
                 ) : (
                   paginatedRecords.map((r, idx) => (
-                    <tr key={r._id || idx} className="hover:bg-purple-50/30 transition">
-                      <td className="px-3 py-3 text-slate-500 font-mono text-xs">
+                    <tr key={r._id || idx} className="hover:bg-[#fff1ed]/30 transition">
+                      <td className="px-3 py-3 text-slate-600 font-mono text-xs">
                         {(page - 1) * pageSize + idx + 1}
                       </td>
 
@@ -798,7 +798,7 @@ export default function GatePassView({
                       )}
 
                       {visibleCols.includes('note') && (
-                        <td className="px-3 py-3 text-slate-500 max-w-xs truncate">
+                        <td className="px-3 py-3 text-slate-600 max-w-xs truncate">
                           {r.note || '—'}
                         </td>
                       )}
@@ -830,7 +830,7 @@ export default function GatePassView({
 
           {/* Pagination Footer */}
           <div className="flex items-center justify-between px-5 py-3.5 border-t border-slate-100 bg-slate-50/40">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Showing {filteredRecords.length === 0 ? 0 : (page - 1) * pageSize + 1} to{' '}
               {Math.min(page * pageSize, filteredRecords.length)} of {filteredRecords.length} entries
             </p>
@@ -838,7 +838,7 @@ export default function GatePassView({
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+                className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
               >
                 Previous
               </button>
@@ -848,8 +848,8 @@ export default function GatePassView({
                   onClick={() => setPage(pg)}
                   className={`w-7 h-7 rounded-lg text-xs font-semibold flex items-center justify-center transition cursor-pointer ${
                     pg === page
-                      ? 'bg-[#80229a] text-white shadow-sm'
-                      : 'text-slate-700 hover:bg-purple-50'
+                      ? 'bg-[#fe4f29] text-white shadow-sm'
+                      : 'text-slate-700 hover:bg-[#fff1ed]'
                   }`}
                 >
                   {pg}
@@ -858,7 +858,7 @@ export default function GatePassView({
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+                className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
               >
                 Next
               </button>

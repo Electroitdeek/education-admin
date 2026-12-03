@@ -130,7 +130,7 @@ const REPORT_CARDS: ReportItem[] = [
     title: 'DCR',
     subtitle: 'DCR',
     type: 'dcr',
-    color: 'from-indigo-500 to-purple-600',
+    color: 'from-indigo-500 to-[#e03e22]',
     iconType: 'bars',
   },
   {
@@ -146,7 +146,7 @@ const REPORT_CARDS: ReportItem[] = [
     title: 'FEE TYPE ASSIGNED REPORT',
     subtitle: 'Fee Type Assigned Report',
     type: 'type_assigned',
-    color: 'from-purple-500 to-indigo-600',
+    color: 'from-[#fff1ed]0 to-indigo-600',
     iconType: 'chart_line',
   },
   {
@@ -467,28 +467,28 @@ export default function FeesReportsView({
         </div>
 
         {/* Breadcrumb matching screenshot: 👛 Fees Collection / Fees Reports */}
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
           <span className="text-sm">👛</span>
           <button
             onClick={() => onNavigate?.('collect-fee')}
-            className="hover:text-[#80229a] transition cursor-pointer"
+            className="hover:text-[#fe4f29] transition cursor-pointer"
           >
             Fees Collection
           </button>
-          <ChevronRight className="h-3 w-3 text-slate-400" />
+          <ChevronRight className="h-3 w-3 text-slate-600" />
           {activeReport ? (
             <>
               <button
                 onClick={() => setActiveReport(null)}
-                className="hover:text-[#80229a] transition cursor-pointer"
+                className="hover:text-[#fe4f29] transition cursor-pointer"
               >
                 Fees Reports
               </button>
-              <ChevronRight className="h-3 w-3 text-slate-400" />
-              <span className="text-[#80229a] font-semibold">{activeReport.subtitle}</span>
+              <ChevronRight className="h-3 w-3 text-slate-600" />
+              <span className="text-[#fe4f29] font-semibold">{activeReport.subtitle}</span>
             </>
           ) : (
-            <span className="text-[#80229a] font-semibold">Fees Reports</span>
+            <span className="text-[#fe4f29] font-semibold">Fees Reports</span>
           )}
         </div>
       </div>
@@ -505,7 +505,7 @@ export default function FeesReportsView({
                   setActiveReport(card);
                   setCurrentPage(1);
                 }}
-                className="bg-white rounded-xl p-4 border border-slate-100 shadow-sm hover:shadow-md hover:border-purple-200 transition-all duration-150 cursor-pointer flex items-center gap-4 group"
+                className="bg-white rounded-xl p-4 border border-slate-100 shadow-sm hover:shadow-md hover:border-[#ffb8a8] transition-all duration-150 cursor-pointer flex items-center gap-4 group"
               >
                 {/* Illustration Icon */}
                 <div className="p-2 bg-slate-50/80 rounded-xl group-hover:scale-105 transition transform">
@@ -514,7 +514,7 @@ export default function FeesReportsView({
 
                 {/* Report Titles matching screenshot */}
                 <div className="flex flex-col">
-                  <span className="text-xs font-bold text-[#80229a] tracking-wider uppercase group-hover:text-[#68167f] transition">
+                  <span className="text-xs font-bold text-[#fe4f29] tracking-wider uppercase group-hover:text-[#e03e22] transition">
                     {card.title}
                   </span>
                   <span className="text-xs font-medium text-slate-600 mt-0.5">
@@ -528,26 +528,26 @@ export default function FeesReportsView({
           {/* Aggregate Overview Bar at bottom of Hub */}
           {summary && (
             <div className="pt-4 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="p-3 bg-purple-50/70 rounded-xl border border-purple-100 text-center">
-                <div className="text-[11px] font-semibold text-slate-500 uppercase">Total Collected</div>
-                <div className="text-lg font-bold text-[#80229a] mt-0.5">
+              <div className="p-3 bg-[#fff1ed]/70 rounded-xl border border-[#ffd5cb] text-center">
+                <div className="text-[11px] font-semibold text-slate-600 uppercase">Total Collected</div>
+                <div className="text-lg font-bold text-[#fe4f29] mt-0.5">
                   ₹{summary.totalCollected.toLocaleString('en-IN')}
                 </div>
               </div>
               <div className="p-3 bg-rose-50/70 rounded-xl border border-rose-100 text-center">
-                <div className="text-[11px] font-semibold text-slate-500 uppercase">Outstanding Dues</div>
+                <div className="text-[11px] font-semibold text-slate-600 uppercase">Outstanding Dues</div>
                 <div className="text-lg font-bold text-rose-600 mt-0.5">
                   ₹{summary.totalDue.toLocaleString('en-IN')}
                 </div>
               </div>
               <div className="p-3 bg-emerald-50/70 rounded-xl border border-emerald-100 text-center">
-                <div className="text-[11px] font-semibold text-slate-500 uppercase">Today&apos;s Collection</div>
+                <div className="text-[11px] font-semibold text-slate-600 uppercase">Today&apos;s Collection</div>
                 <div className="text-lg font-bold text-emerald-700 mt-0.5">
                   ₹{summary.todayCollection.toLocaleString('en-IN')}
                 </div>
               </div>
               <div className="p-3 bg-blue-50/70 rounded-xl border border-blue-100 text-center">
-                <div className="text-[11px] font-semibold text-slate-500 uppercase">Advance Deposits</div>
+                <div className="text-[11px] font-semibold text-slate-600 uppercase">Advance Deposits</div>
                 <div className="text-lg font-bold text-blue-700 mt-0.5">
                   ₹{summary.totalAdvanceBalance.toLocaleString('en-IN')}
                 </div>
@@ -572,7 +572,7 @@ export default function FeesReportsView({
               </button>
               <div>
                 <h2 className="text-base font-bold text-slate-800">{activeReport.subtitle}</h2>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-600">
                   Comprehensive audit and accounting records for {activeReport.title}
                 </p>
               </div>
@@ -581,7 +581,7 @@ export default function FeesReportsView({
             {/* Quick Metrics */}
             {reportData && (
               <div className="hidden sm:flex items-center gap-3">
-                <span className="bg-purple-100 text-[#80229a] text-xs font-bold px-3 py-1 rounded-full">
+                <span className="bg-[#fff1ed] text-[#fe4f29] text-xs font-bold px-3 py-1 rounded-full">
                   Total Collected: ₹{reportData.totalCollected.toLocaleString('en-IN')}
                 </span>
                 <span className="bg-rose-100 text-rose-800 text-xs font-bold px-3 py-1 rounded-full">
@@ -594,7 +594,7 @@ export default function FeesReportsView({
           {/* Select Criteria Filter Card */}
           <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
             <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100">
-              <Search className="h-4 w-4 text-[#80229a]" />
+              <Search className="h-4 w-4 text-[#fe4f29]" />
               <h3 className="text-sm font-bold text-slate-700 tracking-wide">Select Criteria</h3>
             </div>
 
@@ -612,7 +612,7 @@ export default function FeesReportsView({
                   <select
                     value={course}
                     onChange={(e) => setCourse(e.target.value)}
-                    className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                    className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
                   >
                     <option value="">Select Course</option>
                     {COURSES.map((c) => (
@@ -630,7 +630,7 @@ export default function FeesReportsView({
                   <select
                     value={semester}
                     onChange={(e) => setSemester(e.target.value)}
-                    className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                    className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
                   >
                     <option value="">Select Semester</option>
                     {SEMESTERS.map((s) => (
@@ -648,7 +648,7 @@ export default function FeesReportsView({
                   <select
                     value={mode}
                     onChange={(e) => setMode(e.target.value)}
-                    className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                    className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
                   >
                     {PAYMENT_MODES.map((m) => (
                       <option key={m} value={m}>
@@ -663,7 +663,7 @@ export default function FeesReportsView({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex items-center gap-2 px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
+                  className="flex items-center gap-2 px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
                 >
                   <Search className="h-3.5 w-3.5" />
                   <span>{loading ? 'Searching...' : 'Search'}</span>
@@ -683,7 +683,7 @@ export default function FeesReportsView({
 
               <div className="flex items-center gap-2 flex-wrap">
                 {/* Export Buttons */}
-                <div className="flex items-center bg-[#80229a] text-white rounded-lg p-0.5 shadow-sm">
+                <div className="flex items-center bg-[#fe4f29] text-white rounded-lg p-0.5 shadow-sm">
                   <button
                     onClick={handleCopy}
                     title="Copy Table"
@@ -708,7 +708,7 @@ export default function FeesReportsView({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-slate-500 font-medium">Search:</span>
+                  <span className="text-xs text-slate-600 font-medium">Search:</span>
                   <input
                     type="text"
                     placeholder="Search records..."
@@ -717,7 +717,7 @@ export default function FeesReportsView({
                       setSearchQuery(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] w-52"
+                    className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] w-52"
                   />
                 </div>
               </div>
@@ -744,27 +744,27 @@ export default function FeesReportsView({
                 <tbody className="divide-y divide-slate-100 text-slate-700">
                   {loading ? (
                     <tr>
-                      <td colSpan={11} className="py-8 text-center text-slate-400">
-                        <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#80229a] border-t-transparent mb-2"></div>
+                      <td colSpan={11} className="py-8 text-center text-slate-600">
+                        <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#fe4f29] border-t-transparent mb-2"></div>
                         <div>Generating report...</div>
                       </td>
                     </tr>
                   ) : paginated.length === 0 ? (
                     <tr>
-                      <td colSpan={11} className="py-8 text-center text-slate-400 font-medium">
+                      <td colSpan={11} className="py-8 text-center text-slate-600 font-medium">
                         No records match the report criteria.
                       </td>
                     </tr>
                   ) : (
                     paginated.map((r, idx) => (
-                      <tr key={idx} className="hover:bg-purple-50/30 transition">
-                        <td className="py-3 px-3 text-center text-slate-400 font-semibold">
+                      <tr key={idx} className="hover:bg-[#fff1ed]/30 transition">
+                        <td className="py-3 px-3 text-center text-slate-600 font-semibold">
                           {(currentPage - 1) * pageSize + idx + 1}
                         </td>
                         <td className="py-3 px-3 font-mono font-medium text-slate-700">
                           {r.receiptNo}
                         </td>
-                        <td className="py-3 px-3 font-semibold text-[#80229a]">
+                        <td className="py-3 px-3 font-semibold text-[#fe4f29]">
                           {r.studentName}
                         </td>
                         <td className="py-3 px-3 font-mono text-slate-600">
@@ -785,11 +785,11 @@ export default function FeesReportsView({
                           ₹{r.balanceDue.toLocaleString('en-IN')}
                         </td>
                         <td className="py-3 px-3">
-                          <span className="bg-purple-50 text-[#80229a] px-2 py-0.5 rounded text-[10px] font-semibold">
+                          <span className="bg-[#fff1ed] text-[#fe4f29] px-2 py-0.5 rounded text-[10px] font-semibold">
                             {r.paymentMode}
                           </span>
                         </td>
-                        <td className="py-3 px-3 text-slate-500 font-medium">
+                        <td className="py-3 px-3 text-slate-600 font-medium">
                           {r.date}
                         </td>
                         <td className="py-3 px-3 text-center">
@@ -805,7 +805,7 @@ export default function FeesReportsView({
             </div>
 
             {/* Pagination */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-500">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-600">
               <div>
                 Showing {rows.length === 0 ? 0 : (currentPage - 1) * pageSize + 1} to{' '}
                 {Math.min(currentPage * pageSize, rows.length)} of {rows.length} entries
@@ -825,7 +825,7 @@ export default function FeesReportsView({
                     onClick={() => setCurrentPage(i + 1)}
                     className={`px-3 py-1 rounded font-semibold text-xs transition ${
                       currentPage === i + 1
-                        ? 'bg-[#80229a] text-white shadow-sm'
+                        ? 'bg-[#fe4f29] text-white shadow-sm'
                         : 'border border-slate-200 hover:bg-slate-50 text-slate-700'
                     }`}
                   >

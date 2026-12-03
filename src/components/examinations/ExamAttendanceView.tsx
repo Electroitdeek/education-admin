@@ -173,10 +173,10 @@ export default function ExamAttendanceView({ onNavigate }: Props) {
           <UserCheck className="w-6 h-6 text-slate-700" />
           <h1 className="text-xl font-bold text-slate-800">Attendance</h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <span
             onClick={() => onNavigate?.('term-list')}
-            className="text-[#80229a] font-medium cursor-pointer hover:underline"
+            className="text-[#fe4f29] font-medium cursor-pointer hover:underline"
           >
             Examinations
           </span>
@@ -201,7 +201,7 @@ export default function ExamAttendanceView({ onNavigate }: Props) {
               <select
                 value={selectedTerm}
                 onChange={(e) => setSelectedTerm(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
               >
                 <option value="">Select</option>
                 {terms.map((t) => (
@@ -219,7 +219,7 @@ export default function ExamAttendanceView({ onNavigate }: Props) {
               <select
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
               >
                 <option value="">Select Course</option>
                 {courses.map((c) => (
@@ -237,7 +237,7 @@ export default function ExamAttendanceView({ onNavigate }: Props) {
               <select
                 value={selectedSemester}
                 onChange={(e) => setSelectedSemester(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
               >
                 <option value="">Select Semester</option>
                 {semesters.map((s) => (
@@ -254,7 +254,7 @@ export default function ExamAttendanceView({ onNavigate }: Props) {
               type="button"
               onClick={handleSearch}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#80229a] hover:bg-[#6b1b82] rounded-lg shadow-sm transition cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#fe4f29] hover:bg-[#6b1b82] rounded-lg shadow-sm transition cursor-pointer disabled:opacity-60"
             >
               <Search className="w-3.5 h-3.5" /> {loading ? 'Searching...' : 'Search'}
             </button>
@@ -273,7 +273,7 @@ export default function ExamAttendanceView({ onNavigate }: Props) {
               type="button"
               onClick={handleSaveAll}
               disabled={saving || rows.length === 0}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#80229a] hover:bg-[#6b1b82] rounded-lg cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#fe4f29] hover:bg-[#6b1b82] rounded-lg cursor-pointer disabled:opacity-60"
             >
               <Save className="w-3.5 h-3.5" /> {saving ? 'Saving...' : 'Save Attendance'}
             </button>
@@ -295,7 +295,7 @@ export default function ExamAttendanceView({ onNavigate }: Props) {
               <tbody className="divide-y divide-slate-100 text-xs">
                 {rows.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-8 text-center text-slate-400">
+                    <td colSpan={8} className="px-4 py-8 text-center text-slate-600">
                       No active students found
                     </td>
                   </tr>
@@ -335,7 +335,7 @@ export default function ExamAttendanceView({ onNavigate }: Props) {
                             className="w-20 px-2 py-1 border border-slate-200 rounded"
                           />
                         </td>
-                        <td className="px-4 py-2.5 font-bold text-[#80229a]">{pct}%</td>
+                        <td className="px-4 py-2.5 font-bold text-[#fe4f29]">{pct}%</td>
                         <td className="px-4 py-2.5">
                           <input
                             value={r.remark}

@@ -254,15 +254,15 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
         </div>
 
         {/* Right Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
           <span
             onClick={() => onNavigate?.('student-admission')}
-            className="hover:text-[#80229a] cursor-pointer"
+            className="hover:text-[#fe4f29] cursor-pointer"
           >
             Student info
           </span>
           <span>/</span>
-          <span className="text-[#80229a] font-semibold">Inactive Students</span>
+          <span className="text-[#fe4f29] font-semibold">Inactive Students</span>
         </div>
       </div>
 
@@ -272,7 +272,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
       <div className="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden text-xs">
         {/* Card Header */}
         <div className="flex items-center gap-2 px-6 py-4 border-b border-slate-100">
-          <Search className="w-4 h-4 text-purple-700 font-bold" />
+          <Search className="w-4 h-4 text-[#c9341c] font-bold" />
           <h2 className="text-sm font-bold text-slate-800 tracking-wide">Select Criteria</h2>
         </div>
 
@@ -287,7 +287,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
               <select
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] focus:border-[#80229a] bg-white text-xs text-slate-700"
+                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] focus:border-[#fe4f29] bg-white text-xs text-slate-700"
               >
                 <option value="">Select Course</option>
                 {COURSES.map((c) => (
@@ -306,7 +306,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
               <select
                 value={selectedSemester}
                 onChange={(e) => setSelectedSemester(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] focus:border-[#80229a] bg-white text-xs text-slate-700"
+                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] focus:border-[#fe4f29] bg-white text-xs text-slate-700"
               >
                 <option value="">Select Semester</option>
                 {SEMESTERS.map((s) => (
@@ -325,7 +325,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
               <select
                 value={disabledStatus}
                 onChange={(e) => setDisabledStatus(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] focus:border-[#80229a] bg-white text-xs text-slate-700"
+                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] focus:border-[#fe4f29] bg-white text-xs text-slate-700"
               >
                 <option value="">Select</option>
                 {DISABLED_STATUSES.map((st) => (
@@ -347,7 +347,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && fetchDisabledStudents()}
-                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] focus:border-[#80229a] bg-white text-xs text-slate-700 placeholder-slate-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] focus:border-[#fe4f29] bg-white text-xs text-slate-700 placeholder-slate-500"
               />
             </div>
           </div>
@@ -357,7 +357,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
             <button
               type="button"
               onClick={fetchDisabledStudents}
-              className="flex items-center gap-1.5 px-4 py-2 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-md text-xs font-semibold transition shadow-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-md text-xs font-semibold transition shadow-xs cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
               <span>Search</span>
@@ -382,28 +382,28 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
           <div className="flex items-center gap-1.5">
             <button
               onClick={handleCopy}
-              className="p-1.5 rounded bg-[#80229a] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
+              className="p-1.5 rounded bg-[#fe4f29] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
               title="Copy"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             </button>
             <button
               onClick={handleExportCSV}
-              className="p-1.5 rounded bg-[#80229a] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
+              className="p-1.5 rounded bg-[#fe4f29] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
               title="Excel / CSV"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={handleExportCSV}
-              className="p-1.5 rounded bg-[#80229a] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
+              className="p-1.5 rounded bg-[#fe4f29] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
               title="Export Document"
             >
               <FileText className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={() => window.print()}
-              className="p-1.5 rounded bg-[#80229a] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
+              className="p-1.5 rounded bg-[#fe4f29] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
               title="Print"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -413,7 +413,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
             <div className="relative">
               <button
                 onClick={() => setShowColMenu(!showColMenu)}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#80229a] text-white text-xs font-semibold hover:bg-[#6c1c82] transition cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#fe4f29] text-white text-xs font-semibold hover:bg-[#6c1c82] transition cursor-pointer"
               >
                 <Columns className="w-3.5 h-3.5" />
                 <span>Column visibility ▾</span>
@@ -428,7 +428,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
                         onChange={() =>
                           setVisibleColumns({ ...visibleColumns, [col]: !val })
                         }
-                        className="rounded text-[#80229a] focus:ring-purple-200"
+                        className="rounded text-[#fe4f29] focus:ring-[#ffd5cb]"
                       />
                       <span>{col.replace(/([A-Z])/g, ' $1')}</span>
                     </label>
@@ -447,7 +447,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
                   setPageSize(Number(e.target.value));
                   setCurrentPage(1);
                 }}
-                className="px-2 py-1 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#80229a]"
+                className="px-2 py-1 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#fe4f29]"
               >
                 <option value={10}>10</option>
                 <option value={25}>25</option>
@@ -465,7 +465,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
                   setTableSearch(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="px-2 py-1 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#80229a] w-36 sm:w-44"
+                className="px-2 py-1 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#fe4f29] w-36 sm:w-44"
               />
             </div>
           </div>
@@ -483,7 +483,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
                   >
                     <div className="flex items-center gap-1">
                       <span>ADMISSION NO</span>
-                      <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                      <ArrowUpDown className="w-3 h-3 text-slate-600" />
                     </div>
                   </th>
                 )}
@@ -519,16 +519,16 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
             <tbody className="divide-y divide-slate-100 text-xs">
               {loading ? (
                 <tr>
-                  <td colSpan={10} className="py-8 text-center text-slate-400">
+                  <td colSpan={10} className="py-8 text-center text-slate-600">
                     <div className="flex items-center justify-center gap-2">
-                      <RefreshCw className="w-4 h-4 animate-spin text-[#80229a]" />
+                      <RefreshCw className="w-4 h-4 animate-spin text-[#fe4f29]" />
                       <span>Loading inactive students...</span>
                     </div>
                   </td>
                 </tr>
               ) : paginatedStudents.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="py-8 text-center text-slate-400 font-medium">
+                  <td colSpan={10} className="py-8 text-center text-slate-600 font-medium">
                     No data available in table
                   </td>
                 </tr>
@@ -536,14 +536,14 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
                 paginatedStudents.map((s) => (
                   <tr key={s._id} className="hover:bg-slate-50/80 transition-colors">
                     {visibleColumns.admissionNo && (
-                      <td className="py-3 px-3 font-mono font-semibold text-[#80229a]">
+                      <td className="py-3 px-3 font-mono font-semibold text-[#fe4f29]">
                         {s.admissionNo}
                       </td>
                     )}
                     {visibleColumns.studentName && (
                       <td className="py-3 px-3">
                         <span
-                          className="font-medium text-slate-800 hover:text-[#80229a] cursor-pointer"
+                          className="font-medium text-slate-800 hover:text-[#fe4f29] cursor-pointer"
                           onClick={() => setSelectedStudent(s)}
                         >
                           {s.firstName} {s.lastName || ''}
@@ -592,7 +592,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
                         <div className="flex items-center justify-center gap-1.5">
                           <button
                             onClick={() => setSelectedStudent(s)}
-                            className="p-1.5 text-purple-600 hover:bg-purple-50 rounded transition cursor-pointer"
+                            className="p-1.5 text-[#e03e22] hover:bg-[#fff1ed] rounded transition cursor-pointer"
                             title="View Full Dossier"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -618,7 +618,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
         </div>
 
         {/* Table Pagination Footer */}
-        <div className="p-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500 bg-white">
+        <div className="p-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600 bg-white">
           <div>
             Showing {totalEntries === 0 ? 0 : (currentPage - 1) * pageSize + 1} to{' '}
             {Math.min(currentPage * pageSize, totalEntries)} of {totalEntries} entries
@@ -638,7 +638,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
                 onClick={() => setCurrentPage(i + 1)}
                 className={`px-3 py-1 rounded transition cursor-pointer ${
                   currentPage === i + 1
-                    ? 'bg-[#80229a] text-white font-bold'
+                    ? 'bg-[#fe4f29] text-white font-bold'
                     : 'border border-slate-200 hover:bg-slate-50'
                 }`}
               >
@@ -659,7 +659,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
       {/* ============================================================== */}
       {/* 4. FOOTER (EXACT COPYRIGHT NOTICE FROM SCREENSHOT)            */}
       {/* ============================================================== */}
-      <footer className="text-center text-xs text-slate-400 py-4">
+      <footer className="text-center text-xs text-slate-600 py-4">
         Copyright © 2026 NLET. All rights reserved. Version (5.6)
       </footer>
 
@@ -670,7 +670,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto text-xs">
             {/* Header */}
-            <div className="p-6 bg-gradient-to-r from-purple-900 to-[#80229a] text-white flex items-start justify-between rounded-t-2xl">
+            <div className="p-6 bg-gradient-to-r from-orange-800 to-[#fe4f29] text-white flex items-start justify-between rounded-t-2xl">
               <div className="flex items-center gap-4">
                 <div className="h-14 w-14 rounded-full bg-white/20 border-2 border-white/40 flex items-center justify-center text-xl font-bold uppercase shadow-inner">
                   {selectedStudent.firstName[0]}
@@ -680,7 +680,7 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
                   <h3 className="text-lg font-bold">
                     {selectedStudent.firstName} {selectedStudent.lastName || ''}
                   </h3>
-                  <div className="flex items-center gap-2 mt-1 text-purple-200 text-xs">
+                  <div className="flex items-center gap-2 mt-1 text-orange-100 text-xs">
                     <span className="font-mono bg-white/10 px-2 py-0.5 rounded">
                       Adm No: {selectedStudent.admissionNo}
                     </span>
@@ -711,44 +711,44 @@ export default function InactiveStudentsView({ onNavigate }: Props) {
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 bg-slate-50 rounded-xl border border-slate-100">
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Roll No</span>
+                  <span className="text-slate-600 block text-[10px]">Roll No</span>
                   <span className="font-semibold text-slate-700">{selectedStudent.rollNo || '-'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Semester</span>
+                  <span className="text-slate-600 block text-[10px]">Semester</span>
                   <span className="font-semibold text-slate-700">{selectedStudent.semester}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Date of Birth</span>
+                  <span className="text-slate-600 block text-[10px]">Date of Birth</span>
                   <span className="font-semibold text-slate-700">{selectedStudent.dateOfBirth}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Gender</span>
+                  <span className="text-slate-600 block text-[10px]">Gender</span>
                   <span className="font-semibold text-slate-700">{selectedStudent.gender}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Category</span>
+                  <span className="text-slate-600 block text-[10px]">Category</span>
                   <span className="font-semibold text-slate-700">{selectedStudent.category || 'General'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Blood Group</span>
+                  <span className="text-slate-600 block text-[10px]">Blood Group</span>
                   <span className="font-semibold text-slate-700">{selectedStudent.bloodGroup || '-'}</span>
                 </div>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1.5">
                 <div>
-                  <span className="text-slate-400 text-[10px] block">Father / Guardian</span>
+                  <span className="text-slate-600 text-[10px] block">Father / Guardian</span>
                   <span className="font-semibold text-slate-800">
                     {selectedStudent.fatherName || '-'} ({selectedStudent.fatherOccupation || 'Guardian'})
                   </span>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] block">Mobile Number</span>
+                  <span className="text-slate-600 text-[10px] block">Mobile Number</span>
                   <span className="font-semibold text-slate-800 font-mono">{selectedStudent.mobileNumber}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] block">Address</span>
+                  <span className="text-slate-600 text-[10px] block">Address</span>
                   <span className="text-slate-700">{selectedStudent.currentAddress || selectedStudent.permanentAddress || 'Campus Quarters'}</span>
                 </div>
               </div>

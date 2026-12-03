@@ -414,7 +414,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded-lg text-xs font-semibold shadow-xs transition"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded-lg text-xs font-semibold shadow-xs transition"
           >
             <Download className="h-3.5 w-3.5" />
             Download Form
@@ -422,7 +422,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
           <button
             type="button"
             onClick={() => setIsImportModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded-lg text-xs font-semibold shadow-xs transition"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded-lg text-xs font-semibold shadow-xs transition"
           >
             <Users className="h-3.5 w-3.5" />
             Import Student
@@ -441,9 +441,9 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
           >
             <span className="font-bold text-slate-800 text-sm">Student Details</span>
             {studentDetailsOpen ? (
-              <ChevronUp className="h-4 w-4 text-[#80229a]" />
+              <ChevronUp className="h-4 w-4 text-[#fe4f29]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-slate-400" />
+              <ChevronDown className="h-4 w-4 text-slate-600" />
             )}
           </div>
 
@@ -459,7 +459,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.course}
                       onChange={(e) => setFormData({ ...formData, course: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       {COURSES.map((c) => (
                         <option key={c} value={c}>{c}</option>
@@ -474,7 +474,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.semester}
                       onChange={(e) => setFormData({ ...formData, semester: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       {SEMESTERS.map((s) => (
                         <option key={s} value={s}>{s}</option>
@@ -489,7 +489,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.batch}
                       onChange={(e) => setFormData({ ...formData, batch: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       {BATCHES.map((b) => (
                         <option key={b} value={b}>{b}</option>
@@ -517,7 +517,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Roll No"
                       value={formData.rollNo}
                       onChange={(e) => setFormData({ ...formData, rollNo: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -528,7 +528,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Biometric Id"
                       value={formData.biometricId}
                       onChange={(e) => setFormData({ ...formData, biometricId: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -538,7 +538,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       type="text"
                       value={formData.admissionDate}
                       onChange={(e) => setFormData({ ...formData, admissionDate: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -551,7 +551,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       required
                       value={formData.dateOfBirth}
                       onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -566,7 +566,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="First Name"
                       value={formData.firstName}
                       onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -577,7 +577,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Last Name"
                       value={formData.lastName}
                       onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -588,7 +588,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.gender}
                       onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       {GENDERS.map((g) => (
                         <option key={g} value={g}>{g}</option>
@@ -601,7 +601,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>{c}</option>
@@ -617,7 +617,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Religion"
                       value={formData.religion}
                       onChange={(e) => setFormData({ ...formData, religion: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -628,7 +628,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Caste"
                       value={formData.caste}
                       onChange={(e) => setFormData({ ...formData, caste: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -642,7 +642,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Mobile Number"
                       value={formData.mobileNumber}
                       onChange={(e) => setFormData({ ...formData, mobileNumber: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -653,7 +653,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                 </div>
@@ -663,16 +663,16 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                   <label className="block text-slate-600 font-semibold mb-1.5 self-start">Student Photo</label>
                   <div
                     onClick={() => studentPhotoRef.current?.click()}
-                    className="relative w-36 h-40 border-2 border-slate-300 rounded-xl bg-slate-100 flex flex-col items-center justify-center text-center p-3 cursor-pointer group hover:border-[#80229a] transition overflow-hidden"
+                    className="relative w-36 h-40 border-2 border-slate-300 rounded-xl bg-slate-100 flex flex-col items-center justify-center text-center p-3 cursor-pointer group hover:border-[#fe4f29] transition overflow-hidden"
                   >
                     {formData.studentPhoto ? (
                       <img src={formData.studentPhoto} alt="Student" className="w-full h-full object-cover rounded-lg" />
                     ) : (
                       <>
-                        <div className="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 mb-1">
+                        <div className="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 mb-1">
                           <Users className="w-8 h-8 opacity-40" />
                         </div>
-                        <span className="text-[10px] font-bold text-slate-400 leading-tight">
+                        <span className="text-[10px] font-bold text-slate-600 leading-tight">
                           NO IMAGE<br />AVAILABLE
                         </span>
                       </>
@@ -683,7 +683,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                         e.stopPropagation();
                         studentPhotoRef.current?.click();
                       }}
-                      className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#80229a] text-white flex items-center justify-center shadow hover:bg-[#6c1d83] transition"
+                      className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#fe4f29] text-white flex items-center justify-center shadow hover:bg-[#6c1d83] transition"
                       title="Upload Student Photo"
                     >
                       <Upload className="w-3.5 h-3.5" />
@@ -701,7 +701,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     placeholder="Enter 10th Marks"
                     value={formData.tenthMarks}
                     onChange={(e) => setFormData({ ...formData, tenthMarks: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                   />
                 </div>
 
@@ -712,7 +712,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     placeholder="Enter 12th Marks"
                     value={formData.twelfthMarks}
                     onChange={(e) => setFormData({ ...formData, twelfthMarks: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                   />
                 </div>
 
@@ -723,7 +723,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     placeholder="Enter Graduation Marks"
                     value={formData.graduationMarks}
                     onChange={(e) => setFormData({ ...formData, graduationMarks: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                   />
                 </div>
 
@@ -732,7 +732,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                   <select
                     value={formData.bloodGroup}
                     onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                   >
                     {BLOOD_GROUPS.map((b) => (
                       <option key={b} value={b}>{b}</option>
@@ -747,7 +747,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     placeholder="Aadhaar No."
                     value={formData.aadhaarNo}
                     onChange={(e) => setFormData({ ...formData, aadhaarNo: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                   />
                 </div>
               </div>
@@ -760,7 +760,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.referralBy}
                       onChange={(e) => setFormData({ ...formData, referralBy: e.target.value })}
-                      className="border border-slate-300 rounded-l-lg px-3 py-2 bg-white text-xs focus:outline-none focus:ring-1 focus:ring-[#80229a] min-w-[220px]"
+                      className="border border-slate-300 rounded-l-lg px-3 py-2 bg-white text-xs focus:outline-none focus:ring-1 focus:ring-[#fe4f29] min-w-[220px]"
                     >
                       <option value="">Select -</option>
                       {referrals.map((r) => (
@@ -770,7 +770,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <button
                       type="button"
                       onClick={() => setIsAddReferralModalOpen(true)}
-                      className="px-4 py-2 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded-r-lg font-semibold text-xs transition"
+                      className="px-4 py-2 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded-r-lg font-semibold text-xs transition"
                     >
                       Add
                     </button>
@@ -779,14 +779,14 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
 
                 <div className="flex items-center gap-3">
                   {formData.siblingAdmissionNo && (
-                    <span className="text-xs bg-purple-50 text-[#80229a] border border-purple-200 px-3 py-1.5 rounded-lg font-medium">
+                    <span className="text-xs bg-[#fff1ed] text-[#fe4f29] border border-[#ffb8a8] px-3 py-1.5 rounded-lg font-medium">
                       Sibling: {formData.siblingName} (#{formData.siblingAdmissionNo})
                     </span>
                   )}
                   <button
                     type="button"
                     onClick={() => setIsSiblingModalOpen(true)}
-                    className="px-4 py-2 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded-lg font-semibold text-xs shadow-xs transition flex items-center gap-1.5"
+                    className="px-4 py-2 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded-lg font-semibold text-xs shadow-xs transition flex items-center gap-1.5"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add Sibling
@@ -807,9 +807,9 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
           >
             <span className="font-bold text-slate-800 text-sm">Parent / Guardian Details</span>
             {parentDetailsOpen ? (
-              <ChevronUp className="h-4 w-4 text-[#80229a]" />
+              <ChevronUp className="h-4 w-4 text-[#fe4f29]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-slate-400" />
+              <ChevronDown className="h-4 w-4 text-slate-600" />
             )}
           </div>
 
@@ -825,7 +825,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Father Name"
                       value={formData.fatherName}
                       onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -836,7 +836,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Father Phone"
                       value={formData.fatherPhone}
                       onChange={(e) => setFormData({ ...formData, fatherPhone: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -846,7 +846,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       type="date"
                       value={formData.fatherDob}
                       onChange={(e) => setFormData({ ...formData, fatherDob: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -857,7 +857,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Father Occupation"
                       value={formData.fatherOccupation}
                       onChange={(e) => setFormData({ ...formData, fatherOccupation: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -867,7 +867,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       type="date"
                       value={formData.marriageAnniversaryDate}
                       onChange={(e) => setFormData({ ...formData, marriageAnniversaryDate: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                 </div>
@@ -877,16 +877,16 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                   <label className="block text-slate-600 font-semibold mb-1.5 self-start">Father Photo</label>
                   <div
                     onClick={() => fatherPhotoRef.current?.click()}
-                    className="relative w-36 h-40 border-2 border-slate-300 rounded-xl bg-slate-100 flex flex-col items-center justify-center text-center p-3 cursor-pointer group hover:border-[#80229a] transition overflow-hidden"
+                    className="relative w-36 h-40 border-2 border-slate-300 rounded-xl bg-slate-100 flex flex-col items-center justify-center text-center p-3 cursor-pointer group hover:border-[#fe4f29] transition overflow-hidden"
                   >
                     {formData.fatherPhoto ? (
                       <img src={formData.fatherPhoto} alt="Father" className="w-full h-full object-cover rounded-lg" />
                     ) : (
                       <>
-                        <div className="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 mb-1">
+                        <div className="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 mb-1">
                           <Users className="w-8 h-8 opacity-40" />
                         </div>
-                        <span className="text-[10px] font-bold text-slate-400 leading-tight">
+                        <span className="text-[10px] font-bold text-slate-600 leading-tight">
                           NO IMAGE<br />AVAILABLE
                         </span>
                       </>
@@ -897,7 +897,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                         e.stopPropagation();
                         fatherPhotoRef.current?.click();
                       }}
-                      className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#80229a] text-white flex items-center justify-center shadow hover:bg-[#6c1d83] transition"
+                      className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#fe4f29] text-white flex items-center justify-center shadow hover:bg-[#6c1d83] transition"
                       title="Upload Father Photo"
                     >
                       <Upload className="w-3.5 h-3.5" />
@@ -916,7 +916,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Mother Name"
                       value={formData.motherName}
                       onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -927,7 +927,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Mother Phone"
                       value={formData.motherPhone}
                       onChange={(e) => setFormData({ ...formData, motherPhone: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
 
@@ -938,7 +938,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Mother Occupation"
                       value={formData.motherOccupation}
                       onChange={(e) => setFormData({ ...formData, motherOccupation: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                 </div>
@@ -948,16 +948,16 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                   <label className="block text-slate-600 font-semibold mb-1.5 self-start">Mother Photo</label>
                   <div
                     onClick={() => motherPhotoRef.current?.click()}
-                    className="relative w-36 h-40 border-2 border-slate-300 rounded-xl bg-slate-100 flex flex-col items-center justify-center text-center p-3 cursor-pointer group hover:border-[#80229a] transition overflow-hidden"
+                    className="relative w-36 h-40 border-2 border-slate-300 rounded-xl bg-slate-100 flex flex-col items-center justify-center text-center p-3 cursor-pointer group hover:border-[#fe4f29] transition overflow-hidden"
                   >
                     {formData.motherPhoto ? (
                       <img src={formData.motherPhoto} alt="Mother" className="w-full h-full object-cover rounded-lg" />
                     ) : (
                       <>
-                        <div className="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 mb-1">
+                        <div className="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 mb-1">
                           <Users className="w-8 h-8 opacity-40" />
                         </div>
-                        <span className="text-[10px] font-bold text-slate-400 leading-tight">
+                        <span className="text-[10px] font-bold text-slate-600 leading-tight">
                           NO IMAGE<br />AVAILABLE
                         </span>
                       </>
@@ -968,7 +968,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                         e.stopPropagation();
                         motherPhotoRef.current?.click();
                       }}
-                      className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#80229a] text-white flex items-center justify-center shadow hover:bg-[#6c1d83] transition"
+                      className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#fe4f29] text-white flex items-center justify-center shadow hover:bg-[#6c1d83] transition"
                       title="Upload Mother Photo"
                     >
                       <Upload className="w-3.5 h-3.5" />
@@ -989,7 +989,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       name="guardianIs"
                       checked={formData.guardianIs === 'Father'}
                       onChange={() => handleGuardianRadio('Father')}
-                      className="text-[#80229a] focus:ring-[#80229a]"
+                      className="text-[#fe4f29] focus:ring-[#fe4f29]"
                     />
                     Father
                   </label>
@@ -999,7 +999,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       name="guardianIs"
                       checked={formData.guardianIs === 'Mother'}
                       onChange={() => handleGuardianRadio('Mother')}
-                      className="text-[#80229a] focus:ring-[#80229a]"
+                      className="text-[#fe4f29] focus:ring-[#fe4f29]"
                     />
                     Mother
                   </label>
@@ -1009,7 +1009,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       name="guardianIs"
                       checked={formData.guardianIs === 'Other'}
                       onChange={() => handleGuardianRadio('Other')}
-                      className="text-[#80229a] focus:ring-[#80229a]"
+                      className="text-[#fe4f29] focus:ring-[#fe4f29]"
                     />
                     Other
                   </label>
@@ -1026,7 +1026,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                         placeholder="Guardian Name"
                         value={formData.guardianName}
                         onChange={(e) => setFormData({ ...formData, guardianName: e.target.value })}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                       />
                     </div>
 
@@ -1037,7 +1037,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                         placeholder="Guardian Relation"
                         value={formData.guardianRelation}
                         onChange={(e) => setFormData({ ...formData, guardianRelation: e.target.value })}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                       />
                     </div>
 
@@ -1048,7 +1048,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                         placeholder="Guardian Email"
                         value={formData.guardianEmail}
                         onChange={(e) => setFormData({ ...formData, guardianEmail: e.target.value })}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                       />
                     </div>
 
@@ -1061,7 +1061,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                         placeholder="Guardian Phone"
                         value={formData.guardianPhone}
                         onChange={(e) => setFormData({ ...formData, guardianPhone: e.target.value })}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                       />
                     </div>
 
@@ -1072,7 +1072,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                         placeholder="Guardian Occupation"
                         value={formData.guardianOccupation}
                         onChange={(e) => setFormData({ ...formData, guardianOccupation: e.target.value })}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                       />
                     </div>
 
@@ -1083,7 +1083,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                         placeholder="Guardian Address"
                         value={formData.guardianAddress}
                         onChange={(e) => setFormData({ ...formData, guardianAddress: e.target.value })}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                       />
                     </div>
                   </div>
@@ -1093,16 +1093,16 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <label className="block text-slate-600 font-semibold mb-1.5 self-start">Guardian Photo</label>
                     <div
                       onClick={() => guardianPhotoRef.current?.click()}
-                      className="relative w-36 h-40 border-2 border-slate-300 rounded-xl bg-slate-100 flex flex-col items-center justify-center text-center p-3 cursor-pointer group hover:border-[#80229a] transition overflow-hidden"
+                      className="relative w-36 h-40 border-2 border-slate-300 rounded-xl bg-slate-100 flex flex-col items-center justify-center text-center p-3 cursor-pointer group hover:border-[#fe4f29] transition overflow-hidden"
                     >
                       {formData.guardianPhoto ? (
                         <img src={formData.guardianPhoto} alt="Guardian" className="w-full h-full object-cover rounded-lg" />
                       ) : (
                         <>
-                          <div className="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 mb-1">
+                          <div className="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 mb-1">
                             <Users className="w-8 h-8 opacity-40" />
                           </div>
-                          <span className="text-[10px] font-bold text-slate-400 leading-tight">
+                          <span className="text-[10px] font-bold text-slate-600 leading-tight">
                             NO IMAGE<br />AVAILABLE
                           </span>
                         </>
@@ -1113,7 +1113,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                           e.stopPropagation();
                           guardianPhotoRef.current?.click();
                         }}
-                        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#80229a] text-white flex items-center justify-center shadow hover:bg-[#6c1d83] transition"
+                        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#fe4f29] text-white flex items-center justify-center shadow hover:bg-[#6c1d83] transition"
                         title="Upload Guardian Photo"
                       >
                         <Upload className="w-3.5 h-3.5" />
@@ -1135,7 +1135,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.state}
                       onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       {STATES.map((s) => (
                         <option key={s} value={s}>{s}</option>
@@ -1148,7 +1148,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.district}
                       onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       {(DISTRICTS[formData.state] || DISTRICTS['Select']).map((d) => (
                         <option key={d} value={d}>{d}</option>
@@ -1163,7 +1163,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Pin Code"
                       value={formData.pinCode}
                       onChange={(e) => setFormData({ ...formData, pinCode: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                 </div>
@@ -1175,7 +1175,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       type="checkbox"
                       checked={guardianIsCurrent}
                       onChange={(e) => handleGuardianAddrCheckbox(e.target.checked)}
-                      className="rounded text-[#80229a] focus:ring-[#80229a]"
+                      className="rounded text-[#fe4f29] focus:ring-[#fe4f29]"
                     />
                     If Guardian Address is Current Address
                   </label>
@@ -1185,7 +1185,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       type="checkbox"
                       checked={permIsCurrent}
                       onChange={(e) => handlePermanentAddrCheckbox(e.target.checked)}
-                      className="rounded text-[#80229a] focus:ring-[#80229a]"
+                      className="rounded text-[#fe4f29] focus:ring-[#fe4f29]"
                     />
                     If Permanent Address is Current Address
                   </label>
@@ -1200,7 +1200,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       value={formData.currentAddress}
                       onChange={(e) => setFormData({ ...formData, currentAddress: e.target.value })}
                       placeholder="Current Address"
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                   <div>
@@ -1210,7 +1210,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       value={formData.permanentAddress}
                       onChange={(e) => setFormData({ ...formData, permanentAddress: e.target.value })}
                       placeholder="Permanent Address"
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                 </div>
@@ -1229,9 +1229,9 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
           >
             <span className="font-bold text-slate-800 text-sm">Other Details</span>
             {otherDetailsOpen ? (
-              <ChevronUp className="h-4 w-4 text-[#80229a]" />
+              <ChevronUp className="h-4 w-4 text-[#fe4f29]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-slate-400" />
+              <ChevronDown className="h-4 w-4 text-slate-600" />
             )}
           </div>
 
@@ -1249,7 +1249,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.hostelType}
                       onChange={(e) => setFormData({ ...formData, hostelType: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       <option value="Select">Select</option>
                       <option value="Girls Hostel">Girls Hostel</option>
@@ -1262,7 +1262,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.hostelName}
                       onChange={(e) => setFormData({ ...formData, hostelName: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       <option value="Select">Select</option>
                       <option value="Gangapur Campus Hostel Block A">Gangapur Campus Hostel Block A</option>
@@ -1276,7 +1276,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.roomType}
                       onChange={(e) => setFormData({ ...formData, roomType: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       <option value="Select">Select</option>
                       <option value="Single Occupancy AC">Single Occupancy AC</option>
@@ -1290,7 +1290,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     <select
                       value={formData.room}
                       onChange={(e) => setFormData({ ...formData, room: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     >
                       <option value="Select">Select</option>
                       <option value="Room 101">Room 101</option>
@@ -1316,7 +1316,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       type="text"
                       value={formData.bankAccountNo}
                       onChange={(e) => setFormData({ ...formData, bankAccountNo: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                   <div>
@@ -1325,7 +1325,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       type="text"
                       value={formData.bankName}
                       onChange={(e) => setFormData({ ...formData, bankName: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                   <div>
@@ -1334,7 +1334,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       type="text"
                       value={formData.ifscCode}
                       onChange={(e) => setFormData({ ...formData, ifscCode: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                 </div>
@@ -1348,7 +1348,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Height (cm)"
                       value={formData.height}
                       onChange={(e) => setFormData({ ...formData, height: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                   <div>
@@ -1358,7 +1358,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       placeholder="Weight (kg)"
                       value={formData.weight}
                       onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                   <div>
@@ -1367,7 +1367,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       type="text"
                       value={formData.admittedCourse}
                       onChange={(e) => setFormData({ ...formData, admittedCourse: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                   <div>
@@ -1376,7 +1376,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       type="text"
                       value={formData.asOnDate}
                       onChange={(e) => setFormData({ ...formData, asOnDate: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white"
                     />
                   </div>
                   <div>
@@ -1388,7 +1388,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                           name="rte"
                           checked={formData.rte === 'Yes'}
                           onChange={() => setFormData({ ...formData, rte: 'Yes' })}
-                          className="text-[#80229a] focus:ring-[#80229a]"
+                          className="text-[#fe4f29] focus:ring-[#fe4f29]"
                         />
                         Yes
                       </label>
@@ -1398,7 +1398,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                           name="rte"
                           checked={formData.rte === 'No'}
                           onChange={() => setFormData({ ...formData, rte: 'No' })}
-                          className="text-[#80229a] focus:ring-[#80229a]"
+                          className="text-[#fe4f29] focus:ring-[#fe4f29]"
                         />
                         No
                       </label>
@@ -1414,7 +1414,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       rows={3}
                       value={formData.previousSchool}
                       onChange={(e) => setFormData({ ...formData, previousSchool: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white resize-none"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white resize-none"
                     />
                   </div>
                   <div>
@@ -1423,7 +1423,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       rows={3}
                       value={formData.note}
                       onChange={(e) => setFormData({ ...formData, note: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white resize-none"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white resize-none"
                     />
                   </div>
                 </div>
@@ -1442,9 +1442,9 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
           >
             <span className="font-bold text-slate-800 text-sm">Upload Documents</span>
             {uploadDocsOpen ? (
-              <ChevronUp className="h-4 w-4 text-[#80229a]" />
+              <ChevronUp className="h-4 w-4 text-[#fe4f29]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-slate-400" />
+              <ChevronDown className="h-4 w-4 text-slate-600" />
             )}
           </div>
 
@@ -1471,8 +1471,8 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                       { id: 8, title: 'Photo (Passport Size)' },
                       { id: 9, title: 'Others' },
                     ].map((doc) => (
-                      <tr key={doc.id} className="hover:bg-purple-50/20 transition">
-                        <td className="py-3 px-4 font-semibold text-slate-500 text-center">
+                      <tr key={doc.id} className="hover:bg-[#fff1ed]/20 transition">
+                        <td className="py-3 px-4 font-semibold text-slate-600 text-center">
                           {doc.id}.
                         </td>
                         <td className="py-3 px-4">
@@ -1486,7 +1486,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-3">
                             <label className="cursor-pointer">
-                              <span className="px-3.5 py-1.5 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded font-semibold text-xs shadow-xs inline-block transition">
+                              <span className="px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded font-semibold text-xs shadow-xs inline-block transition">
                                 Choose File
                               </span>
                               <input
@@ -1504,7 +1504,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                                 }}
                               />
                             </label>
-                            <span className="text-xs text-slate-500 italic">
+                            <span className="text-xs text-slate-600 italic">
                               {documentFiles[doc.title] || 'No file chosen'}
                             </span>
                           </div>
@@ -1524,7 +1524,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2 bg-[#80229a] hover:bg-[#6c1d83] disabled:opacity-50 text-white rounded font-bold text-xs shadow transition flex items-center gap-1.5"
+            className="px-6 py-2 bg-[#fe4f29] hover:bg-[#6c1d83] disabled:opacity-50 text-white rounded font-bold text-xs shadow transition flex items-center gap-1.5"
           >
             <Save className="h-3.5 w-3.5" />
             {saving ? 'Submitting...' : 'Submit'}
@@ -1538,7 +1538,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
       {isAddReferralModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="bg-white rounded-xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200">
-            <div className="bg-gradient-to-r from-[#80229a] to-[#a23bbd] p-4 text-white flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#fe4f29] to-[#a23bbd] p-4 text-white flex items-center justify-between">
               <h3 className="font-bold text-sm">Add Referral Partner</h3>
               <button onClick={() => setIsAddReferralModalOpen(false)} className="p-1 hover:bg-white/20 rounded-full">
                 <X className="h-4 w-4" />
@@ -1553,7 +1553,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                   placeholder="e.g. Dr. A. K. Sharma"
                   value={newReferralName}
                   onChange={(e) => setNewReferralName(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a]"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29]"
                 />
               </div>
               <div className="pt-2 flex justify-end gap-2">
@@ -1566,7 +1566,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-[#80229a] text-white rounded-lg font-semibold shadow"
+                  className="px-4 py-1.5 bg-[#fe4f29] text-white rounded-lg font-semibold shadow"
                 >
                   Save Partner
                 </button>
@@ -1582,7 +1582,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
       {isSiblingModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
-            <div className="bg-gradient-to-r from-[#80229a] to-[#a23bbd] p-4 text-white flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#fe4f29] to-[#a23bbd] p-4 text-white flex items-center justify-between">
               <h3 className="font-bold text-sm">Select Enrolled Sibling</h3>
               <button onClick={() => setIsSiblingModalOpen(false)} className="p-1 hover:bg-white/20 rounded-full">
                 <X className="h-4 w-4" />
@@ -1590,37 +1590,37 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
             </div>
             <div className="p-4 space-y-3 text-xs">
               <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-600" />
                 <input
                   type="text"
                   placeholder="Search sibling by admission no or name..."
                   value={siblingSearch}
                   onChange={(e) => setSiblingSearch(e.target.value)}
-                  className="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#80229a]"
+                  className="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#fe4f29]"
                 />
               </div>
 
               <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-lg">
                 {filteredSiblingCandidates.length === 0 ? (
-                  <p className="p-4 text-center text-slate-400">No matching students found.</p>
+                  <p className="p-4 text-center text-slate-600">No matching students found.</p>
                 ) : (
                   filteredSiblingCandidates.map((s) => (
                     <div
                       key={s._id}
                       onClick={() => handlePickSibling(s)}
-                      className="p-3 hover:bg-purple-50 cursor-pointer flex items-center justify-between transition"
+                      className="p-3 hover:bg-[#fff1ed] cursor-pointer flex items-center justify-between transition"
                     >
                       <div>
                         <div className="font-bold text-slate-800">
                           {s.firstName} {s.lastName}
                         </div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-[11px] text-slate-600">
                           Adm #{s.admissionNo} • {s.course}
                         </div>
                       </div>
                       <button
                         type="button"
-                        className="px-2.5 py-1 bg-purple-100 hover:bg-purple-200 text-[#80229a] rounded font-semibold text-[11px]"
+                        className="px-2.5 py-1 bg-[#fff1ed] hover:bg-[#ffd5cb] text-[#fe4f29] rounded font-semibold text-[11px]"
                       >
                         Link Sibling
                       </button>
@@ -1649,7 +1649,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
       {isImportModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="bg-white rounded-xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
-            <div className="bg-gradient-to-r from-[#80229a] to-[#a23bbd] p-4 text-white flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#fe4f29] to-[#a23bbd] p-4 text-white flex items-center justify-between">
               <h3 className="font-bold text-sm">Import Student CSV</h3>
               <button onClick={() => setIsImportModalOpen(false)} className="p-1 hover:bg-white/20 rounded-full">
                 <X className="h-4 w-4" />
@@ -1660,7 +1660,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
               <input
                 type="file"
                 accept=".csv"
-                className="w-full text-xs text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-purple-50 file:text-[#80229a] hover:file:bg-purple-100"
+                className="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#fff1ed] file:text-[#fe4f29] hover:file:bg-[#fff1ed]"
               />
               <div className="pt-2 flex justify-end gap-2">
                 <button
@@ -1676,7 +1676,7 @@ export default function StudentAdmissionView({ onNavigate }: Props) {
                     setIsImportModalOpen(false);
                     showToast('success', 'Student CSV imported successfully');
                   }}
-                  className="px-4 py-1.5 bg-[#80229a] text-white rounded-lg font-semibold shadow"
+                  className="px-4 py-1.5 bg-[#fe4f29] text-white rounded-lg font-semibold shadow"
                 >
                   Upload & Import
                 </button>

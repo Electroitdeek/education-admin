@@ -238,16 +238,16 @@ export default function OnlineExamListView({ onNavigate }: Props) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
         <div>
           <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <Laptop className="w-7 h-7 text-[#80229a]" />
+            <Laptop className="w-7 h-7 text-[#fe4f29]" />
             Online Exam
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Online Examination / Computer Based Testing • Schedule & Manage Multiple-Choice Digital Assessments
           </p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-[#80229a] hover:bg-[#6c1b82] text-white rounded-md text-sm font-semibold shadow-sm transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-[#fe4f29] hover:bg-[#6c1b82] text-white rounded-md text-sm font-semibold shadow-sm transition-colors"
         >
           <Plus className="w-4 h-4" />
           Add Online Exam
@@ -260,7 +260,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
           <select
             value={courseFilter}
             onChange={(e) => setCourseFilter(e.target.value)}
-            className="text-xs border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none bg-white font-medium"
+            className="text-xs border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none bg-white font-medium"
           >
             {COURSES.map((c) => (
               <option key={c} value={c}>
@@ -272,7 +272,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
           <select
             value={semesterFilter}
             onChange={(e) => setSemesterFilter(e.target.value)}
-            className="text-xs border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none bg-white font-medium"
+            className="text-xs border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none bg-white font-medium"
           >
             {SEMESTERS.map((s) => (
               <option key={s} value={s}>
@@ -283,13 +283,13 @@ export default function OnlineExamListView({ onNavigate }: Props) {
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-slate-600 absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search online exams..."
-            className="w-full text-xs border border-slate-300 rounded-md pl-8 pr-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none"
+            className="w-full text-xs border border-slate-300 rounded-md pl-8 pr-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none"
           />
         </div>
       </div>
@@ -298,7 +298,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-800">Online Examination Register</h2>
-          <span className="text-xs text-slate-500 font-medium">
+          <span className="text-xs text-slate-600 font-medium">
             Showing {filteredExams.length} of {exams.length} exams
           </span>
         </div>
@@ -320,13 +320,13 @@ export default function OnlineExamListView({ onNavigate }: Props) {
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-10 text-slate-400">
+                  <td colSpan={8} className="text-center py-10 text-slate-600">
                     Loading exams...
                   </td>
                 </tr>
               ) : filteredExams.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-12 text-slate-400">
+                  <td colSpan={8} className="text-center py-12 text-slate-600">
                     No online exams found. Click "Add Online Exam" above to schedule one.
                   </td>
                 </tr>
@@ -336,25 +336,25 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                     <td className="py-3.5 px-4">
                       <div className="font-bold text-slate-900">{exam.title}</div>
                       {exam.description && (
-                        <div className="text-xs text-slate-400 truncate max-w-xs">{exam.description}</div>
+                        <div className="text-xs text-slate-600 truncate max-w-xs">{exam.description}</div>
                       )}
                     </td>
                     <td className="py-3.5 px-4 text-xs">
                       <div className="font-semibold text-slate-800">{exam.course}</div>
-                      <div className="text-slate-500">{exam.semester}</div>
+                      <div className="text-slate-600">{exam.semester}</div>
                     </td>
                     <td className="py-3.5 px-4 text-xs">
                       <div className="font-semibold text-slate-800">
                         {exam.dateFrom} - {exam.dateTo}
                       </div>
-                      <div className="text-slate-400 font-mono">{exam.timeFrom}</div>
+                      <div className="text-slate-600 font-mono">{exam.timeFrom}</div>
                     </td>
                     <td className="py-3.5 px-4 text-xs">
                       <div className="flex items-center gap-1.5 font-semibold text-slate-800">
-                        <Clock className="w-3.5 h-3.5 text-[#80229a]" />
+                        <Clock className="w-3.5 h-3.5 text-[#fe4f29]" />
                         {exam.durationMinutes} Mins
                       </div>
-                      <div className="text-slate-500 font-medium">
+                      <div className="text-slate-600 font-medium">
                         {exam.totalQuestions} Questions • {exam.attemptCount} Attempt
                       </div>
                     </td>
@@ -367,7 +367,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                         className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full transition-colors ${
                           exam.isPublished
                             ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
-                            : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                         }`}
                       >
                         {exam.isPublished ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
@@ -379,8 +379,8 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                         onClick={() => handleTogglePublishResult(exam._id)}
                         className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full transition-colors ${
                           exam.isResultPublished
-                            ? 'bg-purple-100 text-[#80229a] hover:bg-purple-200'
-                            : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                            ? 'bg-[#fff1ed] text-[#fe4f29] hover:bg-[#ffd5cb]'
+                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                         }`}
                       >
                         {exam.isResultPublished ? 'Result Out' : 'Hidden'}
@@ -389,7 +389,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                     <td className="py-3.5 px-4 text-center">
                       <button
                         onClick={() => handleDelete(exam._id, exam.title)}
-                        className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors"
+                        className="p-1.5 text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors"
                         title="Delete Exam"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -407,7 +407,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="px-6 py-4 bg-gradient-to-r from-[#80229a] to-[#a832c0] text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-gradient-to-r from-[#fe4f29] to-[#a832c0] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Laptop className="w-5 h-5" />
                 <h3 className="font-bold text-lg">Add Online Exam</h3>
@@ -431,7 +431,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. B.Sc. Nursing Sem 1 Online Mock Test"
-                  className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none"
                 />
               </div>
 
@@ -441,7 +441,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                   <select
                     value={formData.course}
                     onChange={(e) => setFormData({ ...formData, course: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none bg-white font-medium"
+                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none bg-white font-medium"
                   >
                     {COURSES.filter((c) => c !== 'All Courses').map((c) => (
                       <option key={c} value={c}>
@@ -455,7 +455,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                   <select
                     value={formData.semester}
                     onChange={(e) => setFormData({ ...formData, semester: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none bg-white font-medium"
+                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none bg-white font-medium"
                   >
                     {SEMESTERS.filter((s) => s !== 'All Semesters').map((s) => (
                       <option key={s} value={s}>
@@ -473,7 +473,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                     type="text"
                     value={formData.dateFrom}
                     onChange={(e) => setFormData({ ...formData, dateFrom: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -482,7 +482,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                     type="text"
                     value={formData.dateTo}
                     onChange={(e) => setFormData({ ...formData, dateTo: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -491,7 +491,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                     type="text"
                     value={formData.timeFrom}
                     onChange={(e) => setFormData({ ...formData, timeFrom: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none"
                   />
                 </div>
               </div>
@@ -507,7 +507,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                     onChange={(e) =>
                       setFormData({ ...formData, durationMinutes: parseInt(e.target.value) || 60 })
                     }
-                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -520,7 +520,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                     onChange={(e) =>
                       setFormData({ ...formData, totalQuestions: parseInt(e.target.value) || 30 })
                     }
-                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -531,7 +531,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                     onChange={(e) =>
                       setFormData({ ...formData, passingPercentage: parseInt(e.target.value) || 50 })
                     }
-                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none"
                   />
                 </div>
               </div>
@@ -543,7 +543,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Exam instructions or scope..."
-                  className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none resize-none"
+                  className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none resize-none"
                 />
               </div>
 
@@ -558,7 +558,7 @@ export default function OnlineExamListView({ onNavigate }: Props) {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 bg-[#80229a] hover:bg-[#6c1b82] text-white text-sm font-semibold rounded-md shadow-md transition-colors disabled:opacity-60"
+                  className="px-5 py-2 bg-[#fe4f29] hover:bg-[#6c1b82] text-white text-sm font-semibold rounded-md shadow-md transition-colors disabled:opacity-60"
                 >
                   {saving ? 'Creating...' : 'Save Online Exam'}
                 </button>

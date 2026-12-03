@@ -283,7 +283,7 @@ export default function PostalReceiveView({
   const handlePrint = () => window.print();
 
   const inp =
-    'w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 transition bg-white';
+    'w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 transition bg-white';
   const lbl = 'block text-xs font-semibold text-slate-700 mb-1';
 
   return (
@@ -294,14 +294,14 @@ export default function PostalReceiveView({
           <Inbox className="h-5 w-5 text-slate-700" />
           <h1 className="text-lg md:text-xl font-bold text-slate-800 tracking-tight">Postal Receive</h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <button
             onClick={() => onNavigate?.('dashboard')}
-            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             💼 Front Office
           </button>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
           <span className="font-semibold text-slate-800">Postal Receive</span>
         </div>
       </div>
@@ -412,14 +412,14 @@ export default function PostalReceiveView({
             <div>
               <label className={lbl}>Attachment</label>
               <div className="border border-dashed border-slate-200 rounded-lg p-2.5 text-center bg-slate-50/50 hover:bg-slate-50 transition cursor-pointer">
-                <Upload className="h-4 w-4 text-slate-400 mx-auto mb-1" />
+                <Upload className="h-4 w-4 text-slate-600 mx-auto mb-1" />
                 <input
                   type="file"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
                     if (file) setForm((f) => ({ ...f, attachment: file.name }));
                   }}
-                  className="text-[11px] text-slate-500 w-full"
+                  className="text-[11px] text-slate-600 w-full"
                 />
               </div>
             </div>
@@ -438,7 +438,7 @@ export default function PostalReceiveView({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2 bg-[#80229a] hover:bg-[#68167f] disabled:opacity-60 text-white text-xs font-semibold rounded-lg shadow transition active:scale-95"
+                className="px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] disabled:opacity-60 text-white text-xs font-semibold rounded-lg shadow transition active:scale-95"
               >
                 {saving ? 'Saving...' : editingId ? 'Update' : 'Save'}
               </button>
@@ -493,7 +493,7 @@ export default function PostalReceiveView({
                   onClick={() => setShowColMenu(!showColMenu)}
                   className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition"
                 >
-                  <Eye className="h-3.5 w-3.5 text-[#80229a]" />
+                  <Eye className="h-3.5 w-3.5 text-[#fe4f29]" />
                   Column visibility
                   <ChevronDown
                     className={`h-3 w-3 transition-transform ${showColMenu ? 'rotate-180' : ''}`}
@@ -504,7 +504,7 @@ export default function PostalReceiveView({
                     {ALL_COLUMNS.map((col) => (
                       <label
                         key={col.key}
-                        className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-purple-50 cursor-pointer text-xs text-slate-700"
+                        className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-[#fff1ed] cursor-pointer text-xs text-slate-700"
                       >
                         <input
                           type="checkbox"
@@ -516,7 +516,7 @@ export default function PostalReceiveView({
                                 : visibleCols.filter((k) => k !== col.key)
                             );
                           }}
-                          className="accent-[#80229a]"
+                          className="accent-[#fe4f29]"
                         />
                         {col.label}
                       </label>
@@ -528,7 +528,7 @@ export default function PostalReceiveView({
 
             {/* Right: Search */}
             <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5">
-              <span className="text-xs text-slate-500 font-medium">Search:</span>
+              <span className="text-xs text-slate-600 font-medium">Search:</span>
               <input
                 type="text"
                 placeholder=""
@@ -537,7 +537,7 @@ export default function PostalReceiveView({
                   setTableSearch(e.target.value);
                   setPage(1);
                 }}
-                className="w-36 text-xs text-slate-700 placeholder-slate-400 bg-transparent focus:outline-none"
+                className="w-36 text-xs text-slate-700 placeholder-slate-500 bg-transparent focus:outline-none"
               />
             </div>
           </div>
@@ -545,8 +545,8 @@ export default function PostalReceiveView({
           {/* Table */}
           {loading ? (
             <div className="py-20 text-center">
-              <div className="inline-block h-7 w-7 animate-spin rounded-full border-4 border-[#80229a]/20 border-t-[#80229a]" />
-              <p className="mt-3 text-xs text-slate-400">Loading postal receive records...</p>
+              <div className="inline-block h-7 w-7 animate-spin rounded-full border-4 border-[#fe4f29]/20 border-t-[#fe4f29]" />
+              <p className="mt-3 text-xs text-slate-600">Loading postal receive records...</p>
             </div>
           ) : pagedRecords.length === 0 ? (
             <div>
@@ -557,44 +557,44 @@ export default function PostalReceiveView({
                       <th className="px-3 py-3 w-10 text-[11px] font-bold text-slate-700">
                         <div className="flex items-center gap-1">
                           #
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           FROM TITLE
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           REFERENCE NO
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           TO TITLE
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           DATE
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           ACTION
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td colSpan={6} className="py-12 text-center text-slate-400 text-xs font-medium">
+                      <td colSpan={6} className="py-12 text-center text-slate-600 text-xs font-medium">
                         No data available in table
                       </td>
                     </tr>
@@ -604,10 +604,10 @@ export default function PostalReceiveView({
 
               {/* Empty footer */}
               <div className="flex items-center justify-between px-5 py-3 border-t border-slate-100 bg-slate-50/40">
-                <p className="text-xs text-slate-500">Showing 0 to 0 of 0 entries</p>
+                <p className="text-xs text-slate-600">Showing 0 to 0 of 0 entries</p>
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-slate-400 cursor-not-allowed">Previous</span>
-                  <span className="text-slate-400 cursor-not-allowed">Next</span>
+                  <span className="text-slate-600 cursor-not-allowed">Previous</span>
+                  <span className="text-slate-600 cursor-not-allowed">Next</span>
                 </div>
               </div>
             </div>
@@ -620,7 +620,7 @@ export default function PostalReceiveView({
                       <th className="px-3 py-3 w-10 text-[11px] font-bold text-slate-700">
                         <div className="flex items-center gap-1">
                           #
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
 
@@ -631,7 +631,7 @@ export default function PostalReceiveView({
                         >
                           <div className="flex items-center gap-1">
                             FROM TITLE
-                            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                            <ArrowUpDown className="h-3 w-3 text-slate-600" />
                           </div>
                         </th>
                       )}
@@ -643,7 +643,7 @@ export default function PostalReceiveView({
                         >
                           <div className="flex items-center gap-1">
                             REFERENCE NO
-                            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                            <ArrowUpDown className="h-3 w-3 text-slate-600" />
                           </div>
                         </th>
                       )}
@@ -655,7 +655,7 @@ export default function PostalReceiveView({
                         >
                           <div className="flex items-center gap-1">
                             TO TITLE
-                            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                            <ArrowUpDown className="h-3 w-3 text-slate-600" />
                           </div>
                         </th>
                       )}
@@ -667,7 +667,7 @@ export default function PostalReceiveView({
                         >
                           <div className="flex items-center gap-1">
                             DATE
-                            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                            <ArrowUpDown className="h-3 w-3 text-slate-600" />
                           </div>
                         </th>
                       )}
@@ -692,7 +692,7 @@ export default function PostalReceiveView({
 
                   <tbody className="divide-y divide-slate-100">
                     {pagedRecords.map((r, i) => (
-                      <tr key={r._id} className="hover:bg-purple-50/30 transition">
+                      <tr key={r._id} className="hover:bg-[#fff1ed]/30 transition">
                         <td className="px-3 py-3 text-xs text-slate-600 font-medium">
                           {(page - 1) * pageSize + i + 1}
                         </td>
@@ -759,7 +759,7 @@ export default function PostalReceiveView({
 
               {/* Table Bottom Pagination */}
               <div className="flex items-center justify-between px-5 py-3.5 border-t border-slate-100 bg-slate-50/40">
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   Showing{' '}
                   <span className="font-semibold text-slate-700">
                     {(page - 1) * pageSize + 1}
@@ -776,7 +776,7 @@ export default function PostalReceiveView({
                   <button
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={page === 1}
-                    className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition"
+                    className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition"
                   >
                     Previous
                   </button>
@@ -786,8 +786,8 @@ export default function PostalReceiveView({
                       onClick={() => setPage(pg)}
                       className={`w-7 h-7 rounded-lg text-xs font-semibold flex items-center justify-center transition ${
                         pg === page
-                          ? 'bg-[#80229a] text-white shadow-sm'
-                          : 'text-slate-700 hover:bg-purple-50'
+                          ? 'bg-[#fe4f29] text-white shadow-sm'
+                          : 'text-slate-700 hover:bg-[#fff1ed]'
                       }`}
                     >
                       {pg}
@@ -796,7 +796,7 @@ export default function PostalReceiveView({
                   <button
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                     disabled={page === totalPages}
-                    className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition"
+                    className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition"
                   >
                     Next
                   </button>

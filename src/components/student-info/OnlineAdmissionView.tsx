@@ -204,8 +204,8 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
           <Laptop className="h-5 w-5 text-slate-700" />
           <h1 className="text-lg font-bold text-slate-800">Online Admission</h1>
         </div>
-        <p className="text-xs text-slate-500">
-          Student info <span className="mx-1 text-slate-400">/</span> Online Admission
+        <p className="text-xs text-slate-600">
+          Student info <span className="mx-1 text-slate-600">/</span> Online Admission
         </p>
       </div>
 
@@ -222,28 +222,28 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
           <div>
             <label className="block text-slate-600 font-semibold mb-1 text-xs flex items-center gap-1.5">
               Start Date
-              <Calendar className="h-3.5 w-3.5 text-slate-500" />
+              <Calendar className="h-3.5 w-3.5 text-slate-600" />
             </label>
             <input
               type="text"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
               placeholder="DD-MM-YYYY"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#80229a]"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#fe4f29]"
             />
           </div>
 
           <div>
             <label className="block text-slate-600 font-semibold mb-1 text-xs flex items-center gap-1.5">
               End Date
-              <Calendar className="h-3.5 w-3.5 text-slate-500" />
+              <Calendar className="h-3.5 w-3.5 text-slate-600" />
             </label>
             <input
               type="text"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
               placeholder="DD-MM-YYYY"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#80229a]"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#fe4f29]"
             />
           </div>
         </div>
@@ -252,7 +252,7 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
           <button
             type="button"
             onClick={fetchOnlineAdmissions}
-            className="flex items-center gap-1.5 px-4 py-2 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded-lg text-xs font-semibold shadow-xs transition"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded-lg text-xs font-semibold shadow-xs transition"
           >
             <Search className="h-3.5 w-3.5" />
             Search
@@ -267,13 +267,13 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
         {/* Card Header */}
         <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
           <div className="flex items-center gap-2 font-bold text-slate-800 text-sm">
-            <span className="text-[#80229a]">≡</span>
+            <span className="text-[#fe4f29]">≡</span>
             <span>Online Admission Directory List</span>
           </div>
 
           <button
             onClick={fetchOnlineAdmissions}
-            className="p-1.5 text-slate-500 hover:text-[#80229a] hover:bg-purple-50 rounded border border-slate-200 transition"
+            className="p-1.5 text-slate-600 hover:text-[#fe4f29] hover:bg-[#fff1ed] rounded border border-slate-200 transition"
             title="Refresh List"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -294,7 +294,7 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
                 navigator.clipboard.writeText(text);
                 showToast('success', 'Copied table data to clipboard');
               }}
-              className="p-2 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded text-xs transition"
+              className="p-2 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded text-xs transition"
               title="Copy"
             >
               <Copy className="h-3.5 w-3.5" />
@@ -316,14 +316,14 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
                 a.download = 'online_admission_directory.csv';
                 a.click();
               }}
-              className="p-2 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded text-xs transition"
+              className="p-2 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded text-xs transition"
               title="Excel / CSV"
             >
               <FileSpreadsheet className="h-3.5 w-3.5" />
             </button>
             <button
               onClick={() => window.print()}
-              className="p-2 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded text-xs transition"
+              className="p-2 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded text-xs transition"
               title="Print"
             >
               <Printer className="h-3.5 w-3.5" />
@@ -334,7 +334,7 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
               <button
                 type="button"
                 onClick={() => setColumnVisibilityOpen(!columnVisibilityOpen)}
-                className="flex items-center gap-1.5 px-3 py-2 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded text-xs font-semibold transition"
+                className="flex items-center gap-1.5 px-3 py-2 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded text-xs font-semibold transition"
               >
                 <span>Column visibility</span>
                 <ChevronDown className="h-3 w-3" />
@@ -343,7 +343,7 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
               {columnVisibilityOpen && (
                 <div className="absolute left-0 mt-1 w-44 bg-white border border-slate-200 rounded-lg shadow-xl z-30 p-2 space-y-1">
                   {Object.keys(visibleCols).map((colKey) => (
-                    <label key={colKey} className="flex items-center gap-2 px-2 py-1 hover:bg-purple-50 rounded cursor-pointer text-xs text-slate-700 capitalize">
+                    <label key={colKey} className="flex items-center gap-2 px-2 py-1 hover:bg-[#fff1ed] rounded cursor-pointer text-xs text-slate-700 capitalize">
                       <input
                         type="checkbox"
                         checked={(visibleCols as any)[colKey]}
@@ -353,7 +353,7 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
                             [colKey]: e.target.checked,
                           }))
                         }
-                        className="rounded text-[#80229a] focus:ring-[#80229a]"
+                        className="rounded text-[#fe4f29] focus:ring-[#fe4f29]"
                       />
                       {colKey.replace(/([A-Z])/g, ' $1')}
                     </label>
@@ -387,7 +387,7 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="px-2.5 py-1.5 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white w-44"
+                className="px-2.5 py-1.5 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white w-44"
               />
             </div>
           </div>
@@ -415,14 +415,14 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
             <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr>
-                  <td colSpan={12} className="py-8 text-center text-slate-500">
-                    <RefreshCw className="h-5 w-5 animate-spin mx-auto mb-2 text-[#80229a]" />
+                  <td colSpan={12} className="py-8 text-center text-slate-600">
+                    <RefreshCw className="h-5 w-5 animate-spin mx-auto mb-2 text-[#fe4f29]" />
                     Loading online admission directory...
                   </td>
                 </tr>
               ) : paginatedItems.length === 0 ? (
                 <tr>
-                  <td colSpan={12} className="py-8 text-center text-slate-400 font-medium">
+                  <td colSpan={12} className="py-8 text-center text-slate-600 font-medium">
                     No data available in table
                   </td>
                 </tr>
@@ -432,7 +432,7 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
                   const isActionOpen = openActionId === item._id;
 
                   return (
-                    <tr key={item._id} className="hover:bg-purple-50/20 transition">
+                    <tr key={item._id} className="hover:bg-[#fff1ed]/20 transition">
                       <td className="py-2.5 px-3 text-center font-medium text-slate-600">
                         {rowNumber}
                       </td>
@@ -500,7 +500,7 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
                             <button
                               type="button"
                               onClick={() => setOpenActionId(isActionOpen ? null : item._id)}
-                              className="px-2.5 py-1 bg-[#80229a] hover:bg-[#6c1d83] text-white rounded text-[11px] font-semibold inline-flex items-center gap-1 shadow-xs"
+                              className="px-2.5 py-1 bg-[#fe4f29] hover:bg-[#6c1d83] text-white rounded text-[11px] font-semibold inline-flex items-center gap-1 shadow-xs"
                             >
                               Action <ChevronDown className="h-3 w-3" />
                             </button>
@@ -514,9 +514,9 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
                                     setIsDetailsOpen(true);
                                     setOpenActionId(null);
                                   }}
-                                  className="w-full text-left px-3 py-1.5 hover:bg-purple-50 text-slate-700 flex items-center gap-2"
+                                  className="w-full text-left px-3 py-1.5 hover:bg-[#fff1ed] text-slate-700 flex items-center gap-2"
                                 >
-                                  <Eye className="h-3.5 w-3.5 text-[#80229a]" />
+                                  <Eye className="h-3.5 w-3.5 text-[#fe4f29]" />
                                   View Details
                                 </button>
 
@@ -553,7 +553,7 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
         </div>
 
         {/* Footer: Pagination (Screenshot 2) */}
-        <div className="p-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
+        <div className="p-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2">
           <span>
             Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1} to{' '}
             {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length} entries
@@ -567,7 +567,7 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
             >
               Previous
             </button>
-            <span className="px-2.5 py-1 bg-[#80229a] text-white rounded font-bold">
+            <span className="px-2.5 py-1 bg-[#fe4f29] text-white rounded font-bold">
               {currentPage}
             </span>
             <button
@@ -585,10 +585,10 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
       {isDetailsOpen && selectedItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-150 text-xs">
-            <div className="bg-gradient-to-r from-[#80229a] to-[#a23bbd] p-4 text-white flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#fe4f29] to-[#a23bbd] p-4 text-white flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-sm">Online Admission #{selectedItem.referenceNo}</h3>
-                <p className="text-[11px] text-purple-200">Application Intake Profile</p>
+                <p className="text-[11px] text-orange-100">Application Intake Profile</p>
               </div>
               <button
                 onClick={() => setIsDetailsOpen(false)}
@@ -599,21 +599,21 @@ export default function OnlineAdmissionView({ onNavigate }: Props) {
             </div>
 
             <div className="p-5 space-y-4">
-              <div className="grid grid-cols-2 gap-3 bg-purple-50/50 p-3 rounded-lg border border-purple-100">
+              <div className="grid grid-cols-2 gap-3 bg-[#fff1ed]/50 p-3 rounded-lg border border-[#ffd5cb]">
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">Candidate Name</span>
+                  <span className="text-slate-600 block text-[10px] uppercase font-semibold">Candidate Name</span>
                   <span className="font-bold text-slate-800 text-sm">{selectedItem.studentName}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">Course Applied</span>
-                  <span className="font-semibold text-[#80229a]">{selectedItem.course}</span>
+                  <span className="text-slate-600 block text-[10px] uppercase font-semibold">Course Applied</span>
+                  <span className="font-semibold text-[#fe4f29]">{selectedItem.course}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">Batch</span>
+                  <span className="text-slate-600 block text-[10px] uppercase font-semibold">Batch</span>
                   <span className="text-slate-700">{selectedItem.batch || 'Batch 2025-2029'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">Gender & DOB</span>
+                  <span className="text-slate-600 block text-[10px] uppercase font-semibold">Gender & DOB</span>
                   <span className="text-slate-700">{selectedItem.gender} • {selectedItem.dob}</span>
                 </div>
               </div>

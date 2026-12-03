@@ -182,10 +182,10 @@ export default function SearchExpenseView({ onNavigate }: Props) {
           <h1 className="text-xl font-bold text-slate-800">Expense Search</h1>
         </div>
         <div className="flex items-center gap-2 text-xs font-semibold">
-          <span className="text-[#80229a] flex items-center gap-1">
+          <span className="text-[#fe4f29] flex items-center gap-1">
             <span>💳</span> Expense
           </span>
-          <span className="text-slate-400">/</span>
+          <span className="text-slate-600">/</span>
           <span className="text-slate-600">Expense Search</span>
         </div>
       </div>
@@ -193,7 +193,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
       {/* Select Criteria Box */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
         <div className="flex items-center gap-2 mb-6 pb-3 border-b border-slate-100">
-          <Search className="w-4 h-4 text-purple-600" />
+          <Search className="w-4 h-4 text-[#e03e22]" />
           <h2 className="text-sm font-bold text-slate-800">Select Criteria</h2>
         </div>
 
@@ -207,7 +207,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                 <select
                   value={expenseHead}
                   onChange={(e) => setExpenseHead(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-white text-xs"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-white text-xs"
                 >
                   <option value="">Select</option>
                   {heads.map((h) => (
@@ -228,7 +228,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                     <button
                       type="button"
                       onClick={() => setDateFrom('')}
-                      className="text-[10px] text-purple-600 hover:text-rose-500 font-semibold"
+                      className="text-[10px] text-[#e03e22] hover:text-rose-500 font-semibold"
                     >
                       Clear
                     </button>
@@ -239,7 +239,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
                   onClick={(e) => (e.currentTarget as any).showPicker?.()}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] text-xs bg-white text-slate-700 cursor-pointer shadow-sm"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] text-xs bg-white text-slate-700 cursor-pointer shadow-sm"
                 />
               </div>
 
@@ -253,7 +253,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                     <button
                       type="button"
                       onClick={() => setDateTo('')}
-                      className="text-[10px] text-purple-600 hover:text-rose-500 font-semibold"
+                      className="text-[10px] text-[#e03e22] hover:text-rose-500 font-semibold"
                     >
                       Clear
                     </button>
@@ -264,7 +264,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                   value={dateTo}
                   onChange={(e) => setDateTo(e.target.value)}
                   onClick={(e) => (e.currentTarget as any).showPicker?.()}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] text-xs bg-white text-slate-700 cursor-pointer shadow-sm"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] text-xs bg-white text-slate-700 cursor-pointer shadow-sm"
                 />
               </div>
             </div>
@@ -283,7 +283,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex items-center gap-1.5 px-4 py-2 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-xl text-xs font-bold transition shadow-sm disabled:opacity-50"
+                className="flex items-center gap-1.5 px-4 py-2 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-xl text-xs font-bold transition shadow-sm disabled:opacity-50"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>Search</span>
@@ -301,7 +301,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                 placeholder="Search by Expense"
                 value={searchByExpense}
                 onChange={(e) => setSearchByExpense(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] text-xs"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] text-xs"
               />
             </div>
 
@@ -309,7 +309,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex items-center gap-1.5 px-4 py-2 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-xl text-xs font-bold transition shadow-sm disabled:opacity-50"
+                className="flex items-center gap-1.5 px-4 py-2 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-xl text-xs font-bold transition shadow-sm disabled:opacity-50"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>Search</span>
@@ -325,7 +325,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
           <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-bold text-slate-800">Expense List</h2>
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-purple-50 text-[#80229a] font-bold">
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#fff1ed] text-[#fe4f29] font-bold">
                 {filteredItems.length} records
               </span>
               <span className="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
@@ -336,28 +336,28 @@ export default function SearchExpenseView({ onNavigate }: Props) {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={handleCopy}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Copy"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
               <button
                 onClick={handleExportCSV}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="CSV"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={handleExportCSV}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Excel"
               >
                 <FileText className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => window.print()}
-                className="p-1.5 rounded-lg border border-purple-200 bg-purple-50 text-[#80229a] hover:bg-purple-100 transition"
+                className="p-1.5 rounded-lg border border-[#ffb8a8] bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] transition"
                 title="Print"
               >
                 <Printer className="w-3.5 h-3.5" />
@@ -366,7 +366,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
               <div className="relative">
                 <button
                   onClick={() => setShowColMenu(!showColMenu)}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#80229a] text-white text-xs font-semibold hover:bg-[#6c1c82] transition"
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold hover:bg-[#6c1c82] transition"
                 >
                   <Columns className="w-3.5 h-3.5" />
                   <span>Column visibility</span>
@@ -381,7 +381,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                           onChange={() =>
                             setVisibleColumns({ ...visibleColumns, [col]: !val })
                           }
-                          className="rounded text-[#80229a] focus:ring-purple-200"
+                          className="rounded text-[#fe4f29] focus:ring-[#ffd5cb]"
                         />
                         <span>{col.replace(/([A-Z])/g, ' $1')}</span>
                       </label>
@@ -396,9 +396,9 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                   placeholder="Search in table..."
                   value={tableSearch}
                   onChange={(e) => setTableSearch(e.target.value)}
-                  className="pl-7 pr-3 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] w-36 sm:w-44"
+                  className="pl-7 pr-3 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] w-36 sm:w-44"
                 />
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2 top-2" />
+                <Search className="w-3.5 h-3.5 text-slate-600 absolute left-2 top-2" />
               </div>
             </div>
           </div>
@@ -419,16 +419,16 @@ export default function SearchExpenseView({ onNavigate }: Props) {
               <tbody className="divide-y divide-slate-100 text-xs">
                 {loading ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-400">
+                    <td colSpan={7} className="py-8 text-center text-slate-600">
                       <div className="flex items-center justify-center gap-2">
-                        <RefreshCw className="w-4 h-4 animate-spin text-[#80229a]" />
+                        <RefreshCw className="w-4 h-4 animate-spin text-[#fe4f29]" />
                         <span>Searching expense records...</span>
                       </div>
                     </td>
                   </tr>
                 ) : filteredItems.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-400">
+                    <td colSpan={7} className="py-8 text-center text-slate-600">
                       No data available in table
                     </td>
                   </tr>
@@ -441,7 +441,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                         </td>
                       )}
                       {visibleColumns.invoiceNumber && (
-                        <td className="py-3 px-4 font-mono font-bold text-[#80229a]">
+                        <td className="py-3 px-4 font-mono font-bold text-[#fe4f29]">
                           #{row.invoiceNo}
                         </td>
                       )}
@@ -458,7 +458,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                         </td>
                       )}
                       {visibleColumns.description && (
-                        <td className="py-3 px-4 text-slate-500 max-w-[200px] truncate" title={row.description}>
+                        <td className="py-3 px-4 text-slate-600 max-w-[200px] truncate" title={row.description}>
                           {row.description || '-'}
                         </td>
                       )}
@@ -471,7 +471,7 @@ export default function SearchExpenseView({ onNavigate }: Props) {
                         <td className="py-3 px-4 text-center whitespace-nowrap">
                           <button
                             onClick={() => setVoucherItem(row)}
-                            className="p-1.5 text-purple-600 hover:bg-purple-50 rounded-lg transition"
+                            className="p-1.5 text-[#e03e22] hover:bg-[#fff1ed] rounded-lg transition"
                             title="View Voucher"
                           >
                             <Eye className="w-4 h-4" />

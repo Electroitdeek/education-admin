@@ -76,7 +76,7 @@ export default function StudentHouseView({ onNavigate }: Props) {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="h-9 w-9 rounded-xl bg-purple-100 flex items-center justify-center text-[#80229a]">
+          <div className="h-9 w-9 rounded-xl bg-[#fff1ed] flex items-center justify-center text-[#fe4f29]">
             <Home className="w-5 h-5" />
           </div>
           <h1 className="text-xl font-bold text-slate-800">Student House</h1>
@@ -84,7 +84,7 @@ export default function StudentHouseView({ onNavigate }: Props) {
 
         <button
           onClick={() => onNavigate?.('student-details')}
-          className="text-xs text-[#80229a] font-semibold hover:underline"
+          className="text-xs text-[#fe4f29] font-semibold hover:underline"
         >
           Back to Student Details
         </button>
@@ -106,7 +106,7 @@ export default function StudentHouseView({ onNavigate }: Props) {
                 placeholder="e.g. Florence Nightingale House"
                 value={houseName}
                 onChange={(e) => setHouseName(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
               />
             </div>
             <div>
@@ -118,14 +118,14 @@ export default function StudentHouseView({ onNavigate }: Props) {
                 placeholder="Description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] resize-none"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] resize-none"
               />
             </div>
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-xl font-bold transition shadow-sm disabled:opacity-50"
+                className="px-6 py-2 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-xl font-bold transition shadow-sm disabled:opacity-50"
               >
                 {saving ? 'Saving...' : 'Save'}
               </button>
@@ -150,11 +150,11 @@ export default function StudentHouseView({ onNavigate }: Props) {
               {houses.map((h) => (
                 <tr key={h._id} className="hover:bg-slate-50/80">
                   <td className="py-3 px-4 font-semibold text-slate-800">{h.houseName}</td>
-                  <td className="py-3 px-4 text-slate-500">{h.description || '-'}</td>
+                  <td className="py-3 px-4 text-slate-600">{h.description || '-'}</td>
                   <td className="py-3 px-4 text-center">
                     <button
                       onClick={() => handleDelete(h._id)}
-                      className="p-1 text-slate-400 hover:text-rose-600 rounded"
+                      className="p-1 text-slate-600 hover:text-rose-600 rounded"
                       title="Delete"
                     >
                       <Trash2 className="w-4 h-4" />

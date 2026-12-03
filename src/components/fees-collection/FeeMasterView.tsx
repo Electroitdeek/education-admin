@@ -406,16 +406,16 @@ export default function FeeMasterView({
         </div>
 
         {/* Breadcrumb matching screenshot: 👛 Fees Collection / Fee Master */}
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
           <span className="text-sm">👛</span>
           <button
             onClick={() => onNavigate?.('collect-fee')}
-            className="hover:text-[#80229a] transition cursor-pointer"
+            className="hover:text-[#fe4f29] transition cursor-pointer"
           >
             Fees Collection
           </button>
-          <ChevronRight className="h-3 w-3 text-slate-400" />
-          <span className="text-[#80229a] font-semibold">Fee Master</span>
+          <ChevronRight className="h-3 w-3 text-slate-600" />
+          <span className="text-[#fe4f29] font-semibold">Fee Master</span>
         </div>
       </div>
 
@@ -427,8 +427,8 @@ export default function FeeMasterView({
             onClick={() => setActiveTab('create')}
             className={`text-xs font-bold pb-2 transition relative ${
               activeTab === 'create'
-                ? 'text-[#80229a] border-b-2 border-[#80229a]'
-                : 'text-slate-400 hover:text-slate-600'
+                ? 'text-[#fe4f29] border-b-2 border-[#fe4f29]'
+                : 'text-slate-600 hover:text-slate-600'
             }`}
           >
             Create Fee
@@ -440,8 +440,8 @@ export default function FeeMasterView({
             }}
             className={`text-xs font-bold pb-2 transition relative ${
               activeTab === 'structure'
-                ? 'text-[#80229a] border-b-2 border-[#80229a]'
-                : 'text-slate-400 hover:text-slate-600'
+                ? 'text-[#fe4f29] border-b-2 border-[#fe4f29]'
+                : 'text-slate-600 hover:text-slate-600'
             }`}
           >
             Fee Structure ({masterList.length})
@@ -462,7 +462,7 @@ export default function FeeMasterView({
                   value={feesGroup}
                   onChange={(e) => setFeesGroup(e.target.value)}
                   required
-                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
                 >
                   <option value="">Select</option>
                   {DEFAULT_FEES_GROUPS.map((g) => (
@@ -482,7 +482,7 @@ export default function FeeMasterView({
                   value={batch}
                   onChange={(e) => setBatch(e.target.value)}
                   required
-                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
                 >
                   <option value="">Select</option>
                   {DEFAULT_BATCHES.map((b) => (
@@ -498,7 +498,7 @@ export default function FeeMasterView({
                 <button
                   type="button"
                   onClick={() => setShowAddTypeModal(true)}
-                  className="w-full md:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition"
+                  className="w-full md:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>+ Add New Fee Type</span>
@@ -517,7 +517,7 @@ export default function FeeMasterView({
                   value={feesType}
                   onChange={(e) => setFeesType(e.target.value)}
                   required
-                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
                 >
                   <option value="">Select</option>
                   {feeTypesList.map((t) => (
@@ -541,7 +541,7 @@ export default function FeeMasterView({
                   placeholder="Amount.."
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition"
+                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition"
                 />
               </div>
 
@@ -557,7 +557,7 @@ export default function FeeMasterView({
                   required
                   value={dateOfMonth}
                   onChange={(e) => setDateOfMonth(e.target.value)}
-                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition"
+                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition"
                 />
               </div>
 
@@ -570,7 +570,7 @@ export default function FeeMasterView({
                   value={month}
                   onChange={(e) => setMonth(e.target.value)}
                   required
-                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
                 >
                   <option value="">Select</option>
                   {MONTHS.map((m) => (
@@ -596,7 +596,7 @@ export default function FeeMasterView({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
+                className="px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
               >
                 {isSubmitting ? 'Saving...' : 'Save'}
               </button>
@@ -614,7 +614,7 @@ export default function FeeMasterView({
                 <select
                   value={filterGroup}
                   onChange={(e) => setFilterGroup(e.target.value)}
-                  className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#80229a]"
+                  className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#fe4f29]"
                 >
                   <option value="">All Groups</option>
                   {DEFAULT_FEES_GROUPS.map((g) => (
@@ -627,7 +627,7 @@ export default function FeeMasterView({
                 <select
                   value={filterBatch}
                   onChange={(e) => setFilterBatch(e.target.value)}
-                  className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#80229a]"
+                  className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#fe4f29]"
                 >
                   <option value="">All Batches</option>
                   {DEFAULT_BATCHES.map((b) => (
@@ -637,14 +637,14 @@ export default function FeeMasterView({
                   ))}
                 </select>
 
-                <span className="bg-purple-100 text-[#80229a] text-xs font-bold px-2.5 py-1 rounded-full">
+                <span className="bg-[#fff1ed] text-[#fe4f29] text-xs font-bold px-2.5 py-1 rounded-full">
                   Total Fee Configured: ₹{totalFeeSum.toLocaleString('en-IN')}
                 </span>
               </div>
 
               <div className="flex items-center gap-2 flex-wrap">
                 {/* Export Buttons */}
-                <div className="flex items-center bg-[#80229a] text-white rounded-lg p-0.5 shadow-sm">
+                <div className="flex items-center bg-[#fe4f29] text-white rounded-lg p-0.5 shadow-sm">
                   <button
                     onClick={handleCopy}
                     title="Copy Table"
@@ -670,13 +670,13 @@ export default function FeeMasterView({
 
                 {/* Search Box */}
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs text-slate-500 font-medium">Search:</span>
+                  <span className="text-xs text-slate-600 font-medium">Search:</span>
                   <input
                     type="text"
                     placeholder="Search structure..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] w-48"
+                    className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] w-48"
                   />
                 </div>
               </div>
@@ -693,11 +693,11 @@ export default function FeeMasterView({
                         setSortField('feesGroup');
                         setSortAsc(!sortAsc);
                       }}
-                      className="py-3 px-3 cursor-pointer hover:text-[#80229a] transition"
+                      className="py-3 px-3 cursor-pointer hover:text-[#fe4f29] transition"
                     >
                       <div className="flex items-center gap-1">
                         <span>FEES GROUP</span>
-                        <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                        <ArrowUpDown className="h-3 w-3 text-slate-600" />
                       </div>
                     </th>
                     <th className="py-3 px-3">BATCH</th>
@@ -711,21 +711,21 @@ export default function FeeMasterView({
                 <tbody className="divide-y divide-slate-100 text-slate-700">
                   {loading ? (
                     <tr>
-                      <td colSpan={8} className="py-8 text-center text-slate-400">
-                        <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#80229a] border-t-transparent mb-2"></div>
+                      <td colSpan={8} className="py-8 text-center text-slate-600">
+                        <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#fe4f29] border-t-transparent mb-2"></div>
                         <div>Loading fee master structure...</div>
                       </td>
                     </tr>
                   ) : filtered.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="py-8 text-center text-slate-400 font-medium">
+                      <td colSpan={8} className="py-8 text-center text-slate-600 font-medium">
                         No fee master structure configured yet. Switch to &ldquo;Create Fee&rdquo; to add entries.
                       </td>
                     </tr>
                   ) : (
                     filtered.map((m, idx) => (
-                      <tr key={m._id || idx} className="hover:bg-purple-50/30 transition">
-                        <td className="py-3 px-3 text-center text-slate-400 font-semibold">
+                      <tr key={m._id || idx} className="hover:bg-[#fff1ed]/30 transition">
+                        <td className="py-3 px-3 text-center text-slate-600 font-semibold">
                           {idx + 1}
                         </td>
                         <td className="py-3 px-3 font-semibold text-slate-800">
@@ -735,7 +735,7 @@ export default function FeeMasterView({
                           {m.batch}
                         </td>
                         <td className="py-3 px-3">
-                          <span className="text-[#80229a] font-bold">{m.feesType}</span>
+                          <span className="text-[#fe4f29] font-bold">{m.feesType}</span>
                         </td>
                         <td className="py-3 px-3 font-bold text-slate-800">
                           ₹{m.amount.toLocaleString('en-IN')}
@@ -753,7 +753,7 @@ export default function FeeMasterView({
                             <button
                               onClick={() => handleEdit(m)}
                               title="Edit Entry"
-                              className="p-1.5 hover:bg-purple-100 text-[#80229a] rounded-md transition"
+                              className="p-1.5 hover:bg-[#fff1ed] text-[#fe4f29] rounded-md transition"
                             >
                               <Edit2 className="h-3.5 w-3.5" />
                             </button>
@@ -773,13 +773,13 @@ export default function FeeMasterView({
               </table>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-slate-500 pt-2">
+            <div className="flex items-center justify-between text-xs text-slate-600 pt-2">
               <div>
                 Showing {filtered.length} of {masterList.length} fee master entries
               </div>
               <button
                 onClick={() => setActiveTab('create')}
-                className="text-[#80229a] font-semibold hover:underline"
+                className="text-[#fe4f29] font-semibold hover:underline"
               >
                 + Add Another Fee Component
               </button>
@@ -792,7 +792,7 @@ export default function FeeMasterView({
       {showAddTypeModal && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-md overflow-hidden animate-scale-up">
-            <div className="bg-[#80229a] px-6 py-4 flex items-center justify-between text-white">
+            <div className="bg-[#fe4f29] px-6 py-4 flex items-center justify-between text-white">
               <div className="flex items-center gap-2">
                 <Plus className="h-4 w-4" />
                 <h3 className="font-bold text-sm tracking-wide">Add New Fee Type</h3>
@@ -816,7 +816,7 @@ export default function FeeMasterView({
                   placeholder="e.g. Clinical Training Fee, Lab Kit Fee"
                   value={newTypeName}
                   onChange={(e) => setNewTypeName(e.target.value)}
-                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -829,7 +829,7 @@ export default function FeeMasterView({
                   placeholder="e.g. CTF, LKF"
                   value={newTypeCode}
                   onChange={(e) => setNewTypeCode(e.target.value)}
-                  className="w-full text-xs font-mono uppercase border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full text-xs font-mono uppercase border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -842,7 +842,7 @@ export default function FeeMasterView({
                   placeholder="Brief description of the fee component"
                   value={newTypeDesc}
                   onChange={(e) => setNewTypeDesc(e.target.value)}
-                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -856,7 +856,7 @@ export default function FeeMasterView({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition"
                 >
                   Save Fee Type
                 </button>

@@ -376,23 +376,23 @@ export default function ComplainView({
           <FileText className="h-5 w-5 text-slate-700" />
           <h1 className="text-lg md:text-xl font-bold text-slate-800 tracking-tight">Complain</h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <button
             onClick={() => onNavigate?.('dashboard')}
-            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             💼 Front Office
           </button>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
           <button
             onClick={() => setViewMode('list')}
-            className="font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             Complain
           </button>
           {viewMode === 'add_edit' && (
             <>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+              <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
               <span className="font-semibold text-slate-800">Add & Edit</span>
             </>
           )}
@@ -430,7 +430,7 @@ export default function ComplainView({
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className="text-xs font-semibold text-[#80229a] hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#fe4f29] hover:underline flex items-center gap-1 cursor-pointer"
             >
               ← Back to List
             </button>
@@ -454,7 +454,7 @@ export default function ComplainView({
                     required
                     value={form.complainType || ''}
                     onChange={(e) => setForm((f) => ({ ...f, complainType: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 text-xs border border-purple-300 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-purple-50/20 text-slate-700 outline-none transition appearance-none cursor-pointer"
+                    className="w-full px-3.5 py-2.5 text-xs border border-[#ffb8a8] focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-[#fff1ed]/20 text-slate-700 outline-none transition appearance-none cursor-pointer"
                   >
                     <option value="">Select</option>
                     {complainTypes.map((t) => (
@@ -463,7 +463,7 @@ export default function ComplainView({
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-3.5 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="absolute right-3.5 top-3 h-4 w-4 text-slate-600 pointer-events-none" />
                 </div>
               </div>
 
@@ -477,7 +477,7 @@ export default function ComplainView({
                   placeholder="Enter name"
                   value={form.complainBy || ''}
                   onChange={(e) => setForm((f) => ({ ...f, complainBy: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 placeholder-slate-400 outline-none transition"
+                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 placeholder-slate-500 outline-none transition"
                 />
               </div>
 
@@ -495,7 +495,7 @@ export default function ComplainView({
                         isParent: e.target.value === 'Parent' ? 'Yes' : 'No',
                       }))
                     }
-                    className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
+                    className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
                   >
                     <option value="">Select</option>
                     {COMPLAIN_FROM_OPTIONS.map((opt) => (
@@ -504,7 +504,7 @@ export default function ComplainView({
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-3.5 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="absolute right-3.5 top-3 h-4 w-4 text-slate-600 pointer-events-none" />
                 </div>
               </div>
             </div>
@@ -521,7 +521,7 @@ export default function ComplainView({
                   placeholder="Enter mobile no."
                   value={form.mobileNumber || ''}
                   onChange={(e) => setForm((f) => ({ ...f, mobileNumber: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 placeholder-slate-400 outline-none transition"
+                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 placeholder-slate-500 outline-none transition"
                 />
               </div>
 
@@ -532,7 +532,7 @@ export default function ComplainView({
                   placeholder="Enter email"
                   value={form.email || ''}
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 placeholder-slate-400 outline-none transition"
+                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 placeholder-slate-500 outline-none transition"
                 />
               </div>
 
@@ -557,7 +557,7 @@ export default function ComplainView({
                   <select
                     value={form.assignedTo || ''}
                     onChange={(e) => setForm((f) => ({ ...f, assignedTo: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
+                    className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
                   >
                     <option value="">Select</option>
                     {ASSIGNED_OPTIONS.map((opt) => (
@@ -566,7 +566,7 @@ export default function ComplainView({
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-3.5 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="absolute right-3.5 top-3 h-4 w-4 text-slate-600 pointer-events-none" />
                 </div>
               </div>
 
@@ -575,7 +575,7 @@ export default function ComplainView({
                   Attach Document
                 </label>
                 <div className="flex items-center gap-3 p-1.5 border border-slate-200 rounded-xl bg-white">
-                  <label className="px-3.5 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg cursor-pointer shadow-sm transition">
+                  <label className="px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg cursor-pointer shadow-sm transition">
                     Choose File
                     <input
                       type="file"
@@ -588,7 +588,7 @@ export default function ComplainView({
                       }}
                     />
                   </label>
-                  <span className="text-xs text-slate-500 truncate">
+                  <span className="text-xs text-slate-600 truncate">
                     {form.attachment || 'No file chosen'}
                   </span>
                 </div>
@@ -605,7 +605,7 @@ export default function ComplainView({
                   rows={4}
                   value={form.previousNote || ''}
                   onChange={(e) => setForm((f) => ({ ...f, previousNote: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none resize-y transition"
+                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none resize-y transition"
                 />
               </div>
 
@@ -617,7 +617,7 @@ export default function ComplainView({
                   rows={4}
                   value={form.description || ''}
                   onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none resize-y transition"
+                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none resize-y transition"
                 />
               </div>
             </div>
@@ -627,7 +627,7 @@ export default function ComplainView({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-8 py-2.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                className="px-8 py-2.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save'}
               </button>
@@ -647,7 +647,7 @@ export default function ComplainView({
             </div>
             <button
               onClick={openCreate}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow transition active:scale-95 cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow transition active:scale-95 cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Add
@@ -687,7 +687,7 @@ export default function ComplainView({
               <div className="relative" ref={colMenuRef}>
                 <button
                   onClick={() => setShowColMenu(!showColMenu)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-white bg-[#80229a] hover:bg-[#68167f] rounded-lg shadow-sm transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-white bg-[#fe4f29] hover:bg-[#e03e22] rounded-lg shadow-sm transition cursor-pointer"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   Column visibility
@@ -696,19 +696,19 @@ export default function ComplainView({
 
                 {showColMenu && (
                   <div className="absolute left-0 mt-1 w-48 bg-white border border-slate-200 rounded-xl shadow-xl z-30 p-2 space-y-1">
-                    <p className="text-[10px] uppercase font-bold text-slate-400 px-2 py-1">
+                    <p className="text-[10px] uppercase font-bold text-slate-600 px-2 py-1">
                       Toggle Columns
                     </p>
                     {ALL_COLUMNS.map((col) => (
                       <label
                         key={col.key}
-                        className="flex items-center gap-2 px-2 py-1 text-xs text-slate-700 hover:bg-purple-50 rounded cursor-pointer"
+                        className="flex items-center gap-2 px-2 py-1 text-xs text-slate-700 hover:bg-[#fff1ed] rounded cursor-pointer"
                       >
                         <input
                           type="checkbox"
                           checked={visibleCols.includes(col.key)}
                           onChange={() => toggleCol(col.key)}
-                          className="rounded text-[#80229a] focus:ring-[#80229a] h-3.5 w-3.5"
+                          className="rounded text-[#fe4f29] focus:ring-[#fe4f29] h-3.5 w-3.5"
                         />
                         {col.label}
                       </label>
@@ -720,14 +720,14 @@ export default function ComplainView({
 
             {/* Right: Page Size & Search Input */}
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
+              <div className="flex items-center gap-1.5 text-xs text-slate-600">
                 <select
                   value={pageSize}
                   onChange={(e) => {
                     setPageSize(Number(e.target.value));
                     setPage(1);
                   }}
-                  className="px-2 py-1 border border-slate-200 rounded-lg bg-white text-xs focus:outline-none focus:border-[#80229a]"
+                  className="px-2 py-1 border border-slate-200 rounded-lg bg-white text-xs focus:outline-none focus:border-[#fe4f29]"
                 >
                   <option value={10}>10</option>
                   <option value={25}>25</option>
@@ -745,7 +745,7 @@ export default function ComplainView({
                     setTableSearch(e.target.value);
                     setPage(1);
                   }}
-                  className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#80229a] bg-white w-36 md:w-48"
+                  className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#fe4f29] bg-white w-36 md:w-48"
                   placeholder=""
                 />
               </div>
@@ -762,13 +762,13 @@ export default function ComplainView({
                       <th className="px-3 py-3 w-10 text-[11px] font-bold text-slate-700">
                         <div className="flex items-center gap-1">
                           #
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           COMPLAIN TYPE
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
@@ -777,43 +777,43 @@ export default function ComplainView({
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           COMPLAIN BY
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           STUDENT NAME
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           COURSE
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           ADMISSION NO.
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           MOBILE NUMBER
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           EMAIL
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                         <div className="flex items-center gap-1">
                           DATE
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
                       <th className="px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
@@ -823,7 +823,7 @@ export default function ComplainView({
                   </thead>
                   <tbody>
                     <tr>
-                      <td colSpan={11} className="py-12 text-center text-slate-400 text-xs font-medium">
+                      <td colSpan={11} className="py-12 text-center text-slate-600 text-xs font-medium">
                         No data available in table
                       </td>
                     </tr>
@@ -833,10 +833,10 @@ export default function ComplainView({
 
               {/* Empty footer */}
               <div className="flex items-center justify-between px-5 py-3 border-t border-slate-100 bg-slate-50/40">
-                <p className="text-xs text-slate-500">Showing 0 to 0 of 0 entries</p>
+                <p className="text-xs text-slate-600">Showing 0 to 0 of 0 entries</p>
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-slate-400 cursor-not-allowed">Previous</span>
-                  <span className="text-slate-400 cursor-not-allowed">Next</span>
+                  <span className="text-slate-600 cursor-not-allowed">Previous</span>
+                  <span className="text-slate-600 cursor-not-allowed">Next</span>
                 </div>
               </div>
             </div>
@@ -849,7 +849,7 @@ export default function ComplainView({
                       <th className="px-3 py-3 w-10 text-[11px] font-bold text-slate-700">
                         <div className="flex items-center gap-1">
                           #
-                          <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                          <ArrowUpDown className="h-3 w-3 text-slate-600" />
                         </div>
                       </th>
 
@@ -860,7 +860,7 @@ export default function ComplainView({
                         >
                           <div className="flex items-center gap-1">
                             COMPLAIN TYPE
-                            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                            <ArrowUpDown className="h-3 w-3 text-slate-600" />
                           </div>
                         </th>
                       )}
@@ -878,7 +878,7 @@ export default function ComplainView({
                         >
                           <div className="flex items-center gap-1">
                             COMPLAIN BY
-                            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                            <ArrowUpDown className="h-3 w-3 text-slate-600" />
                           </div>
                         </th>
                       )}
@@ -890,7 +890,7 @@ export default function ComplainView({
                         >
                           <div className="flex items-center gap-1">
                             STUDENT NAME
-                            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                            <ArrowUpDown className="h-3 w-3 text-slate-600" />
                           </div>
                         </th>
                       )}
@@ -926,7 +926,7 @@ export default function ComplainView({
                         >
                           <div className="flex items-center gap-1">
                             DATE
-                            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                            <ArrowUpDown className="h-3 w-3 text-slate-600" />
                           </div>
                         </th>
                       )}
@@ -939,8 +939,8 @@ export default function ComplainView({
 
                   <tbody className="divide-y divide-slate-100">
                     {paginatedRecords.map((r, idx) => (
-                      <tr key={r._id || idx} className="hover:bg-purple-50/30 transition">
-                        <td className="px-3 py-3 text-slate-500 font-mono text-xs">
+                      <tr key={r._id || idx} className="hover:bg-[#fff1ed]/30 transition">
+                        <td className="px-3 py-3 text-slate-600 font-mono text-xs">
                           {(page - 1) * pageSize + idx + 1}
                         </td>
 
@@ -1024,7 +1024,7 @@ export default function ComplainView({
 
               {/* Pagination Footer */}
               <div className="flex items-center justify-between px-5 py-3.5 border-t border-slate-100 bg-slate-50/40">
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   Showing{' '}
                   <span className="font-semibold text-slate-700">
                     {(page - 1) * pageSize + 1}
@@ -1041,7 +1041,7 @@ export default function ComplainView({
                   <button
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={page === 1}
-                    className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+                    className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
                   >
                     Previous
                   </button>
@@ -1051,8 +1051,8 @@ export default function ComplainView({
                       onClick={() => setPage(pg)}
                       className={`w-7 h-7 rounded-lg text-xs font-semibold flex items-center justify-center transition cursor-pointer ${
                         pg === page
-                          ? 'bg-[#80229a] text-white shadow-sm'
-                          : 'text-slate-700 hover:bg-purple-50'
+                          ? 'bg-[#fe4f29] text-white shadow-sm'
+                          : 'text-slate-700 hover:bg-[#fff1ed]'
                       }`}
                     >
                       {pg}
@@ -1061,7 +1061,7 @@ export default function ComplainView({
                   <button
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                     disabled={page === totalPages}
-                    className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+                    className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
                   >
                     Next
                   </button>

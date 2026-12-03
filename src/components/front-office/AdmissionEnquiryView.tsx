@@ -63,7 +63,7 @@ const statusBadge = (status?: string) => {
     rejected: 'bg-red-100 text-red-700 border-red-200',
     cancelled: 'bg-slate-100 text-slate-600 border-slate-200',
   };
-  return map[status ?? ''] ?? 'bg-slate-100 text-slate-500 border-slate-200';
+  return map[status ?? ''] ?? 'bg-slate-100 text-slate-600 border-slate-200';
 };
 
 const fmtDate = (d?: string) => {
@@ -300,7 +300,7 @@ export default function AdmissionEnquiryView({
 
   const handlePrint = () => window.print();
 
-  const inp = 'w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 transition bg-white';
+  const inp = 'w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 transition bg-white';
   const lbl = 'block text-xs font-semibold text-slate-600 mb-1';
 
   return (
@@ -311,14 +311,14 @@ export default function AdmissionEnquiryView({
           <FileText className="h-5 w-5 text-slate-700" />
           <h1 className="text-lg md:text-xl font-bold text-slate-800 tracking-tight">Admission Enquiry</h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <button
             onClick={() => onNavigate?.('dashboard')}
-            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             💼 Front Office
           </button>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
           <span className="font-semibold text-slate-800">Admission Enquiry</span>
         </div>
       </div>
@@ -386,7 +386,7 @@ export default function AdmissionEnquiryView({
                 onChange={(e) => setFilterDateFrom(e.target.value)}
                 className={`${inp} text-[11px]`}
               />
-              <span className="text-slate-400 text-xs font-medium shrink-0">—</span>
+              <span className="text-slate-600 text-xs font-medium shrink-0">—</span>
               <input
                 type="date"
                 value={filterDateTo}
@@ -400,7 +400,7 @@ export default function AdmissionEnquiryView({
         <div className="flex justify-end mt-4">
           <button
             onClick={handleSearch}
-            className="flex items-center gap-2 px-5 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow transition active:scale-95"
+            className="flex items-center gap-2 px-5 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow transition active:scale-95"
           >
             <Search className="h-3.5 w-3.5" />
             Search
@@ -417,13 +417,13 @@ export default function AdmissionEnquiryView({
             <h2 className="font-bold text-slate-800 text-sm">Enquiry List</h2>
           </div>
           <div className="flex items-center gap-2">
-            <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow transition active:scale-95">
+            <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow transition active:scale-95">
               <Upload className="h-3.5 w-3.5" />
               Import
             </button>
             <button
               onClick={openCreate}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow transition active:scale-95"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow transition active:scale-95"
             >
               <Plus className="h-3.5 w-3.5" />
               Add
@@ -466,7 +466,7 @@ export default function AdmissionEnquiryView({
                 onClick={() => setShowColMenu(!showColMenu)}
                 className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition"
               >
-                <Eye className="h-3.5 w-3.5 text-[#80229a]" />
+                <Eye className="h-3.5 w-3.5 text-[#fe4f29]" />
                 Column visibility
                 <ChevronDown className={`h-3 w-3 transition-transform ${showColMenu ? 'rotate-180' : ''}`} />
               </button>
@@ -475,7 +475,7 @@ export default function AdmissionEnquiryView({
                   {ALL_COLUMNS.map((col) => (
                     <label
                       key={col.key}
-                      className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-purple-50 cursor-pointer text-xs text-slate-700"
+                      className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-[#fff1ed] cursor-pointer text-xs text-slate-700"
                     >
                       <input
                         type="checkbox"
@@ -487,7 +487,7 @@ export default function AdmissionEnquiryView({
                               : visibleCols.filter((k) => k !== col.key)
                           );
                         }}
-                        className="accent-[#80229a]"
+                        className="accent-[#fe4f29]"
                       />
                       {col.label}
                     </label>
@@ -506,7 +506,7 @@ export default function AdmissionEnquiryView({
                   setPageSize(Number(e.target.value));
                   setPage(1);
                 }}
-                className="border border-slate-200 rounded-lg px-2 py-1.5 text-xs bg-white focus:outline-none focus:border-[#80229a]"
+                className="border border-slate-200 rounded-lg px-2 py-1.5 text-xs bg-white focus:outline-none focus:border-[#fe4f29]"
               >
                 {[10, 25, 50, 100].map((n) => (
                   <option key={n} value={n}>
@@ -516,7 +516,7 @@ export default function AdmissionEnquiryView({
               </select>
             </div>
             <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5">
-              <span className="text-xs text-slate-500 font-medium">Search:</span>
+              <span className="text-xs text-slate-600 font-medium">Search:</span>
               <input
                 type="text"
                 placeholder=""
@@ -525,7 +525,7 @@ export default function AdmissionEnquiryView({
                   setTableSearch(e.target.value);
                   setPage(1);
                 }}
-                className="w-36 text-xs text-slate-700 placeholder-slate-400 bg-transparent focus:outline-none"
+                className="w-36 text-xs text-slate-700 placeholder-slate-500 bg-transparent focus:outline-none"
               />
             </div>
           </div>
@@ -534,40 +534,40 @@ export default function AdmissionEnquiryView({
         {/* Table Body */}
         {loading ? (
           <div className="py-20 text-center">
-            <div className="inline-block h-7 w-7 animate-spin rounded-full border-4 border-[#80229a]/20 border-t-[#80229a]" />
-            <p className="mt-3 text-xs text-slate-400">Loading enquiries...</p>
+            <div className="inline-block h-7 w-7 animate-spin rounded-full border-4 border-[#fe4f29]/20 border-t-[#fe4f29]" />
+            <p className="mt-3 text-xs text-slate-600">Loading enquiries...</p>
           </div>
         ) : pagedRows.length === 0 ? (
           <div className="py-20 text-center">
             <FileText className="h-10 w-10 text-slate-200 mx-auto mb-3" />
-            <p className="text-slate-400 text-sm font-medium">No enquiry records found</p>
+            <p className="text-slate-600 text-sm font-medium">No enquiry records found</p>
             <p className="text-slate-300 text-xs mt-1">
-              Adjust filters or click <span className="font-semibold text-[#80229a]">+ Add</span> to create one
+              Adjust filters or click <span className="font-semibold text-[#fe4f29]">+ Add</span> to create one
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#80229a]/5 border-b border-purple-100">
+              <thead className="bg-[#fe4f29]/5 border-b border-[#ffd5cb]">
                 <tr>
-                  <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#80229a] w-10">#</th>
+                  <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#fe4f29] w-10">#</th>
                   {ALL_COLUMNS.filter((c) => visibleCols.includes(c.key)).map((col) => (
                     <th
                       key={col.key}
-                      className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#80229a] whitespace-nowrap"
+                      className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#fe4f29] whitespace-nowrap"
                     >
                       {col.label}
                     </th>
                   ))}
-                  <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#80229a]">
+                  <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#fe4f29]">
                     Actions
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-50">
                 {pagedRows.map((r, i) => (
-                  <tr key={r._id} className="hover:bg-purple-50/30 transition">
-                    <td className="px-4 py-3 text-xs text-slate-400 font-medium">
+                  <tr key={r._id} className="hover:bg-[#fff1ed]/30 transition">
+                    <td className="px-4 py-3 text-xs text-slate-600 font-medium">
                       {(page - 1) * pageSize + i + 1}
                     </td>
                     {ALL_COLUMNS.filter((c) => visibleCols.includes(c.key)).map((col) => (
@@ -619,7 +619,7 @@ export default function AdmissionEnquiryView({
         {/* Pagination Footer */}
         {!loading && filteredRows.length > 0 && (
           <div className="flex items-center justify-between px-5 py-3 border-t border-slate-100 bg-slate-50/40">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Showing <span className="font-semibold text-slate-700">{(page - 1) * pageSize + 1}</span> to{' '}
               <span className="font-semibold text-slate-700">
                 {Math.min(page * pageSize, filteredRows.length)}
@@ -630,14 +630,14 @@ export default function AdmissionEnquiryView({
               <button
                 onClick={() => setPage(1)}
                 disabled={page === 1}
-                className="px-2.5 py-1 text-xs font-semibold border border-slate-200 rounded bg-white text-slate-600 hover:bg-purple-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="px-2.5 py-1 text-xs font-semibold border border-slate-200 rounded bg-white text-slate-600 hover:bg-[#fff1ed] disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 FIRST
               </button>
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="p-1 border border-slate-200 rounded bg-white text-slate-600 hover:bg-purple-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="p-1 border border-slate-200 rounded bg-white text-slate-600 hover:bg-[#fff1ed] disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -649,8 +649,8 @@ export default function AdmissionEnquiryView({
                     onClick={() => setPage(pg)}
                     className={`px-2.5 py-1 text-xs font-semibold border rounded transition ${
                       pg === page
-                        ? 'bg-[#80229a] text-white border-[#80229a] shadow-sm'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-purple-50'
+                        ? 'bg-[#fe4f29] text-white border-[#fe4f29] shadow-sm'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-[#fff1ed]'
                     }`}
                   >
                     {pg}
@@ -660,14 +660,14 @@ export default function AdmissionEnquiryView({
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="p-1 border border-slate-200 rounded bg-white text-slate-600 hover:bg-purple-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="p-1 border border-slate-200 rounded bg-white text-slate-600 hover:bg-[#fff1ed] disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={() => setPage(totalPages)}
                 disabled={page === totalPages}
-                className="px-2.5 py-1 text-xs font-semibold border border-slate-200 rounded bg-white text-slate-600 hover:bg-purple-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="px-2.5 py-1 text-xs font-semibold border border-slate-200 rounded bg-white text-slate-600 hover:bg-[#fff1ed] disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 LAST
               </button>
@@ -681,23 +681,23 @@ export default function AdmissionEnquiryView({
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-[#80229a]/5 rounded-t-2xl">
+            <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-[#fe4f29]/5 rounded-t-2xl">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-lg bg-[#80229a] flex items-center justify-center text-white">
+                <div className="h-8 w-8 rounded-lg bg-[#fe4f29] flex items-center justify-center text-white">
                   <FileText className="h-4 w-4" />
                 </div>
                 <div>
                   <h2 className="font-bold text-slate-800 text-sm">
                     {editRecord ? 'Edit Admission Enquiry' : 'New Admission Enquiry'}
                   </h2>
-                  <p className="text-[11px] text-slate-400">Front Office → Admission Enquiry</p>
+                  <p className="text-[11px] text-slate-600">Front Office → Admission Enquiry</p>
                 </div>
               </div>
               <button
                 onClick={() => setShowModal(false)}
                 className="p-1.5 hover:bg-slate-100 rounded-lg transition"
               >
-                <X className="h-4 w-4 text-slate-500" />
+                <X className="h-4 w-4 text-slate-600" />
               </button>
             </div>
 
@@ -712,7 +712,7 @@ export default function AdmissionEnquiryView({
 
               {/* Student Info */}
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#80229a] mb-2.5 border-b border-purple-100 pb-1">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#fe4f29] mb-2.5 border-b border-[#ffd5cb] pb-1">
                   Student Information
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -788,7 +788,7 @@ export default function AdmissionEnquiryView({
 
               {/* Enquiry Details */}
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#80229a] mb-2.5 border-b border-purple-100 pb-1">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#fe4f29] mb-2.5 border-b border-[#ffd5cb] pb-1">
                   Enquiry Details
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -863,7 +863,7 @@ export default function AdmissionEnquiryView({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center gap-2 px-5 py-2 bg-[#80229a] hover:bg-[#68167f] disabled:opacity-60 text-white text-xs font-semibold rounded-lg transition shadow"
+                  className="flex items-center gap-2 px-5 py-2 bg-[#fe4f29] hover:bg-[#e03e22] disabled:opacity-60 text-white text-xs font-semibold rounded-lg transition shadow"
                 >
                   {saving ? (
                     <>

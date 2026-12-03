@@ -285,15 +285,15 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
         </div>
 
         {/* Right Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
           <span
             onClick={() => onNavigate?.('student-admission')}
-            className="hover:text-[#80229a] cursor-pointer"
+            className="hover:text-[#fe4f29] cursor-pointer"
           >
             Student Info
           </span>
           <span>/</span>
-          <span className="text-[#80229a] font-semibold">Sibling List</span>
+          <span className="text-[#fe4f29] font-semibold">Sibling List</span>
         </div>
       </div>
 
@@ -308,23 +308,23 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
           <div className="flex flex-wrap items-center gap-2">
             {/* Search Box */}
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" />
+              <Search className="w-3.5 h-3.5 text-slate-600 absolute left-2.5 top-2" />
               <input
                 type="text"
                 placeholder="Search phone, name, adm no..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-8 pr-3 py-1.5 border border-slate-300 rounded-md text-xs focus:outline-none focus:ring-1 focus:ring-[#80229a] w-52"
+                className="pl-8 pr-3 py-1.5 border border-slate-300 rounded-md text-xs focus:outline-none focus:ring-1 focus:ring-[#fe4f29] w-52"
               />
             </div>
 
             {/* Link Selected Action (shown when >= 2 checked) */}
             {selectedIds.length >= 2 && (
-              <div className="flex items-center gap-2 bg-purple-50 px-2.5 py-1 rounded-md border border-purple-200">
+              <div className="flex items-center gap-2 bg-[#fff1ed] px-2.5 py-1 rounded-md border border-[#ffb8a8]">
                 <select
                   value={relation}
                   onChange={(e) => setRelation(e.target.value)}
-                  className="text-xs bg-white border border-purple-200 rounded px-1.5 py-1 text-slate-700 focus:outline-none"
+                  className="text-xs bg-white border border-[#ffb8a8] rounded px-1.5 py-1 text-slate-700 focus:outline-none"
                 >
                   <option value="Sibling">Sibling</option>
                   <option value="Brother">Brother</option>
@@ -334,7 +334,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
                 <button
                   onClick={handleLinkSelected}
                   disabled={linking}
-                  className="flex items-center gap-1 px-3 py-1 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+                  className="flex items-center gap-1 px-3 py-1 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded text-xs font-semibold transition cursor-pointer disabled:opacity-50"
                 >
                   <Link2 className="w-3.5 h-3.5" />
                   <span>{linking ? 'Linking...' : `Link Selected (${selectedIds.length})`}</span>
@@ -345,7 +345,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
             {/* Manual Link Sibling Button */}
             <button
               onClick={() => setShowLinkModal(true)}
-              className="flex items-center gap-1 px-3 py-1.5 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-md text-xs font-semibold transition shadow-xs cursor-pointer"
+              className="flex items-center gap-1 px-3 py-1.5 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-md text-xs font-semibold transition shadow-xs cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Link Sibling</span>
@@ -356,12 +356,12 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
         {/* Accordion Groups Body */}
         <div className="p-6 space-y-6">
           {loading ? (
-            <div className="py-12 text-center text-slate-400">
-              <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-[#80229a]" />
+            <div className="py-12 text-center text-slate-600">
+              <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-[#fe4f29]" />
               <span>Loading student sibling groups...</span>
             </div>
           ) : groupedByPhone.length === 0 ? (
-            <div className="py-12 text-center text-slate-400 border border-dashed border-slate-200 rounded-xl">
+            <div className="py-12 text-center text-slate-600 border border-dashed border-slate-200 rounded-xl">
               No student groups sharing the same Guardian Phone Number were found.
             </div>
           ) : (
@@ -381,17 +381,17 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
                     className="w-full flex items-center justify-between px-4 py-3 bg-[#f1f5f9] hover:bg-slate-200/70 transition text-left cursor-pointer"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-[#80229a] text-xs sm:text-sm">
+                      <span className="font-bold text-[#fe4f29] text-xs sm:text-sm">
                         Guardian Phone No. - {phone}
                       </span>
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-purple-100 text-[#80229a] font-semibold">
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#fff1ed] text-[#fe4f29] font-semibold">
                         {list.length} Students
                       </span>
                     </div>
                     {isExpanded ? (
-                      <ChevronUp className="w-4 h-4 text-slate-500" />
+                      <ChevronUp className="w-4 h-4 text-slate-600" />
                     ) : (
-                      <ChevronDown className="w-4 h-4 text-slate-500" />
+                      <ChevronDown className="w-4 h-4 text-slate-600" />
                     )}
                   </button>
 
@@ -406,7 +406,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
                                 type="checkbox"
                                 checked={allGroupSelected}
                                 onChange={() => toggleSelectGroup(list)}
-                                className="rounded border-slate-300 text-[#80229a] focus:ring-[#80229a] cursor-pointer"
+                                className="rounded border-slate-300 text-[#fe4f29] focus:ring-[#fe4f29] cursor-pointer"
                                 title="Select all in group"
                               />
                             </th>
@@ -428,7 +428,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
                               <tr
                                 key={s._id}
                                 className={`hover:bg-slate-50/80 transition-colors ${
-                                  isChecked ? 'bg-purple-50/40' : ''
+                                  isChecked ? 'bg-[#fff1ed]/40' : ''
                                 }`}
                               >
                                 <td className="py-3 px-4">
@@ -436,7 +436,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
                                     type="checkbox"
                                     checked={isChecked}
                                     onChange={() => toggleSelectStudent(s._id)}
-                                    className="rounded border-slate-300 text-[#80229a] focus:ring-[#80229a] cursor-pointer"
+                                    className="rounded border-slate-300 text-[#fe4f29] focus:ring-[#fe4f29] cursor-pointer"
                                   />
                                 </td>
                                 <td className="py-3 px-4 font-medium text-slate-800">
@@ -495,7 +495,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
       {showLinkModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden text-xs">
-            <div className="p-4 bg-[#80229a] text-white flex items-center justify-between">
+            <div className="p-4 bg-[#fe4f29] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Link2 className="w-4 h-4" />
                 <h3 className="text-sm font-bold">Link Student Siblings</h3>
@@ -517,7 +517,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
                   required
                   value={student1Adm}
                   onChange={(e) => setStudent1Adm(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white text-xs"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white text-xs"
                 >
                   <option value="">Select Primary Student</option>
                   {students.map((s) => (
@@ -536,7 +536,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
                   required
                   value={student2Adm}
                   onChange={(e) => setStudent2Adm(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white text-xs"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white text-xs"
                 >
                   <option value="">Select Sibling Student</option>
                   {students
@@ -556,7 +556,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
                 <select
                   value={modalRelation}
                   onChange={(e) => setModalRelation(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] bg-white text-xs"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] bg-white text-xs"
                 >
                   <option value="Brother">Brother</option>
                   <option value="Sister">Sister</option>
@@ -576,7 +576,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
                 <button
                   type="submit"
                   disabled={linking}
-                  className="px-5 py-2 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-md text-xs font-semibold transition shadow-xs cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-md text-xs font-semibold transition shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   {linking ? 'Linking...' : 'Link Siblings'}
                 </button>
@@ -589,7 +589,7 @@ export default function LinkSiblingsView({ onNavigate }: Props) {
       {/* ============================================================== */}
       {/* 4. FOOTER (EXACT COPYRIGHT NOTICE)                             */}
       {/* ============================================================== */}
-      <footer className="text-center text-xs text-slate-400 py-4">
+      <footer className="text-center text-xs text-slate-600 py-4">
         Copyright © 2026 NLET. All rights reserved. Version (5.6)
       </footer>
     </div>

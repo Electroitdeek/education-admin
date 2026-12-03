@@ -337,10 +337,10 @@ export default function StudentUpdateView({ onNavigate }: Props) {
         </div>
 
         {/* Right Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
           <div
             onClick={() => onNavigate?.('student-details')}
-            className="flex items-center gap-1 text-[#80229a] hover:underline cursor-pointer"
+            className="flex items-center gap-1 text-[#fe4f29] hover:underline cursor-pointer"
           >
             <FileEdit className="w-3.5 h-3.5" />
             <span>Bulk Update</span>
@@ -366,7 +366,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
             onClick={() =>
               onNavigate ? onNavigate('student-import-export') : setShowImportModal(true)
             }
-            className="px-3.5 py-1.5 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded text-xs font-semibold transition shadow-xs cursor-pointer"
+            className="px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded text-xs font-semibold transition shadow-xs cursor-pointer"
           >
             Bulk Update Import
           </button>
@@ -382,7 +382,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
               <select
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
-                className="w-full px-3 py-2.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] focus:border-[#80229a] bg-white text-xs text-slate-700"
+                className="w-full px-3 py-2.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] focus:border-[#fe4f29] bg-white text-xs text-slate-700"
               >
                 <option value="">Select Course</option>
                 {COURSES.map((c) => (
@@ -400,7 +400,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
               <select
                 value={selectedSemester}
                 onChange={(e) => setSelectedSemester(e.target.value)}
-                className="w-full px-3 py-2.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] focus:border-[#80229a] bg-white text-xs text-slate-700"
+                className="w-full px-3 py-2.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] focus:border-[#fe4f29] bg-white text-xs text-slate-700"
               >
                 <option value="">Select Semester</option>
                 {SEMESTERS.map((s) => (
@@ -425,7 +425,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
               <h2 className="text-sm font-bold text-slate-800">
                 Bulk Student Update List
               </h2>
-              <span className="px-2 py-0.5 rounded-full bg-purple-50 text-[#80229a] font-bold text-[11px]">
+              <span className="px-2 py-0.5 rounded-full bg-[#fff1ed] text-[#fe4f29] font-bold text-[11px]">
                 {filteredStudents.length} Students
               </span>
               {modifiedCount > 0 && (
@@ -437,20 +437,20 @@ export default function StudentUpdateView({ onNavigate }: Props) {
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" />
+                <Search className="w-3.5 h-3.5 text-slate-600 absolute left-2.5 top-2" />
                 <input
                   type="text"
                   placeholder="Filter student..."
                   value={tableSearch}
                   onChange={(e) => setTableSearch(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#80229a] w-44"
+                  className="pl-8 pr-3 py-1.5 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#fe4f29] w-44"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => fetchStudents(selectedCourse, selectedSemester)}
-                className="p-1.5 text-slate-500 hover:text-[#80229a] border border-slate-200 rounded transition cursor-pointer"
+                className="p-1.5 text-slate-600 hover:text-[#fe4f29] border border-slate-200 rounded transition cursor-pointer"
                 title="Refresh"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -460,7 +460,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
                 type="button"
                 onClick={handleSaveAll}
                 disabled={saving || modifiedCount === 0}
-                className="flex items-center gap-1.5 px-4 py-1.5 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded font-semibold transition shadow-xs cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-1.5 px-4 py-1.5 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded font-semibold transition shadow-xs cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{saving ? 'Saving...' : `Save Changes${modifiedCount > 0 ? ` (${modifiedCount})` : ''}`}</span>
@@ -487,14 +487,14 @@ export default function StudentUpdateView({ onNavigate }: Props) {
               <tbody className="divide-y divide-slate-100">
                 {loading ? (
                   <tr>
-                    <td colSpan={9} className="py-8 text-center text-slate-400">
-                      <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-1 text-[#80229a]" />
+                    <td colSpan={9} className="py-8 text-center text-slate-600">
+                      <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-1 text-[#fe4f29]" />
                       Loading students...
                     </td>
                   </tr>
                 ) : filteredStudents.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="py-8 text-center text-slate-400">
+                    <td colSpan={9} className="py-8 text-center text-slate-600">
                       No students found for the selected Course & Semester.
                     </td>
                   </tr>
@@ -506,11 +506,11 @@ export default function StudentUpdateView({ onNavigate }: Props) {
                       <tr
                         key={s._id}
                         className={`hover:bg-slate-50/80 transition ${
-                          isModified ? 'bg-purple-50/40' : ''
+                          isModified ? 'bg-[#fff1ed]/40' : ''
                         }`}
                       >
-                        <td className="py-2.5 px-3 text-slate-500 font-medium">{idx + 1}</td>
-                        <td className="py-2.5 px-3 font-mono font-semibold text-[#80229a] whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-slate-600 font-medium">{idx + 1}</td>
+                        <td className="py-2.5 px-3 font-mono font-semibold text-[#fe4f29] whitespace-nowrap">
                           {s.admissionNo}
                         </td>
                         <td className="py-2.5 px-3 font-semibold text-slate-800 whitespace-nowrap">
@@ -521,14 +521,14 @@ export default function StudentUpdateView({ onNavigate }: Props) {
                             type="text"
                             value={edits.rollNo !== undefined ? edits.rollNo : s.rollNo || ''}
                             onChange={(e) => handleFieldChange(s._id, 'rollNo', e.target.value)}
-                            className="w-24 px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#80229a] bg-white text-xs"
+                            className="w-24 px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#fe4f29] bg-white text-xs"
                           />
                         </td>
                         <td className="py-2 px-2">
                           <select
                             value={edits.category !== undefined ? edits.category : s.category || 'General'}
                             onChange={(e) => handleFieldChange(s._id, 'category', e.target.value)}
-                            className="px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#80229a] bg-white text-xs"
+                            className="px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#fe4f29] bg-white text-xs"
                           >
                             {CATEGORIES.map((c) => (
                               <option key={c} value={c}>
@@ -541,7 +541,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
                           <select
                             value={edits.bloodGroup !== undefined ? edits.bloodGroup : s.bloodGroup || ''}
                             onChange={(e) => handleFieldChange(s._id, 'bloodGroup', e.target.value)}
-                            className="px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#80229a] bg-white text-xs"
+                            className="px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#fe4f29] bg-white text-xs"
                           >
                             <option value="">Select</option>
                             {BLOOD_GROUPS.map((bg) => (
@@ -556,7 +556,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
                             type="text"
                             value={edits.mobileNumber !== undefined ? edits.mobileNumber : s.mobileNumber || ''}
                             onChange={(e) => handleFieldChange(s._id, 'mobileNumber', e.target.value)}
-                            className="w-28 px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#80229a] bg-white text-xs font-mono"
+                            className="w-28 px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#fe4f29] bg-white text-xs font-mono"
                           />
                         </td>
                         <td className="py-2 px-2">
@@ -564,14 +564,14 @@ export default function StudentUpdateView({ onNavigate }: Props) {
                             type="text"
                             value={edits.fatherName !== undefined ? edits.fatherName : s.fatherName || ''}
                             onChange={(e) => handleFieldChange(s._id, 'fatherName', e.target.value)}
-                            className="w-36 px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#80229a] bg-white text-xs"
+                            className="w-36 px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#fe4f29] bg-white text-xs"
                           />
                         </td>
                         <td className="py-2 px-2">
                           <select
                             value={edits.house !== undefined ? edits.house : s.house || ''}
                             onChange={(e) => handleFieldChange(s._id, 'house', e.target.value)}
-                            className="px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#80229a] bg-white text-xs"
+                            className="px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-[#fe4f29] bg-white text-xs"
                           >
                             <option value="">Select</option>
                             {HOUSES.map((h) => (
@@ -597,7 +597,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
       {showImportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden text-xs">
-            <div className="p-4 bg-[#80229a] text-white flex items-center justify-between">
+            <div className="p-4 bg-[#fe4f29] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <FileSpreadsheet className="w-4 h-4" />
                 <h3 className="text-sm font-bold">Bulk Update Import (CSV)</h3>
@@ -611,8 +611,8 @@ export default function StudentUpdateView({ onNavigate }: Props) {
             </div>
 
             <div className="p-6 space-y-5">
-              <div className="p-3 bg-purple-50 border border-purple-100 rounded-lg space-y-2">
-                <p className="font-semibold text-[#80229a]">
+              <div className="p-3 bg-[#fff1ed] border border-[#ffd5cb] rounded-lg space-y-2">
+                <p className="font-semibold text-[#fe4f29]">
                   Step 1: Download Sample CSV Template
                 </p>
                 <p className="text-slate-600">
@@ -621,7 +621,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
                 <button
                   type="button"
                   onClick={handleDownloadTemplate}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-purple-300 text-[#80229a] hover:bg-purple-100 rounded font-semibold transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#ffb8a8] text-[#fe4f29] hover:bg-[#fff1ed] rounded font-semibold transition cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download CSV Template</span>
@@ -632,8 +632,8 @@ export default function StudentUpdateView({ onNavigate }: Props) {
                 <label className="block font-semibold text-slate-700">
                   Step 2: Upload Updated CSV File <span className="text-rose-500">*</span>
                 </label>
-                <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#80229a] rounded-lg p-6 cursor-pointer transition bg-slate-50/50">
-                  <Upload className="w-6 h-6 text-[#80229a] mb-2" />
+                <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#fe4f29] rounded-lg p-6 cursor-pointer transition bg-slate-50/50">
+                  <Upload className="w-6 h-6 text-[#fe4f29] mb-2" />
                   <span className="font-medium text-slate-700">
                     {csvFileName || 'Click to choose a .csv file'}
                   </span>
@@ -664,7 +664,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
                 type="button"
                 onClick={handleImportSubmit}
                 disabled={importing || parsedImportRows.length === 0}
-                className="px-5 py-2 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded font-semibold transition shadow-xs cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded font-semibold transition shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {importing ? 'Importing...' : 'Import & Update'}
               </button>
@@ -676,7 +676,7 @@ export default function StudentUpdateView({ onNavigate }: Props) {
       {/* ============================================================== */}
       {/* 5. FOOTER (EXACT COPYRIGHT NOTICE)                             */}
       {/* ============================================================== */}
-      <footer className="text-center text-xs text-slate-400 py-4">
+      <footer className="text-center text-xs text-slate-600 py-4">
         Copyright © 2026 NLET. All rights reserved. Version (5.6)
       </footer>
     </div>

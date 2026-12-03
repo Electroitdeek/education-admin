@@ -391,23 +391,23 @@ export default function FeeFollowUpView({
         </div>
 
         {/* Breadcrumb matching screenshot: 👛 Fees Collection / Fee Follow Up */}
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
           <span className="text-sm">👛</span>
           <button
             onClick={() => onNavigate?.('collect-fee')}
-            className="hover:text-[#80229a] transition cursor-pointer"
+            className="hover:text-[#fe4f29] transition cursor-pointer"
           >
             Fees Collection
           </button>
-          <ChevronRight className="h-3 w-3 text-slate-400" />
-          <span className="text-[#80229a] font-semibold">Fee Follow Up</span>
+          <ChevronRight className="h-3 w-3 text-slate-600" />
+          <span className="text-[#fe4f29] font-semibold">Fee Follow Up</span>
         </div>
       </div>
 
       {/* Select Criteria Card matching Reference Screenshot Exactly */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
         <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100">
-          <Search className="h-4 w-4 text-[#80229a]" />
+          <Search className="h-4 w-4 text-[#fe4f29]" />
           <h2 className="text-sm font-bold text-slate-700 tracking-wide">Select Criteria</h2>
         </div>
 
@@ -421,7 +421,7 @@ export default function FeeFollowUpView({
               <select
                 value={course}
                 onChange={(e) => setCourse(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
               >
                 <option value="">Select Option</option>
                 {COURSES.map((c) => (
@@ -440,7 +440,7 @@ export default function FeeFollowUpView({
               <select
                 value={semester}
                 onChange={(e) => setSemester(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
               >
                 <option value="">Select Option</option>
                 {SEMESTERS.map((s) => (
@@ -461,7 +461,7 @@ export default function FeeFollowUpView({
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition"
+                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition"
                 />
               </div>
             </div>
@@ -476,7 +476,7 @@ export default function FeeFollowUpView({
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition"
+                  className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition"
                 />
               </div>
             </div>
@@ -487,7 +487,7 @@ export default function FeeFollowUpView({
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center gap-2 px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
             >
               <Search className="h-3.5 w-3.5" />
               <span>{loading ? 'Searching...' : 'Search'}</span>
@@ -504,7 +504,7 @@ export default function FeeFollowUpView({
             <h3 className="text-sm font-bold text-slate-800">
               Fee Follow-Up Records
             </h3>
-            <span className="bg-purple-100 text-[#80229a] text-xs font-bold px-2.5 py-0.5 rounded-full">
+            <span className="bg-[#fff1ed] text-[#fe4f29] text-xs font-bold px-2.5 py-0.5 rounded-full">
               {filtered.length} Follow-Ups
             </span>
             <span className="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
@@ -516,14 +516,14 @@ export default function FeeFollowUpView({
             {/* Add New Follow-Up Button */}
             <button
               onClick={handleOpenAdd}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition"
             >
               <PhoneCall className="h-3.5 w-3.5" />
               <span>+ Log Follow-Up</span>
             </button>
 
             {/* Export Buttons */}
-            <div className="flex items-center bg-[#80229a] text-white rounded-lg p-0.5 shadow-sm">
+            <div className="flex items-center bg-[#fe4f29] text-white rounded-lg p-0.5 shadow-sm">
               <button
                 onClick={handleCopy}
                 title="Copy Table"
@@ -561,7 +561,7 @@ export default function FeeFollowUpView({
         {/* Live Search & Table Search Bar */}
         <div className="flex justify-end pt-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-500 font-medium">Search:</span>
+            <span className="text-xs text-slate-600 font-medium">Search:</span>
             <input
               type="text"
               placeholder="Search by student, phone, response..."
@@ -570,7 +570,7 @@ export default function FeeFollowUpView({
                 setTableSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] w-64"
+              className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] w-64"
             />
           </div>
         </div>
@@ -586,11 +586,11 @@ export default function FeeFollowUpView({
                     setSortField('studentName');
                     setSortAsc(!sortAsc);
                   }}
-                  className="py-3 px-3 cursor-pointer hover:text-[#80229a] transition"
+                  className="py-3 px-3 cursor-pointer hover:text-[#fe4f29] transition"
                 >
                   <div className="flex items-center gap-1">
                     <span>STUDENT NAME</span>
-                    <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                    <ArrowUpDown className="h-3 w-3 text-slate-600" />
                   </div>
                 </th>
                 <th className="py-3 px-3">ADMISSION NO</th>
@@ -607,14 +607,14 @@ export default function FeeFollowUpView({
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {loading ? (
                 <tr>
-                  <td colSpan={11} className="py-8 text-center text-slate-400">
-                    <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#80229a] border-t-transparent mb-2"></div>
+                  <td colSpan={11} className="py-8 text-center text-slate-600">
+                    <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#fe4f29] border-t-transparent mb-2"></div>
                     <div>Loading fee follow-up records...</div>
                   </td>
                 </tr>
               ) : paginated.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="py-8 text-center text-slate-400 font-medium">
+                  <td colSpan={11} className="py-8 text-center text-slate-600 font-medium">
                     No follow-up records found matching criteria.
                   </td>
                 </tr>
@@ -622,15 +622,15 @@ export default function FeeFollowUpView({
                 paginated.map((rec, idx) => {
                   const globalIdx = (currentPage - 1) * pageSize + idx + 1;
                   return (
-                    <tr key={rec._id || idx} className="hover:bg-purple-50/30 transition">
-                      <td className="py-3 px-3 text-center text-slate-400 font-semibold">
+                    <tr key={rec._id || idx} className="hover:bg-[#fff1ed]/30 transition">
+                      <td className="py-3 px-3 text-center text-slate-600 font-semibold">
                         {globalIdx}
                       </td>
                       <td className="py-3 px-3 font-semibold text-slate-800">
                         <div>
-                          <span className="text-[#80229a] font-bold">{rec.studentName}</span>
+                          <span className="text-[#fe4f29] font-bold">{rec.studentName}</span>
                           {rec.fatherName && (
-                            <p className="text-[10px] text-slate-400 font-normal">
+                            <p className="text-[10px] text-slate-600 font-normal">
                               S/O {rec.fatherName}
                             </p>
                           )}
@@ -662,7 +662,7 @@ export default function FeeFollowUpView({
                             {rec.responseType}
                           </span>
                           {rec.remarks && (
-                            <span className="text-[10px] text-slate-400 italic line-clamp-1">
+                            <span className="text-[10px] text-slate-600 italic line-clamp-1">
                               {rec.remarks}
                             </span>
                           )}
@@ -684,7 +684,7 @@ export default function FeeFollowUpView({
                           <button
                             onClick={() => handleOpenEdit(rec)}
                             title="Update Follow-Up Call"
-                            className="p-1.5 hover:bg-purple-100 text-[#80229a] rounded-md transition"
+                            className="p-1.5 hover:bg-[#fff1ed] text-[#fe4f29] rounded-md transition"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
                           </button>
@@ -706,7 +706,7 @@ export default function FeeFollowUpView({
         </div>
 
         {/* Pagination */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-500">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-600">
           <div>
             Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1} to{' '}
             {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length} entries
@@ -726,7 +726,7 @@ export default function FeeFollowUpView({
                 onClick={() => setCurrentPage(i + 1)}
                 className={`px-3 py-1 rounded font-semibold text-xs transition ${
                   currentPage === i + 1
-                    ? 'bg-[#80229a] text-white shadow-sm'
+                    ? 'bg-[#fe4f29] text-white shadow-sm'
                     : 'border border-slate-200 hover:bg-slate-50 text-slate-700'
                 }`}
               >
@@ -748,7 +748,7 @@ export default function FeeFollowUpView({
       {showModal && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-xl overflow-hidden animate-scale-up">
-            <div className="bg-[#80229a] px-6 py-4 flex items-center justify-between text-white">
+            <div className="bg-[#fe4f29] px-6 py-4 flex items-center justify-between text-white">
               <div className="flex items-center gap-2">
                 <PhoneCall className="h-4 w-4" />
                 <h3 className="font-bold text-sm tracking-wide">
@@ -775,7 +775,7 @@ export default function FeeFollowUpView({
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="Enter student name"
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -789,7 +789,7 @@ export default function FeeFollowUpView({
                     value={formAdmissionNo}
                     onChange={(e) => setFormAdmissionNo(e.target.value)}
                     placeholder="e.g. ADM-2025-01"
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -803,7 +803,7 @@ export default function FeeFollowUpView({
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
                     placeholder="Parent mobile number"
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -818,7 +818,7 @@ export default function FeeFollowUpView({
                     value={formBalanceDue}
                     onChange={(e) => setFormBalanceDue(e.target.value)}
                     placeholder="Pending amount"
-                    className="w-full text-xs font-bold text-rose-600 border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs font-bold text-rose-600 border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -829,7 +829,7 @@ export default function FeeFollowUpView({
                   <select
                     value={formCourse}
                     onChange={(e) => setFormCourse(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   >
                     {COURSES.map((c) => (
                       <option key={c} value={c}>
@@ -846,7 +846,7 @@ export default function FeeFollowUpView({
                   <select
                     value={formSemester}
                     onChange={(e) => setFormSemester(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   >
                     {SEMESTERS.map((s) => (
                       <option key={s} value={s}>
@@ -865,7 +865,7 @@ export default function FeeFollowUpView({
                     required
                     value={formFollowUpDate}
                     onChange={(e) => setFormFollowUpDate(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -877,7 +877,7 @@ export default function FeeFollowUpView({
                     type="date"
                     value={formNextFollowUpDate}
                     onChange={(e) => setFormNextFollowUpDate(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -888,7 +888,7 @@ export default function FeeFollowUpView({
                   <select
                     value={formResponseType}
                     onChange={(e) => setFormResponseType(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   >
                     {RESPONSE_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -905,7 +905,7 @@ export default function FeeFollowUpView({
                   <select
                     value={formStatus}
                     onChange={(e) => setFormStatus(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   >
                     <option value="Pending">Pending</option>
                     <option value="Resolved">Resolved</option>
@@ -923,7 +923,7 @@ export default function FeeFollowUpView({
                   value={formRemarks}
                   onChange={(e) => setFormRemarks(e.target.value)}
                   placeholder="Record summary of conversation, commitment dates, etc."
-                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -937,7 +937,7 @@ export default function FeeFollowUpView({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition"
                 >
                   {editingRecord ? 'Update Record' : 'Save Follow-Up'}
                 </button>

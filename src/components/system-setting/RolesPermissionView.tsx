@@ -18,7 +18,7 @@ import {
   RotateCcw,
   AlertCircle,
 } from 'lucide-react';
-import { API_BASE } from '@/components/shared/ErpCrudView';
+import { API_BASE, authFetch } from '@/lib/api';
 
 export interface ModulePermission {
   module: string;
@@ -88,7 +88,7 @@ const MODULE_CATEGORY_MAP: Record<string, string> = {
   'system-setting': 'System',
 };
 
-export default function RolesPermissionView({}: RolesPermissionViewProps) {
+export default function RolesPermissionView({ onNavigate }: RolesPermissionViewProps) {
   const [roles, setRoles] = useState<RoleItem[]>([]);
   const [selectedRoleId, setSelectedRoleId] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(true);
@@ -123,7 +123,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
   const fetchRoles = useCallback(async (selectId?: string) => {
     setLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/roles`).catch(() => null);
+      const res = await authFetch(`${API_BASE}/roles`).catch(() => null);
       if (res && res.ok) {
         const data: RoleItem[] = await res.json().catch(() => []);
         setRoles(data);
@@ -164,6 +164,8 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
   }, [roles, selectedRoleId]);
 
   const isSuperAdmin = selectedRole?.name === 'Super Admin';
+  const isChildScopedRole =
+    selectedRole?.name === 'Parent' || selectedRole?.name === 'Student';
 
   // Toggle single permission
   const handleTogglePermission = (
@@ -171,10 +173,17 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
     action: 'canView' | 'canAdd' | 'canEdit' | 'canDelete',
   ) => {
     if (isSuperAdmin) return;
+    if (isChildScopedRole && action !== 'canView') return;
     setCurrentPermissions((prev) =>
       prev.map((p) => {
         if (p.module === moduleKey) {
-          return { ...p, [action]: !p[action] };
+          const next = { ...p, [action]: !p[action] };
+          if (isChildScopedRole) {
+            next.canAdd = false;
+            next.canEdit = false;
+            next.canDelete = false;
+          }
+          return next;
         }
         return p;
       }),
@@ -191,9 +200,9 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
           return {
             ...p,
             canView: enableAll,
-            canAdd: enableAll,
-            canEdit: enableAll,
-            canDelete: enableAll,
+            canAdd: isChildScopedRole ? false : enableAll,
+            canEdit: isChildScopedRole ? false : enableAll,
+            canDelete: isChildScopedRole ? false : enableAll,
           };
         }
         return p;
@@ -205,10 +214,14 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
   // Toggle entire column (e.g. all "canView" or all "canAdd")
   const handleToggleColumn = (action: 'canView' | 'canAdd' | 'canEdit' | 'canDelete', enable: boolean) => {
     if (isSuperAdmin) return;
+    if (isChildScopedRole && action !== 'canView') return;
     setCurrentPermissions((prev) =>
       prev.map((p) => ({
         ...p,
         [action]: enable,
+        ...(isChildScopedRole
+          ? { canAdd: false, canEdit: false, canDelete: false }
+          : {}),
       })),
     );
     setHasChanges(true);
@@ -221,19 +234,52 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
       prev.map((p) => ({
         ...p,
         canView: enable,
-        canAdd: enable,
-        canEdit: enable,
-        canDelete: enable,
+        canAdd: isChildScopedRole ? false : enable,
+        canEdit: isChildScopedRole ? false : enable,
+        canDelete: isChildScopedRole ? false : enable,
       })),
     );
     setHasChanges(true);
   };
 
-  // Reset to saved state
+  // Reset unsaved local edits
   const handleReset = () => {
     if (!selectedRole) return;
     setCurrentPermissions(JSON.parse(JSON.stringify(selectedRole.permissions || [])));
     setHasChanges(false);
+  };
+
+  // Restore system default matrix for the selected role
+  const handleRestoreDefaults = async () => {
+    if (!selectedRole || isSuperAdmin) return;
+    if (
+      !confirm(
+        `Restore default permissions for "${selectedRole.name}"? This overwrites the current matrix.`,
+      )
+    ) {
+      return;
+    }
+    setSaving(true);
+    try {
+      const res = await authFetch(`${API_BASE}/roles/${selectedRole._id}/reset-permissions`, {
+        method: 'POST',
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || 'Failed to restore defaults');
+      }
+      const updated = await res.json();
+      setRoles((prev) =>
+        prev.map((r) => (r._id === selectedRole._id ? { ...r, permissions: updated.permissions } : r)),
+      );
+      setCurrentPermissions(JSON.parse(JSON.stringify(updated.permissions || [])));
+      setHasChanges(false);
+      showToast('success', `Default permissions restored for ${selectedRole.name}.`);
+    } catch (err: any) {
+      showToast('error', err.message || 'Unable to restore defaults');
+    } finally {
+      setSaving(false);
+    }
   };
 
   // Save Permissions to API
@@ -241,10 +287,19 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
     if (!selectedRole) return;
     setSaving(true);
     try {
-      const res = await fetch(`${API_BASE}/roles/${selectedRole._id}/permissions`, {
+      const payloadPermissions =
+        selectedRole.name === 'Parent' || selectedRole.name === 'Student'
+          ? currentPermissions.map((p) => ({
+              ...p,
+              canAdd: false,
+              canEdit: false,
+              canDelete: false,
+            }))
+          : currentPermissions;
+
+      const res = await authFetch(`${API_BASE}/roles/${selectedRole._id}/permissions`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ permissions: currentPermissions }),
+        body: JSON.stringify({ permissions: payloadPermissions }),
       }).catch(() => null);
 
       if (!res) {
@@ -277,7 +332,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
     }
     setModalError('');
     try {
-      const res = await fetch(`${API_BASE}/roles`, {
+      const res = await authFetch(`${API_BASE}/roles`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -311,7 +366,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
     }
     setModalError('');
     try {
-      const res = await fetch(`${API_BASE}/roles/${editRoleId}`, {
+      const res = await authFetch(`${API_BASE}/roles/${editRoleId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -346,7 +401,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
       return;
     }
     try {
-      const res = await fetch(`${API_BASE}/roles/${role._id}`, {
+      const res = await authFetch(`${API_BASE}/roles/${role._id}`, {
         method: 'DELETE',
       }).catch(() => null);
       if (!res) throw new Error('API server unreachable');
@@ -382,35 +437,24 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
   }, [currentPermissions, moduleSearch, selectedCategory]);
 
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="h-12 w-12 rounded-xl bg-purple-50 text-[#80229a] flex items-center justify-center text-2xl shadow-sm">
-            <ShieldCheck className="h-6 w-6 text-[#80229a]" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-slate-800">Roles & Permissions (RBAC)</h1>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Manage user roles, module-level authorization, and granular View / Add / Edit / Delete privileges stored in database.
-            </p>
-          </div>
+    <div className="space-y-4">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 text-[#fe4f29]" />
+          <p className="text-sm font-bold text-slate-900">Permission Matrix by User Type</p>
         </div>
-
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => {
-              setNewRoleName('');
-              setNewRoleDesc('');
-              setModalError('');
-              setShowAddModal(true);
-            }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-xl shadow-md shadow-purple-900/10 transition active:scale-95"
-          >
-            <Plus className="h-4 w-4" />
-            Add New Role
-          </button>
-        </div>
+        <button
+          onClick={() => {
+            setNewRoleName('');
+            setNewRoleDesc('');
+            setModalError('');
+            setShowAddModal(true);
+          }}
+          className="inline-flex items-center gap-2 px-4 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-xl shadow-md shadow-orange-800/10 transition active:scale-95"
+        >
+          <Plus className="h-4 w-4" />
+          Add New User Type
+        </button>
       </div>
 
       {/* Toast Feedback */}
@@ -430,7 +474,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
             )}
             <span>{feedbackMsg.text}</span>
           </div>
-          <button onClick={() => setFeedbackMsg(null)} className="text-slate-400 hover:text-slate-600">
+          <button onClick={() => setFeedbackMsg(null)} className="text-slate-600 hover:text-slate-600">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -442,20 +486,20 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
         <div className="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 space-y-4 flex flex-col h-fit">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#80229a]" />
-              System Roles ({roles.length})
+              <Users className="h-4 w-4 text-[#fe4f29]" />
+              User Types ({roles.length})
             </h2>
           </div>
 
           {/* Search Roles */}
           <div className="relative">
-            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-600" />
             <input
               type="text"
               placeholder="Search roles..."
               value={roleSearch}
               onChange={(e) => setRoleSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition"
             />
           </div>
 
@@ -469,7 +513,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                   onClick={() => handleSelectRole(role)}
                   className={`group relative p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col gap-1.5 ${
                     isSelected
-                      ? 'bg-purple-50/80 border-[#80229a] shadow-sm'
+                      ? 'bg-[#fff1ed]/80 border-[#fe4f29] shadow-sm'
                       : 'bg-white border-slate-200/80 hover:bg-slate-50/80 hover:border-slate-300'
                   }`}
                 >
@@ -477,10 +521,10 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                     <div className="flex items-center gap-2">
                       <div
                         className={`h-2.5 w-2.5 rounded-full ${
-                          isSelected ? 'bg-[#80229a]' : 'bg-slate-300 group-hover:bg-[#80229a]/60'
+                          isSelected ? 'bg-[#fe4f29]' : 'bg-slate-300 group-hover:bg-[#fe4f29]/60'
                         }`}
                       />
-                      <span className={`text-sm font-semibold ${isSelected ? 'text-[#80229a]' : 'text-slate-800'}`}>
+                      <span className={`text-sm font-semibold ${isSelected ? 'text-[#fe4f29]' : 'text-slate-800'}`}>
                         {role.name}
                       </span>
                     </div>
@@ -510,14 +554,14 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                               setModalError('');
                               setShowEditModal(true);
                             }}
-                            className="p-1 text-slate-400 hover:text-purple-600 rounded"
+                            className="p-1 text-slate-600 hover:text-[#e03e22] rounded"
                           >
                             <Edit2 className="h-3 w-3" />
                           </button>
                           <button
                             title="Delete Role"
                             onClick={() => handleDeleteRole(role)}
-                            className="p-1 text-slate-400 hover:text-rose-600 rounded"
+                            className="p-1 text-slate-600 hover:text-rose-600 rounded"
                           >
                             <Trash2 className="h-3 w-3" />
                           </button>
@@ -526,15 +570,15 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-slate-500 line-clamp-1">
+                  <p className="text-[11px] text-slate-600 line-clamp-1">
                     {role.description || 'No description provided.'}
                   </p>
 
-                  <div className="flex items-center justify-between pt-1 text-[11px] text-slate-400 border-t border-slate-100">
+                  <div className="flex items-center justify-between pt-1 text-[11px] text-slate-600 border-t border-slate-100">
                     <span>
                       {role.permissions?.filter((p) => p.canView).length || 0} / {role.permissions?.length || 30} modules visible
                     </span>
-                    <span className="font-medium text-slate-500">
+                    <span className="font-medium text-slate-600">
                       {role.userCount || 0} user(s)
                     </span>
                   </div>
@@ -543,7 +587,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
             })}
 
             {filteredRoles.length === 0 && (
-              <div className="text-center py-8 text-xs text-slate-400">
+              <div className="text-center py-8 text-xs text-slate-600">
                 No roles found matching &quot;{roleSearch}&quot;.
               </div>
             )}
@@ -562,24 +606,35 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                       {selectedRole.name} Permissions
                     </h2>
                     {isSuperAdmin && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-[#80229a]">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#fff1ed] text-[#fe4f29]">
                         <Lock className="h-3 w-3" /> Root Access
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     {selectedRole.description || 'Configure module read, write, update, and delete access.'}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap justify-end">
                   {hasChanges && (
                     <button
                       onClick={handleReset}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-medium rounded-xl transition"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-xl transition"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
-                      Reset
+                      Discard
+                    </button>
+                  )}
+
+                  {!isSuperAdmin && (
+                    <button
+                      onClick={handleRestoreDefaults}
+                      disabled={saving}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#ffd5cb] bg-[#fff7f4] hover:bg-[#fff1ed] text-[#c9341c] text-xs font-semibold rounded-xl transition"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      Restore Defaults
                     </button>
                   )}
 
@@ -589,8 +644,8 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                       disabled={saving || !hasChanges}
                       className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl shadow-md transition ${
                         hasChanges
-                          ? 'bg-[#80229a] hover:bg-[#68167f] text-white shadow-purple-900/10 active:scale-95'
-                          : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                          ? 'bg-[#fe4f29] hover:bg-[#e03e22] text-white shadow-orange-800/10 active:scale-95'
+                          : 'bg-slate-100 text-slate-600 cursor-not-allowed'
                       }`}
                     >
                       <Save className="h-3.5 w-3.5" />
@@ -600,10 +655,29 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                 </div>
               </div>
 
+              {isChildScopedRole && (
+                <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 font-medium">
+                  <strong>{selectedRole?.name} data scope:</strong> module view rights only unlock
+                  the menu. Records stay limited to linked child admission numbers on each account.
+                  Add/Edit/Delete stay disabled for this role.{' '}
+                  {onNavigate ? (
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('set-users')}
+                      className="font-bold text-[#c9341c] underline underline-offset-2"
+                    >
+                      Manage linked children on User Accounts
+                    </button>
+                  ) : (
+                    'Configure links under User Accounts.'
+                  )}
+                </div>
+              )}
+
               {/* Notice for Super Admin */}
               {isSuperAdmin && (
-                <div className="p-3.5 rounded-xl bg-purple-50/60 border border-purple-100 text-xs text-purple-900 flex items-start gap-2.5">
-                  <ShieldAlert className="h-4 w-4 text-[#80229a] shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-[#fff1ed]/60 border border-[#ffd5cb] text-xs text-[#9a2814] flex items-start gap-2.5">
+                  <ShieldAlert className="h-4 w-4 text-[#fe4f29] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold">Super Admin Policy:</span> The Super Admin role maintains absolute system authority with automatic root access to all modules and actions. Permissions cannot be revoked from Super Admin.
                   </div>
@@ -614,13 +688,13 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
               <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-1">
                 {/* Search in modules */}
                 <div className="relative flex-1 max-w-xs">
-                  <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                  <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-600" />
                   <input
                     type="text"
                     placeholder="Filter modules..."
                     value={moduleSearch}
                     onChange={(e) => setModuleSearch(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition"
+                    className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition"
                   />
                 </div>
 
@@ -629,7 +703,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                   <div className="flex items-center gap-2 text-xs">
                     <button
                       onClick={() => handleMasterToggle(true)}
-                      className="px-2.5 py-1 text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-lg font-medium transition"
+                      className="px-2.5 py-1 text-[#c9341c] bg-[#fff1ed] hover:bg-[#fff1ed] rounded-lg font-medium transition"
                     >
                       Select All
                     </button>
@@ -651,7 +725,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                     onClick={() => setSelectedCategory(cat)}
                     className={`px-3 py-1 rounded-lg font-medium whitespace-nowrap transition ${
                       selectedCategory === cat
-                        ? 'bg-[#80229a] text-white shadow-sm'
+                        ? 'bg-[#fe4f29] text-white shadow-sm'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -678,10 +752,10 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                                   handleToggleColumn('canView', !allChecked);
                                 }}
                                 title="Toggle All View"
-                                className="text-slate-400 hover:text-[#80229a]"
+                                className="text-slate-600 hover:text-[#fe4f29]"
                               >
                                 {filteredPermissions.every((p) => p.canView) ? (
-                                  <CheckSquare className="h-3.5 w-3.5 text-[#80229a]" />
+                                  <CheckSquare className="h-3.5 w-3.5 text-[#fe4f29]" />
                                 ) : (
                                   <Square className="h-3.5 w-3.5" />
                                 )}
@@ -699,10 +773,10 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                                   handleToggleColumn('canAdd', !allChecked);
                                 }}
                                 title="Toggle All Add"
-                                className="text-slate-400 hover:text-[#80229a]"
+                                className="text-slate-600 hover:text-[#fe4f29]"
                               >
                                 {filteredPermissions.every((p) => p.canAdd) ? (
-                                  <CheckSquare className="h-3.5 w-3.5 text-[#80229a]" />
+                                  <CheckSquare className="h-3.5 w-3.5 text-[#fe4f29]" />
                                 ) : (
                                   <Square className="h-3.5 w-3.5" />
                                 )}
@@ -720,10 +794,10 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                                   handleToggleColumn('canEdit', !allChecked);
                                 }}
                                 title="Toggle All Edit"
-                                className="text-slate-400 hover:text-[#80229a]"
+                                className="text-slate-600 hover:text-[#fe4f29]"
                               >
                                 {filteredPermissions.every((p) => p.canEdit) ? (
-                                  <CheckSquare className="h-3.5 w-3.5 text-[#80229a]" />
+                                  <CheckSquare className="h-3.5 w-3.5 text-[#fe4f29]" />
                                 ) : (
                                   <Square className="h-3.5 w-3.5" />
                                 )}
@@ -741,10 +815,10 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                                   handleToggleColumn('canDelete', !allChecked);
                                 }}
                                 title="Toggle All Delete"
-                                className="text-slate-400 hover:text-[#80229a]"
+                                className="text-slate-600 hover:text-[#fe4f29]"
                               >
                                 {filteredPermissions.every((p) => p.canDelete) ? (
-                                  <CheckSquare className="h-3.5 w-3.5 text-[#80229a]" />
+                                  <CheckSquare className="h-3.5 w-3.5 text-[#fe4f29]" />
                                 ) : (
                                   <Square className="h-3.5 w-3.5" />
                                 )}
@@ -761,7 +835,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                         const cat = MODULE_CATEGORY_MAP[perm.module] || 'Administration';
 
                         return (
-                          <tr key={perm.module} className="hover:bg-purple-50/30 transition">
+                          <tr key={perm.module} className="hover:bg-[#fff1ed]/30 transition">
                             <td className="py-2.5 px-4 font-semibold text-slate-800">
                               {perm.name}
                             </td>
@@ -778,7 +852,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                                 checked={isSuperAdmin || perm.canView}
                                 disabled={isSuperAdmin}
                                 onChange={() => handleTogglePermission(perm.module, 'canView')}
-                                className="h-4 w-4 rounded text-[#80229a] focus:ring-[#80229a] border-slate-300 accent-[#80229a] cursor-pointer disabled:cursor-not-allowed"
+                                className="h-4 w-4 rounded text-[#fe4f29] focus:ring-[#fe4f29] border-slate-300 accent-[#fe4f29] cursor-pointer disabled:cursor-not-allowed"
                               />
                             </td>
 
@@ -789,7 +863,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                                 checked={isSuperAdmin || perm.canAdd}
                                 disabled={isSuperAdmin}
                                 onChange={() => handleTogglePermission(perm.module, 'canAdd')}
-                                className="h-4 w-4 rounded text-[#80229a] focus:ring-[#80229a] border-slate-300 accent-[#80229a] cursor-pointer disabled:cursor-not-allowed"
+                                className="h-4 w-4 rounded text-[#fe4f29] focus:ring-[#fe4f29] border-slate-300 accent-[#fe4f29] cursor-pointer disabled:cursor-not-allowed"
                               />
                             </td>
 
@@ -800,7 +874,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                                 checked={isSuperAdmin || perm.canEdit}
                                 disabled={isSuperAdmin}
                                 onChange={() => handleTogglePermission(perm.module, 'canEdit')}
-                                className="h-4 w-4 rounded text-[#80229a] focus:ring-[#80229a] border-slate-300 accent-[#80229a] cursor-pointer disabled:cursor-not-allowed"
+                                className="h-4 w-4 rounded text-[#fe4f29] focus:ring-[#fe4f29] border-slate-300 accent-[#fe4f29] cursor-pointer disabled:cursor-not-allowed"
                               />
                             </td>
 
@@ -811,7 +885,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                                 checked={isSuperAdmin || perm.canDelete}
                                 disabled={isSuperAdmin}
                                 onChange={() => handleTogglePermission(perm.module, 'canDelete')}
-                                className="h-4 w-4 rounded text-[#80229a] focus:ring-[#80229a] border-slate-300 accent-[#80229a] cursor-pointer disabled:cursor-not-allowed"
+                                className="h-4 w-4 rounded text-[#fe4f29] focus:ring-[#fe4f29] border-slate-300 accent-[#fe4f29] cursor-pointer disabled:cursor-not-allowed"
                               />
                             </td>
 
@@ -820,12 +894,12 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                               {!isSuperAdmin ? (
                                 <button
                                   onClick={() => handleToggleRow(perm.module, !allChecked)}
-                                  className="text-[10px] font-medium text-slate-500 hover:text-[#80229a] px-2 py-0.5 rounded bg-slate-100 hover:bg-purple-50 transition"
+                                  className="text-[10px] font-medium text-slate-600 hover:text-[#fe4f29] px-2 py-0.5 rounded bg-slate-100 hover:bg-[#fff1ed] transition"
                                 >
                                   {allChecked ? 'None' : 'All'}
                                 </button>
                               ) : (
-                                <span className="text-[10px] text-slate-400">Locked</span>
+                                <span className="text-[10px] text-slate-600">Locked</span>
                               )}
                             </td>
                           </tr>
@@ -834,7 +908,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
 
                       {filteredPermissions.length === 0 && (
                         <tr>
-                          <td colSpan={7} className="py-8 text-center text-slate-400">
+                          <td colSpan={7} className="py-8 text-center text-slate-600">
                             No modules found matching &quot;{moduleSearch}&quot;.
                           </td>
                         </tr>
@@ -845,7 +919,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
               </div>
             </>
           ) : (
-            <div className="py-16 text-center text-slate-400">
+            <div className="py-16 text-center text-slate-600">
               Select a role on the left to view and configure permissions.
             </div>
           )}
@@ -858,10 +932,10 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
           <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 space-y-4 border border-slate-100 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-base font-bold text-slate-800 flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-[#80229a]" />
+                <ShieldCheck className="h-5 w-5 text-[#fe4f29]" />
                 Create New Role
               </h3>
-              <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowAddModal(false)} className="text-slate-600 hover:text-slate-600">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -882,7 +956,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                   placeholder="e.g., Hostel Warden, Exam Officer, Transport Head"
                   value={newRoleName}
                   onChange={(e) => setNewRoleName(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   required
                 />
               </div>
@@ -896,7 +970,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                   placeholder="Describe the duties or scope of access for this role..."
                   value={newRoleDesc}
                   onChange={(e) => setNewRoleDesc(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -910,7 +984,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-xl shadow transition"
+                  className="px-4 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-xl shadow transition"
                 >
                   Create Role
                 </button>
@@ -926,10 +1000,10 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
           <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 space-y-4 border border-slate-100 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-base font-bold text-slate-800 flex items-center gap-2">
-                <Edit2 className="h-5 w-5 text-[#80229a]" />
+                <Edit2 className="h-5 w-5 text-[#fe4f29]" />
                 Edit Custom Role
               </h3>
-              <button onClick={() => setShowEditModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowEditModal(false)} className="text-slate-600 hover:text-slate-600">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -949,7 +1023,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                   type="text"
                   value={editRoleName}
                   onChange={(e) => setEditRoleName(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   required
                 />
               </div>
@@ -962,7 +1036,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                   rows={3}
                   value={editRoleDesc}
                   onChange={(e) => setEditRoleDesc(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -976,7 +1050,7 @@ export default function RolesPermissionView({}: RolesPermissionViewProps) {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-xl shadow transition"
+                  className="px-4 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-xl shadow transition"
                 >
                   Save Changes
                 </button>

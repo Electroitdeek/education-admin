@@ -80,7 +80,7 @@ function StatusBadge({ value }: { value?: string }) {
   ) {
     cls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
   } else if (['draft', 'synced', 'exported'].includes(lower)) {
-    cls = 'bg-purple-50 text-[#80229a] border-purple-200';
+    cls = 'bg-[#fff1ed] text-[#fe4f29] border-[#ffb8a8]';
   } else if (['inactive', 'declined', 'debit', 'failed', 'missing', 'offline', 'archived'].includes(lower)) {
     cls = 'bg-rose-50 text-rose-700 border-rose-200';
   }
@@ -272,10 +272,10 @@ const NOTICE_THEMES: NoticeTheme[] = [
     id: 'Theme 1',
     name: 'Theme 1 · Royal Purple',
     subtitle: 'Classic institutional display',
-    bannerGradient: 'from-[#80229a] via-purple-700 to-indigo-800',
-    accentText: 'text-purple-100',
+    bannerGradient: 'from-[#fe4f29] via-orange-700 to-indigo-800',
+    accentText: 'text-white/80',
     badgeCls: 'bg-white/20 text-white border-white/30',
-    cardBorder: 'border-[#80229a] bg-purple-50/70',
+    cardBorder: 'border-[#fe4f29] bg-[#fff1ed]/70',
   },
   {
     id: 'Theme 2',
@@ -442,7 +442,7 @@ function DigitalNoticeBoardView() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-medium text-slate-400">Digital Notice Board / Display Manager</p>
+          <p className="text-xs font-medium text-slate-600">Digital Notice Board / Display Manager</p>
           <h2 className="text-xl font-bold text-slate-800 tracking-tight">Digital Notice Board</h2>
         </div>
         <button
@@ -493,9 +493,9 @@ function DigitalNoticeBoardView() {
               <div className={`h-2.5 w-full rounded-full bg-gradient-to-r ${theme.bannerGradient} mb-2.5`} />
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-800">{theme.name}</span>
-                {selected && <Sparkles className="h-3.5 w-3.5 text-[#80229a]" />}
+                {selected && <Sparkles className="h-3.5 w-3.5 text-[#fe4f29]" />}
               </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">{theme.subtitle}</p>
+              <p className="text-[11px] text-slate-600 mt-0.5">{theme.subtitle}</p>
             </button>
           );
         })}
@@ -518,7 +518,7 @@ function DigitalNoticeBoardView() {
                 value={form.title}
                 onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
                 placeholder="e.g. Semester Exam Timetable Released"
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
               />
             </div>
 
@@ -533,12 +533,12 @@ function DigitalNoticeBoardView() {
                   maxLength={6}
                   value={form.displayCode}
                   onChange={(e) => setForm((p) => ({ ...p, displayCode: e.target.value.toUpperCase() }))}
-                  className="flex-1 px-3 py-2 text-sm font-mono uppercase border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                  className="flex-1 px-3 py-2 text-sm font-mono uppercase border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                 />
                 <button
                   type="button"
                   onClick={() => setForm((p) => ({ ...p, displayCode: generateDisplayCode() }))}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-purple-50 text-[#80229a] hover:bg-purple-100 text-xs font-semibold border border-purple-200"
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] text-xs font-semibold border border-[#ffb8a8]"
                 >
                   <KeyRound className="h-3.5 w-3.5" /> Generate
                 </button>
@@ -552,7 +552,7 @@ function DigitalNoticeBoardView() {
                 value={form.targetAudience}
                 onChange={(e) => setForm((p) => ({ ...p, targetAudience: e.target.value }))}
                 placeholder="All Students & Staff"
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
               />
             </div>
 
@@ -563,7 +563,7 @@ function DigitalNoticeBoardView() {
                   type="date"
                   value={form.publishDate}
                   onChange={(e) => setForm((p) => ({ ...p, publishDate: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                 />
               </div>
               <div>
@@ -571,7 +571,7 @@ function DigitalNoticeBoardView() {
                 <select
                   value={form.status}
                   onChange={(e) => setForm((p) => ({ ...p, status: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                 >
                   <option value="Published">Published</option>
                   <option value="Draft">Draft</option>
@@ -590,7 +590,7 @@ function DigitalNoticeBoardView() {
                 value={form.message}
                 onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
                 placeholder="Enter notice message for digital display..."
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
               />
             </div>
 
@@ -598,7 +598,7 @@ function DigitalNoticeBoardView() {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex-1 px-4 py-2 rounded-lg bg-[#80229a] text-white text-xs font-semibold hover:bg-[#6d1b84] disabled:opacity-60"
+                className="flex-1 px-4 py-2 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold hover:bg-[#6d1b84] disabled:opacity-60"
               >
                 {saving ? 'Saving...' : editingId ? 'Update Notice' : 'Publish Notice'}
               </button>
@@ -620,13 +620,13 @@ function DigitalNoticeBoardView() {
           <div className="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-slate-800">Active & Saved Board Notices ({filteredRows.length})</h3>
             <div className="relative w-56">
-              <Search className="h-3.5 w-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="h-3.5 w-3.5 text-slate-600 absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search notices..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
               />
             </div>
           </div>
@@ -634,7 +634,7 @@ function DigitalNoticeBoardView() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
+                <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase">
                   <th className="py-2.5 px-3">Title</th>
                   <th className="py-2.5 px-3">Theme</th>
                   <th className="py-2.5 px-3">Code</th>
@@ -646,13 +646,13 @@ function DigitalNoticeBoardView() {
               <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-slate-400">
+                    <td colSpan={6} className="py-8 text-center text-slate-600">
                       Loading notices...
                     </td>
                   </tr>
                 ) : filteredRows.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-slate-400">
+                    <td colSpan={6} className="py-8 text-center text-slate-600">
                       No digital notices found.
                     </td>
                   </tr>
@@ -661,7 +661,7 @@ function DigitalNoticeBoardView() {
                     <tr key={row._id} className="hover:bg-slate-50/60">
                       <td className="py-2.5 px-3 font-medium text-slate-800 max-w-[200px] truncate">{row.title}</td>
                       <td className="py-2.5 px-3">{row.theme || 'Theme 1'}</td>
-                      <td className="py-2.5 px-3 font-mono font-semibold text-[#80229a]">{row.displayCode}</td>
+                      <td className="py-2.5 px-3 font-mono font-semibold text-[#fe4f29]">{row.displayCode}</td>
                       <td className="py-2.5 px-3">{row.publishDate || '-'}</td>
                       <td className="py-2.5 px-3">
                         <StatusBadge value={row.status} />
@@ -850,13 +850,13 @@ function StudentWalletView() {
           <div className="bg-white rounded-xl border border-slate-200 shadow-xl w-full max-w-md overflow-hidden">
             <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Wallet className="h-4 w-4 text-[#80229a]" />
+                <Wallet className="h-4 w-4 text-[#fe4f29]" />
                 <h3 className="text-sm font-bold text-slate-800">Quick Wallet {txForm.type}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setTxModalOpen(false)}
-                className="p-1 rounded hover:bg-slate-100 text-slate-500"
+                className="p-1 rounded hover:bg-slate-100 text-slate-600"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -893,7 +893,7 @@ function StudentWalletView() {
                     value={txForm.admissionNo}
                     onChange={(e) => setTxForm((p) => ({ ...p, admissionNo: e.target.value }))}
                     placeholder="e.g. ADM-2026-001"
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                   />
                 </div>
                 <div>
@@ -903,7 +903,7 @@ function StudentWalletView() {
                     value={txForm.studentName}
                     onChange={(e) => setTxForm((p) => ({ ...p, studentName: e.target.value }))}
                     placeholder="Student name"
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                   />
                 </div>
               </div>
@@ -921,7 +921,7 @@ function StudentWalletView() {
                     value={txForm.amount}
                     onChange={(e) => setTxForm((p) => ({ ...p, amount: e.target.value }))}
                     placeholder="0.00"
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                   />
                 </div>
                 <div>
@@ -930,7 +930,7 @@ function StudentWalletView() {
                     type="date"
                     value={txForm.date}
                     onChange={(e) => setTxForm((p) => ({ ...p, date: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                   />
                 </div>
               </div>
@@ -942,7 +942,7 @@ function StudentWalletView() {
                   value={txForm.referenceNo}
                   onChange={(e) => setTxForm((p) => ({ ...p, referenceNo: e.target.value }))}
                   placeholder="Receipt / Transaction reference"
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                 />
               </div>
 
@@ -953,7 +953,7 @@ function StudentWalletView() {
                   value={txForm.description}
                   onChange={(e) => setTxForm((p) => ({ ...p, description: e.target.value }))}
                   placeholder="Reason for wallet credit or debit..."
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
                 />
               </div>
 
@@ -968,7 +968,7 @@ function StudentWalletView() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 rounded-lg bg-[#80229a] text-white text-xs font-semibold hover:bg-[#6d1b84] disabled:opacity-60"
+                  className="px-4 py-2 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold hover:bg-[#6d1b84] disabled:opacity-60"
                 >
                   {submitting ? 'Processing...' : `Submit ${txForm.type}`}
                 </button>
@@ -1075,7 +1075,7 @@ export function Batch4ViewRenderer({ activeView }: { activeView: string }) {
               defaultValue: 'Student Id Card',
             },
             { name: 'schoolName', label: 'Institution Name', required: true },
-            { name: 'primaryColor', label: 'Primary Color', defaultValue: '#80229a' },
+            { name: 'primaryColor', label: 'Primary Color', defaultValue: '#fe4f29' },
             { name: 'showPhoto', label: 'Show Photo', type: 'checkbox', defaultValue: true },
             { name: 'showBarcode', label: 'Show Barcode / QR', type: 'checkbox', defaultValue: true },
             { name: 'showBloodGroup', label: 'Show Blood Group', type: 'checkbox', defaultValue: true },

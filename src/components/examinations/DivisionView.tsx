@@ -191,10 +191,10 @@ export default function DivisionView({ onNavigate }: Props) {
           <FileText className="w-6 h-6 text-slate-700" />
           <h1 className="text-xl font-bold text-slate-800">Division</h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <span
             onClick={() => onNavigate?.('term-list')}
-            className="text-[#80229a] font-medium cursor-pointer hover:underline"
+            className="text-[#fe4f29] font-medium cursor-pointer hover:underline"
           >
             Examinations
           </span>
@@ -226,7 +226,7 @@ export default function DivisionView({ onNavigate }: Props) {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 required
               />
             </div>
@@ -240,7 +240,7 @@ export default function DivisionView({ onNavigate }: Props) {
                 step="0.01"
                 value={percentFrom}
                 onChange={(e) => setPercentFrom(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 required
               />
             </div>
@@ -254,7 +254,7 @@ export default function DivisionView({ onNavigate }: Props) {
                 step="0.01"
                 value={percentUpto}
                 onChange={(e) => setPercentUpto(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 required
               />
             </div>
@@ -265,7 +265,7 @@ export default function DivisionView({ onNavigate }: Props) {
                 rows={3}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
               />
             </div>
 
@@ -282,7 +282,7 @@ export default function DivisionView({ onNavigate }: Props) {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 text-xs font-semibold text-white bg-[#80229a] hover:bg-[#6b1b82] rounded-lg shadow-sm transition cursor-pointer disabled:opacity-60"
+                className="px-5 py-2 text-xs font-semibold text-white bg-[#fe4f29] hover:bg-[#6b1b82] rounded-lg shadow-sm transition cursor-pointer disabled:opacity-60"
               >
                 {saving ? 'Saving...' : 'Save'}
               </button>
@@ -300,7 +300,7 @@ export default function DivisionView({ onNavigate }: Props) {
           <div className="p-5 space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center rounded-lg overflow-hidden bg-[#80229a] text-white text-xs font-medium shadow-sm">
+              <div className="inline-flex items-center rounded-lg overflow-hidden bg-[#fe4f29] text-white text-xs font-medium shadow-sm">
                 <button
                   type="button"
                   onClick={copyTable}
@@ -347,7 +347,7 @@ export default function DivisionView({ onNavigate }: Props) {
                     setSearch(e.target.value);
                     setPage(1);
                   }}
-                  className="px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] w-44"
+                  className="px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] w-44"
                 />
               </div>
             </div>
@@ -366,13 +366,13 @@ export default function DivisionView({ onNavigate }: Props) {
                 <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
                   {loading ? (
                     <tr>
-                      <td colSpan={4} className="px-4 py-8 text-center text-slate-400">
+                      <td colSpan={4} className="px-4 py-8 text-center text-slate-600">
                         Loading...
                       </td>
                     </tr>
                   ) : paginated.length === 0 ? (
                     <tr>
-                      <td colSpan={4} className="px-4 py-8 text-center text-slate-400">
+                      <td colSpan={4} className="px-4 py-8 text-center text-slate-600">
                         No data available in table
                       </td>
                     </tr>
@@ -386,7 +386,7 @@ export default function DivisionView({ onNavigate }: Props) {
                           <button
                             type="button"
                             onClick={() => setOpenActionId(openActionId === d._id ? null : d._id)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#80229a] hover:bg-[#6b1b82] text-white text-xs font-medium rounded-lg transition cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#fe4f29] hover:bg-[#6b1b82] text-white text-xs font-medium rounded-lg transition cursor-pointer"
                           >
                             Action <ChevronDown className="w-3 h-3" />
                           </button>
@@ -395,9 +395,9 @@ export default function DivisionView({ onNavigate }: Props) {
                               <button
                                 type="button"
                                 onClick={() => handleEdit(d)}
-                                className="w-full px-3 py-1.5 text-xs text-slate-700 hover:bg-purple-50 flex items-center gap-2 cursor-pointer"
+                                className="w-full px-3 py-1.5 text-xs text-slate-700 hover:bg-[#fff1ed] flex items-center gap-2 cursor-pointer"
                               >
-                                <Edit3 className="w-3.5 h-3.5 text-[#80229a]" /> Edit
+                                <Edit3 className="w-3.5 h-3.5 text-[#fe4f29]" /> Edit
                               </button>
                               <button
                                 type="button"
@@ -417,7 +417,7 @@ export default function DivisionView({ onNavigate }: Props) {
             </div>
 
             {/* Pagination */}
-            <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
+            <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
               <span>
                 Showing {filtered.length === 0 ? 0 : (page - 1) * pageSize + 1} to{' '}
                 {Math.min(page * pageSize, filtered.length)} of {filtered.length} entries

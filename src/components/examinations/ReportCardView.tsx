@@ -207,10 +207,10 @@ export default function ReportCardView({ onNavigate }: Props) {
           <FileText className="w-6 h-6 text-slate-700" />
           <h1 className="text-xl font-bold text-slate-800">Report Card</h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <span
             onClick={() => onNavigate?.('term-list')}
-            className="text-[#80229a] font-medium cursor-pointer hover:underline"
+            className="text-[#fe4f29] font-medium cursor-pointer hover:underline"
           >
             Examinations
           </span>
@@ -235,16 +235,16 @@ export default function ReportCardView({ onNavigate }: Props) {
               }}
               className={`bg-white rounded-xl p-4 flex items-center gap-3.5 text-left transition cursor-pointer shadow-sm border ${
                 isActive
-                  ? 'border-[#80229a]/40 border-b-4 border-b-[#80229a]'
-                  : 'border-slate-200/80 hover:border-purple-200'
+                  ? 'border-[#fe4f29]/40 border-b-4 border-b-[#fe4f29]'
+                  : 'border-slate-200/80 hover:border-[#ffb8a8]'
               }`}
             >
               <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center shrink-0">
                 <BarChart3 className="w-6 h-6 text-emerald-600" />
               </div>
               <div>
-                <div className="text-xs font-bold tracking-wide text-[#80229a]">{tab.title}</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">{tab.subtitle}</div>
+                <div className="text-xs font-bold tracking-wide text-[#fe4f29]">{tab.title}</div>
+                <div className="text-[11px] text-slate-600 mt-0.5">{tab.subtitle}</div>
               </div>
             </button>
           );
@@ -275,7 +275,7 @@ export default function ReportCardView({ onNavigate }: Props) {
                     setSelectedTerm(e.target.value);
                     setSelectedExam('');
                   }}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 >
                   <option value="">Select</option>
                   {terms.map((t) => (
@@ -295,7 +295,7 @@ export default function ReportCardView({ onNavigate }: Props) {
                 <select
                   value={selectedExam}
                   onChange={(e) => setSelectedExam(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 >
                   <option value="">Select</option>
                   {filteredExams.map((ex) => (
@@ -314,7 +314,7 @@ export default function ReportCardView({ onNavigate }: Props) {
               <select
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
               >
                 <option value="">Select Course</option>
                 {courses.map((c) => (
@@ -332,7 +332,7 @@ export default function ReportCardView({ onNavigate }: Props) {
               <select
                 value={selectedSemester}
                 onChange={(e) => setSelectedSemester(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
               >
                 <option value="">Select Semester</option>
                 {semesters.map((s) => (
@@ -349,7 +349,7 @@ export default function ReportCardView({ onNavigate }: Props) {
               type="button"
               onClick={handleSearch}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#80229a] hover:bg-[#6b1b82] rounded-lg shadow-sm transition cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#fe4f29] hover:bg-[#6b1b82] rounded-lg shadow-sm transition cursor-pointer disabled:opacity-60"
             >
               <Search className="w-3.5 h-3.5" /> {loading ? 'Searching...' : 'Search'}
             </button>
@@ -377,7 +377,7 @@ export default function ReportCardView({ onNavigate }: Props) {
                 <tbody className="divide-y divide-slate-100">
                   {cards.length === 0 ? (
                     <tr>
-                      <td colSpan={4} className="px-4 py-8 text-center text-slate-400">
+                      <td colSpan={4} className="px-4 py-8 text-center text-slate-600">
                         No active students found
                       </td>
                     </tr>
@@ -385,7 +385,7 @@ export default function ReportCardView({ onNavigate }: Props) {
                     cards.map((c) => (
                       <tr
                         key={c.admissionNo}
-                        className={activeCard?.admissionNo === c.admissionNo ? 'bg-purple-50/70' : ''}
+                        className={activeCard?.admissionNo === c.admissionNo ? 'bg-[#fff1ed]/70' : ''}
                       >
                         <td className="px-3 py-2.5 font-medium">{c.admissionNo}</td>
                         <td className="px-3 py-2.5 font-semibold text-slate-800">{c.studentName}</td>
@@ -394,7 +394,7 @@ export default function ReportCardView({ onNavigate }: Props) {
                           <button
                             type="button"
                             onClick={() => setActiveCard(c)}
-                            className="px-2.5 py-1 bg-[#80229a] text-white rounded-md text-[11px] font-semibold cursor-pointer"
+                            className="px-2.5 py-1 bg-[#fe4f29] text-white rounded-md text-[11px] font-semibold cursor-pointer"
                           >
                             View
                           </button>
@@ -410,14 +410,14 @@ export default function ReportCardView({ onNavigate }: Props) {
           <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-[#80229a]" />
+                <Award className="w-4 h-4 text-[#fe4f29]" />
                 <h3 className="text-sm font-semibold text-slate-800">Report Card Preview</h3>
               </div>
               {activeCard && (
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#80229a] hover:bg-[#6b1b82] text-white text-xs font-semibold rounded-lg cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#6b1b82] text-white text-xs font-semibold rounded-lg cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" /> Print
                 </button>
@@ -426,12 +426,12 @@ export default function ReportCardView({ onNavigate }: Props) {
 
             {activeCard ? (
               <div className="p-6">
-                <div className="border-2 border-[#80229a]/30 rounded-xl p-5 space-y-4 text-xs">
+                <div className="border-2 border-[#fe4f29]/30 rounded-xl p-5 space-y-4 text-xs">
                   <div className="text-center border-b border-slate-200 pb-3">
-                    <div className="text-base font-bold text-[#80229a]">
+                    <div className="text-base font-bold text-[#fe4f29]">
                       ELECTRO INSTITUTE OF NURSING AND PARAMEDICAL SCIENCES
                     </div>
-                    <div className="text-slate-500 mt-0.5 uppercase font-semibold">
+                    <div className="text-slate-600 mt-0.5 uppercase font-semibold">
                       {mode === 'term'
                         ? `Term Wise Report Card (${selectedTerm})`
                         : mode === 'exam'
@@ -442,30 +442,30 @@ export default function ReportCardView({ onNavigate }: Props) {
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <div>
-                      <span className="text-slate-400 block">Student Name</span>
+                      <span className="text-slate-600 block">Student Name</span>
                       <span className="font-bold text-slate-800">{activeCard.studentName}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Admission No</span>
+                      <span className="text-slate-600 block">Admission No</span>
                       <span className="font-semibold">{activeCard.admissionNo}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Roll No</span>
+                      <span className="text-slate-600 block">Roll No</span>
                       <span className="font-semibold">{activeCard.rollNo || '-'}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Father Name</span>
+                      <span className="text-slate-600 block">Father Name</span>
                       <span className="font-semibold">{activeCard.fatherName || '-'}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Course & Semester</span>
+                      <span className="text-slate-600 block">Course & Semester</span>
                       <span className="font-semibold">
                         {activeCard.course} ({activeCard.semester})
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Result / Division</span>
-                      <span className="font-bold text-[#80229a]">
+                      <span className="text-slate-600 block">Result / Division</span>
+                      <span className="font-bold text-[#fe4f29]">
                         {activeCard.result} ({activeCard.division})
                       </span>
                     </div>
@@ -485,7 +485,7 @@ export default function ReportCardView({ onNavigate }: Props) {
                       <tbody className="divide-y divide-slate-100">
                         {activeCard.subjects.length === 0 ? (
                           <tr>
-                            <td colSpan={5} className="px-3 py-4 text-center text-slate-400">
+                            <td colSpan={5} className="px-3 py-4 text-center text-slate-600">
                               No marks recorded yet
                             </td>
                           </tr>
@@ -498,7 +498,7 @@ export default function ReportCardView({ onNavigate }: Props) {
                               <td className="px-3 py-2 font-semibold">
                                 {sub.totalMarks} / {sub.maxMarks}
                               </td>
-                              <td className="px-3 py-2 font-bold text-[#80229a]">{sub.grade}</td>
+                              <td className="px-3 py-2 font-bold text-[#fe4f29]">{sub.grade}</td>
                             </tr>
                           ))
                         )}
@@ -508,21 +508,21 @@ export default function ReportCardView({ onNavigate }: Props) {
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 rounded-lg p-3">
                     <div>
-                      <span className="text-slate-400 block">Grand Total</span>
+                      <span className="text-slate-600 block">Grand Total</span>
                       <span className="font-bold">
                         {activeCard.totalObtained} / {activeCard.totalMax}
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Percentage</span>
+                      <span className="text-slate-600 block">Percentage</span>
                       <span className="font-bold">{activeCard.percentage}%</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Overall Grade</span>
+                      <span className="text-slate-600 block">Overall Grade</span>
                       <span className="font-bold">{activeCard.overallGrade}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Attendance</span>
+                      <span className="text-slate-600 block">Attendance</span>
                       <span className="font-bold">
                         {activeCard.attendance
                           ? `${activeCard.attendance.presentDays} / ${activeCard.attendance.totalDays}`
@@ -557,7 +557,7 @@ export default function ReportCardView({ onNavigate }: Props) {
                 </div>
               </div>
             ) : (
-              <div className="p-10 text-center text-xs text-slate-400">
+              <div className="p-10 text-center text-xs text-slate-600">
                 Select a student to preview their Report Card
               </div>
             )}

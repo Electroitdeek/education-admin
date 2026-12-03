@@ -77,8 +77,17 @@ import { BATCH2_VIEW_IDS, Batch2ViewRenderer } from '@/components/batch2/Batch2V
 import { BATCH3_VIEW_IDS, Batch3ViewRenderer } from '@/components/batch3/Batch3Views';
 import { BATCH4_VIEW_IDS, Batch4ViewRenderer } from '@/components/batch4/Batch4Views';
 import { BATCH5_VIEW_IDS, Batch5ViewRenderer } from '@/components/batch5/Batch5Views';
-import RolesPermissionView from '@/components/system-setting/RolesPermissionView';
-import { hasPermission } from '@/lib/permissions';
+import AccessManagementView from '@/components/system-setting/AccessManagementView';
+import {
+  isSuperAdminUser,
+  isChildScopedUser,
+  getDefaultLandingView,
+} from '@/lib/permissions';
+import {
+  filterMenusForUser,
+  canAccessView,
+  firstAllowedView,
+} from '@/lib/menu-access';
 import AdminLoginView, { AdminUser } from '@/components/auth/AdminLoginView';
 import { API_BASE } from '@/components/shared/ErpCrudView';
 import {
@@ -128,6 +137,7 @@ import {
   LayoutGrid,
   Receipt,
   LogOut,
+  Building2,
 } from 'lucide-react';
 
 // Custom SVG Illustrations matching the friendly 3D/flat ERP aesthetic
@@ -295,7 +305,7 @@ export default function AdminDashboard() {
   const [searchTerm, setSearchTerm] = useState('');
   const [refreshMinutes, setRefreshMinutes] = useState(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [openMenu, setOpenMenu] = useState<string | null>('Front Office'); // Front Office open by default
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<string>('dashboard'); // 'dashboard' | 'admission-enquiry' | ...
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
@@ -358,6 +368,10 @@ export default function AdminDashboard() {
         if (res.ok) {
           const data = await res.json();
           setAdminUser(data.user);
+          setActiveView(getDefaultLandingView(data.user));
+          if (isSuperAdminUser(data.user)) {
+            setOpenMenu('Schools & Colleges');
+          }
         } else {
           localStorage.removeItem('ginopas_admin_token');
           localStorage.removeItem('ginopas_admin_user');
@@ -401,6 +415,16 @@ export default function AdminDashboard() {
   };
 
   const menuItems = [
+    {
+      name: 'Schools & Colleges',
+      icon: Building2,
+      children: [
+        { id: 'set-institutions', label: 'Manage Schools & Colleges' },
+        { id: 'set-logins', label: 'User Type Login Details' },
+        { id: 'set-users', label: 'Institution Admins & Users' },
+        { id: 'set-roles', label: 'User Types & Permissions' },
+      ],
+    },
     {
       name: 'Front Office',
       icon: Briefcase,
@@ -768,10 +792,12 @@ export default function AdminDashboard() {
         { id: 'set-front-cms', label: 'Front CMS Setting' },
         { id: 'set-student-delete', label: 'Student Delete' },
         { id: 'set-remove-session', label: 'Remove Student Session' },
-        { id: 'set-roles', label: 'Roles Permission' },
+        { id: 'set-institutions', label: 'Schools & Colleges' },
+        { id: 'set-logins', label: 'Login Details' },
+        { id: 'set-roles', label: 'User Types & Permissions' },
         { id: 'set-backup', label: 'Backup / Restore' },
         { id: 'set-disabled-status', label: 'Student Disabled Status' },
-        { id: 'set-users', label: 'Users' },
+        { id: 'set-users', label: 'User Accounts' },
         { id: 'set-configurations', label: 'Configurations' },
         { id: 'set-student-privilege', label: 'Student Privilege' },
         { id: 'set-staff-privilege', label: 'Staff Privilege' },
@@ -779,49 +805,25 @@ export default function AdminDashboard() {
     },
   ];
 
-  const MENU_MODULE_MAP: Record<string, string> = {
-    'Front Office': 'front-office',
-    'Fees Collection': 'fees-collection',
-    'Income': 'income',
-    'Expense': 'expense',
-    'Student Info': 'student-info',
-    'Attendance': 'attendance',
-    'Academics': 'academics',
-    'Examinations': 'examinations',
-    'Online Exam': 'online-exam',
-    'Online Class': 'online-class',
-    'Question Paper': 'question-paper',
-    'Other Programs': 'other-programs',
-    'Download Center': 'download-center',
-    'Lesson Planner': 'lesson-planner',
-    'Assignment': 'assignment',
-    'Communicate': 'communicate',
-    'Human Resource': 'human-resource',
-    'Inventory': 'inventory',
-    'Library': 'library',
-    'Transport': 'transport',
-    'Hostel': 'hostel',
-    'Certificate': 'certificate',
-    'Consent Letter': 'consent-letter',
-    'Digital Notice Board': 'digital-notice-board',
-    'Student Wallet': 'student-wallet',
-    'Bank Info': 'bank-info',
-    'Report': 'reports',
-    'Front CMS': 'front-cms',
-    'Subscription': 'subscription',
-    'System Setting': 'system-setting',
-  };
+  const filteredMenu = filterMenusForUser(menuItems, adminUser, searchTerm);
 
-  const filteredMenu = menuItems.filter((item) => {
-    const modKey = MENU_MODULE_MAP[item.name];
-    if (modKey && !hasPermission(adminUser, modKey, 'view')) {
-      return false;
-    }
-    return (
-      item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.children.some((c) => c.label.toLowerCase().includes(searchTerm.toLowerCase()))
-    );
-  });
+  // Keep current page inside the signed-in role's allowed menu/submenu set
+  useEffect(() => {
+    if (!authChecked || !adminUser) return;
+    const campusDashboardOk =
+      activeView === 'dashboard' &&
+      !isSuperAdminUser(adminUser) &&
+      !isChildScopedUser(adminUser);
+    if (campusDashboardOk) return;
+    if (canAccessView(adminUser, activeView, menuItems)) return;
+    const next = firstAllowedView(adminUser, menuItems);
+    if (next === activeView) return;
+    setActiveView(next);
+    const parent = menuItems.find((m) => m.children.some((c) => c.id === next));
+    if (parent) setOpenMenu(parent.name);
+    // menuItems is static structure; depend on role/view only to avoid loops
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authChecked, adminUser?.id, adminUser?.role, activeView]);
 
   const studentBirthdays = [
     {
@@ -866,7 +868,7 @@ export default function AdminDashboard() {
     {
       name: 'PROF. S. R. DIXIT',
       date: '30th Nov',
-      avatarBg: 'bg-purple-100 text-purple-800',
+      avatarBg: 'bg-[#fff1ed] text-[#9a2814]',
       initials: 'PS',
     },
     {
@@ -879,29 +881,42 @@ export default function AdminDashboard() {
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen bg-[#80229a] flex items-center justify-center text-white text-sm font-semibold">
-        Verifying session...
+      <div className="min-h-screen flex items-center justify-center text-sm font-bold text-slate-900">
+        <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3 shadow-lg">
+          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#fe4f29]" />
+          Verifying session...
+        </div>
       </div>
     );
   }
 
   if (!adminUser) {
-    return <AdminLoginView onLoginSuccess={(user) => setAdminUser(user)} />;
+    return (
+      <AdminLoginView
+        onLoginSuccess={(user) => {
+          setAdminUser(user);
+          setActiveView(getDefaultLandingView(user));
+          if (isSuperAdminUser(user)) {
+            setOpenMenu('Schools & Colleges');
+          }
+        }}
+      />
+    );
   }
 
   return (
-    <div className="h-screen max-h-screen bg-[#80229a] flex flex-col font-sans select-none overflow-hidden">
+    <div className="h-screen max-h-screen flex flex-col font-sans select-none overflow-hidden bg-transparent">
       {/* ============================================================== */}
       {/* TOP APP HEADER BAR */}
       {/* ============================================================== */}
-      <header className="h-16 px-4 md:px-6 flex items-center justify-between text-white border-b border-purple-700/40">
+      <header className="h-[68px] mx-3 mt-3 px-4 md:px-5 flex items-center justify-between text-[#1a1a1a] rounded-2xl border border-white/80 bg-white/90 shadow-[0_10px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl">
         {/* Left: Institute Emblem & Brand Title */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           {/* Hamburger Menu Button - Toggles Sidebar */}
           <button
             type="button"
             onClick={() => setSidebarOpen((prev) => !prev)}
-            className="p-1.5 hover:bg-white/10 rounded-lg transition cursor-pointer active:scale-95"
+            className="p-2 hover:bg-[#fff1ed] text-[#1a1a1a] rounded-xl transition cursor-pointer active:scale-95"
             aria-label="Toggle sidebar menu"
             title="Toggle Sidebar Menu"
           >
@@ -914,35 +929,37 @@ export default function AdminDashboard() {
               setActiveView('dashboard');
               setOpenMenu(null);
             }}
-            className="flex items-center gap-3 cursor-pointer group"
+            className="flex items-center gap-3 cursor-pointer group min-w-0"
             title="Click to go to Dashboard"
           >
             {/* Logo Badge */}
-            <div className="h-10 w-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center p-1 shadow group-hover:scale-105 transition">
+            <div className="h-10 w-10 rounded-xl bg-[#fff1ed] border border-[#ffd5cb] flex items-center justify-center p-1 shadow-sm group-hover:scale-105 transition shrink-0">
               <svg viewBox="0 0 100 100" className="h-8 w-8">
-                <circle cx="50" cy="50" r="45" fill="#facc15" opacity="0.2" />
-                {/* Sun rays */}
+                <circle cx="50" cy="50" r="45" fill="#fe4f29" opacity="0.12" />
                 <path
                   d="M50 15L53 25L50 22L47 25Z M30 22L38 29L35 27L33 30Z M70 22L67 30L65 27L62 29Z M20 37L29 41L27 39L26 43Z M80 37L74 43L73 39L71 41Z"
-                  fill="#facc15"
+                  fill="#fe4f29"
                 />
-                {/* Rising Sun */}
-                <circle cx="50" cy="52" r="18" fill="#f59e0b" />
-                {/* Lotus Base */}
+                <circle cx="50" cy="52" r="18" fill="#fe4f29" />
                 <path
                   d="M32 60C38 52 46 56 50 62C54 56 62 52 68 60C62 66 54 66 50 64C46 66 38 66 32 60Z"
-                  fill="#38bdf8"
+                  fill="#2563eb"
                 />
                 <path
                   d="M40 64C45 58 50 60 50 64C50 60 55 58 60 64C55 68 50 68 50 66C50 68 45 68 40 64Z"
-                  fill="#0284c7"
+                  fill="#1d4ed8"
                 />
               </svg>
             </div>
 
-            <span className="font-bold tracking-wide text-sm md:text-base drop-shadow-sm uppercase group-hover:text-amber-200 transition">
-              ELECTRO INSTITUTE OF NURSING AND PARAMEDICAL SCIENCES
-            </span>
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#fe4f29]">
+                EINOPAS ERP
+              </p>
+              <span className="block font-bold tracking-tight text-xs md:text-sm text-[#1a1a1a] truncate group-hover:text-[#fe4f29] transition">
+                Electro Institute of Nursing and Paramedical Sciences
+              </span>
+            </div>
           </div>
         </div>
 
@@ -960,8 +977,8 @@ export default function AdminDashboard() {
                 setNotificationsOpen(false);
                 setProfileMenuOpen(false);
               }}
-              className={`p-1.5 rounded-lg transition cursor-pointer ${
-                headerSearchOpen ? 'bg-white/20 text-white' : 'hover:bg-white/10 text-white/90'
+              className={`p-2 rounded-xl transition cursor-pointer ${
+                headerSearchOpen ? 'bg-[#fff1ed] text-[#fe4f29]' : 'hover:bg-slate-100 text-slate-600'
               }`}
               title="Quick Search"
             >
@@ -971,20 +988,20 @@ export default function AdminDashboard() {
             {headerSearchOpen && (
               <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 p-3 z-50 text-slate-700 animate-in fade-in slide-in-from-top-2 duration-150">
                 <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
-                  <Search className="h-3.5 w-3.5 text-slate-400" />
+                  <Search className="h-3.5 w-3.5 text-slate-600" />
                   <input
                     type="text"
                     autoFocus
                     placeholder="Search any module or page..."
                     value={headerSearchQuery}
                     onChange={(e) => setHeaderSearchQuery(e.target.value)}
-                    className="w-full text-xs bg-transparent focus:outline-none text-slate-800 placeholder-slate-400"
+                    className="w-full text-xs bg-transparent focus:outline-none text-slate-800 placeholder-slate-500"
                   />
                   {headerSearchQuery && (
                     <button
                       type="button"
                       onClick={() => setHeaderSearchQuery('')}
-                      className="text-slate-400 hover:text-slate-600"
+                      className="text-slate-600 hover:text-slate-900"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -1018,10 +1035,10 @@ export default function AdminDashboard() {
                           setHeaderSearchOpen(false);
                           setHeaderSearchQuery('');
                         }}
-                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-purple-50 text-slate-700 hover:text-[#80229a] flex items-center justify-between transition cursor-pointer"
+                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-[#fff1ed] text-slate-700 hover:text-[#fe4f29] flex items-center justify-between transition cursor-pointer"
                       >
                         <span className="font-medium truncate">{item.label}</span>
-                        <span className="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded ml-2 shrink-0">
+                        <span className="text-[10px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded ml-2 shrink-0">
                           {item.module}
                         </span>
                       </button>
@@ -1043,17 +1060,17 @@ export default function AdminDashboard() {
                 setNotificationsOpen(false);
                 setProfileMenuOpen(false);
               }}
-              className="flex items-center gap-1.5 px-3 py-1 bg-white/15 hover:bg-white/20 border border-white/25 rounded-md text-xs font-semibold tracking-wide cursor-pointer shadow-sm transition active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#fff1ed] hover:bg-[#ffd5cb]/50 border border-[#ffd5cb] rounded-xl text-xs font-semibold tracking-wide cursor-pointer text-[#c9341c] transition active:scale-95"
               title="Change Academic Year"
             >
-              <Clock className="h-3.5 w-3.5 text-white/90" />
+              <Clock className="h-3.5 w-3.5" />
               <span>{academicYear}</span>
               <ChevronDown className="h-3 w-3 opacity-75" />
             </button>
 
             {yearMenuOpen && (
               <div className="absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-xl border border-slate-100 py-1.5 z-50 text-slate-700">
-                <div className="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 mb-1">
+                <div className="px-3 py-1 text-[10px] font-bold text-slate-600 uppercase tracking-wider border-b border-slate-100 mb-1">
                   Academic Session
                 </div>
                 {['2023-24', '2024-25', '2025-26', '2026-27'].map((year) => (
@@ -1066,12 +1083,12 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between transition cursor-pointer ${
                       academicYear === year
-                        ? 'bg-[#ede9fe] text-[#80229a] font-bold'
-                        : 'hover:bg-purple-50 text-slate-600'
+                        ? 'bg-[#fff1ed] text-[#fe4f29] font-bold'
+                        : 'hover:bg-[#fff1ed] text-slate-600'
                     }`}
                   >
                     <span>{year}</span>
-                    {academicYear === year && <Check className="h-3.5 w-3.5 text-[#80229a]" />}
+                    {academicYear === year && <Check className="h-3.5 w-3.5 text-[#fe4f29]" />}
                   </button>
                 ))}
               </div>
@@ -1088,7 +1105,7 @@ export default function AdminDashboard() {
                 document.exitFullscreen().catch(() => {});
               }
             }}
-            className="p-1.5 hover:bg-white/10 rounded-lg transition text-white/90 cursor-pointer"
+            className="p-2 hover:bg-slate-100 rounded-xl transition text-slate-600 cursor-pointer"
             title="Toggle Fullscreen"
           >
             <Maximize2 className="h-4 w-4" />
@@ -1106,7 +1123,7 @@ export default function AdminDashboard() {
                 setHeaderSearchOpen(false);
                 setProfileMenuOpen(false);
               }}
-              className="relative cursor-pointer p-1.5 hover:bg-white/10 rounded-lg transition text-white/90"
+              className="relative cursor-pointer p-2 hover:bg-slate-100 rounded-xl transition text-slate-600"
               title="Messages & Communication"
             >
               <MessageSquare className="h-4 w-4" />
@@ -1125,7 +1142,7 @@ export default function AdminDashboard() {
                     <button
                       type="button"
                       onClick={() => setUnreadMessages(0)}
-                      className="text-[10px] text-[#80229a] hover:underline font-semibold"
+                      className="text-[10px] text-[#fe4f29] hover:underline font-semibold"
                     >
                       Clear
                     </button>
@@ -1139,10 +1156,10 @@ export default function AdminDashboard() {
                       setOpenMenu('Front Office');
                       setMessagesOpen(false);
                     }}
-                    className="p-2 bg-purple-50/60 hover:bg-purple-50 rounded-xl cursor-pointer transition text-xs"
+                    className="p-2 bg-[#fff1ed]/60 hover:bg-[#fff1ed] rounded-xl cursor-pointer transition text-xs"
                   >
                     <p className="font-semibold text-slate-800">4 Enquiries Pending Follow-up</p>
-                    <p className="text-[10px] text-slate-500">Contact scheduled today for B.Sc. Nursing</p>
+                    <p className="text-[10px] text-slate-600">Contact scheduled today for B.Sc. Nursing</p>
                   </div>
                   <div
                     onClick={() => {
@@ -1150,10 +1167,10 @@ export default function AdminDashboard() {
                       setOpenMenu('Communicate');
                       setMessagesOpen(false);
                     }}
-                    className="p-2 bg-slate-50 hover:bg-purple-50/50 rounded-xl cursor-pointer transition text-xs"
+                    className="p-2 bg-slate-50 hover:bg-[#fff1ed]/50 rounded-xl cursor-pointer transition text-xs"
                   >
                     <p className="font-semibold text-slate-800">Blood Donation & Health Camp</p>
-                    <p className="text-[10px] text-slate-500">Community Health Nursing department circular</p>
+                    <p className="text-[10px] text-slate-600">Community Health Nursing department circular</p>
                   </div>
                 </div>
 
@@ -1165,7 +1182,7 @@ export default function AdminDashboard() {
                       setOpenMenu('Communicate');
                       setMessagesOpen(false);
                     }}
-                    className="text-[11px] font-semibold text-[#80229a] hover:underline"
+                    className="text-[11px] font-semibold text-[#fe4f29] hover:underline"
                   >
                     Notice Board →
                   </button>
@@ -1176,7 +1193,7 @@ export default function AdminDashboard() {
                       setOpenMenu('Communicate');
                       setMessagesOpen(false);
                     }}
-                    className="text-[11px] font-semibold text-slate-600 hover:text-[#80229a]"
+                    className="text-[11px] font-semibold text-slate-600 hover:text-[#fe4f29]"
                   >
                     Send SMS / Email
                   </button>
@@ -1197,10 +1214,10 @@ export default function AdminDashboard() {
                 setNotificationsOpen(false);
                 setProfileMenuOpen(false);
               }}
-              className="flex items-center gap-1 text-xs px-2 py-1 hover:bg-white/10 rounded cursor-pointer transition"
+              className="flex items-center gap-1 text-xs px-2.5 py-1.5 hover:bg-slate-100 rounded-xl cursor-pointer transition text-slate-600"
               title="Select Language"
             >
-              <Globe className="h-3.5 w-3.5 text-white/90" />
+              <Globe className="h-3.5 w-3.5" />
               <span className="font-semibold">{selectedLang}</span>
               <ChevronDown className="h-3 w-3 opacity-75" />
             </button>
@@ -1220,12 +1237,12 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between transition cursor-pointer ${
                       selectedLang === lang.code
-                        ? 'bg-[#ede9fe] text-[#80229a] font-bold'
-                        : 'hover:bg-purple-50 text-slate-600'
+                        ? 'bg-[#fff1ed] text-[#fe4f29] font-bold'
+                        : 'hover:bg-[#fff1ed] text-slate-600'
                     }`}
                   >
                     <span>{lang.name}</span>
-                    {selectedLang === lang.code && <Check className="h-3.5 w-3.5 text-[#80229a]" />}
+                    {selectedLang === lang.code && <Check className="h-3.5 w-3.5 text-[#fe4f29]" />}
                   </button>
                 ))}
               </div>
@@ -1236,17 +1253,17 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={() => setIsDarkMode((prev) => !prev)}
-            className={`p-1.5 rounded-lg transition cursor-pointer active:scale-95 ${
+            className={`p-2 rounded-xl transition cursor-pointer active:scale-95 ${
               isDarkMode
-                ? 'bg-purple-900/60 text-amber-200 hover:bg-purple-900/80'
-                : 'hover:bg-white/10 text-amber-300'
+                ? 'bg-slate-900 text-amber-200 hover:bg-slate-800'
+                : 'hover:bg-slate-100 text-[#fe4f29]'
             }`}
             title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             {isDarkMode ? (
               <Moon className="h-4 w-4 fill-amber-200 text-amber-200" />
             ) : (
-              <Sun className="h-4 w-4 fill-amber-300" />
+              <Sun className="h-4 w-4" />
             )}
           </button>
 
@@ -1262,23 +1279,28 @@ export default function AdminDashboard() {
                 setNotificationsOpen(false);
                 setHeaderSearchOpen(false);
               }}
-              className="flex items-center gap-2 bg-white/15 border border-white/20 hover:bg-white/25 px-2.5 py-1 rounded-full cursor-pointer transition active:scale-95"
+              className="flex items-center gap-2 bg-slate-50 border border-slate-200 hover:bg-[#fff1ed] hover:border-[#ffd5cb] px-2.5 py-1.5 rounded-full cursor-pointer transition active:scale-95"
             >
-              <div className="h-6 w-6 rounded-full bg-emerald-700 border border-white flex items-center justify-center text-[10px] font-bold">
-                👨‍💼
+              <div className="h-6 w-6 rounded-full bg-[#fe4f29] text-white flex items-center justify-center text-[10px] font-bold">
+                {adminUser.name?.slice(0, 1)?.toUpperCase() || 'A'}
               </div>
-              <span className="text-xs font-semibold">{adminUser.name}</span>
-              <ChevronDown className="h-3 w-3 opacity-80" />
+              <span className="text-xs font-semibold text-[#1a1a1a]">{adminUser.name}</span>
+              <ChevronDown className="h-3 w-3 text-slate-600" />
             </button>
 
             {profileMenuOpen && (
               <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 text-slate-700 z-50">
                 <div className="px-4 py-2 border-b border-slate-100">
                   <p className="text-xs font-bold text-slate-800 truncate">{adminUser.name}</p>
-                  <p className="text-[11px] text-slate-500 truncate">{adminUser.email}</p>
-                  <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-purple-100 text-[#80229a] text-[10px] font-semibold uppercase">
+                  <p className="text-[11px] text-slate-600 truncate">{adminUser.email}</p>
+                  <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#fff1ed] text-[#fe4f29] text-[10px] font-semibold uppercase">
                     {adminUser.role}
                   </span>
+                  {adminUser.institutionName && (
+                    <p className="mt-1 text-[11px] text-slate-600 font-medium truncate">
+                      {adminUser.institutionName}
+                    </p>
+                  )}
                 </div>
 
                 <div className="py-1 border-b border-slate-100">
@@ -1288,7 +1310,7 @@ export default function AdminDashboard() {
                       setClockedIn((prev) => !prev);
                       setProfileMenuOpen(false);
                     }}
-                    className="w-full px-4 py-1.5 text-left text-xs font-medium text-slate-600 hover:bg-purple-50 flex items-center justify-between transition cursor-pointer"
+                    className="w-full px-4 py-1.5 text-left text-xs font-medium text-slate-600 hover:bg-[#fff1ed] flex items-center justify-between transition cursor-pointer"
                   >
                     <span>Duty Status:</span>
                     <span
@@ -1307,9 +1329,9 @@ export default function AdminDashboard() {
                       setOpenMenu('System Setting');
                       setProfileMenuOpen(false);
                     }}
-                    className="w-full px-4 py-1.5 text-left text-xs font-medium text-slate-600 hover:bg-purple-50 flex items-center gap-2 transition cursor-pointer"
+                    className="w-full px-4 py-1.5 text-left text-xs font-medium text-slate-600 hover:bg-[#fff1ed] flex items-center gap-2 transition cursor-pointer"
                   >
-                    <Settings className="h-3.5 w-3.5 text-slate-400" />
+                    <Settings className="h-3.5 w-3.5 text-slate-600" />
                     System Settings
                   </button>
 
@@ -1320,9 +1342,9 @@ export default function AdminDashboard() {
                       setOpenMenu('System Setting');
                       setProfileMenuOpen(false);
                     }}
-                    className="w-full px-4 py-1.5 text-left text-xs font-medium text-slate-600 hover:bg-purple-50 flex items-center gap-2 transition cursor-pointer"
+                    className="w-full px-4 py-1.5 text-left text-xs font-medium text-slate-600 hover:bg-[#fff1ed] flex items-center gap-2 transition cursor-pointer"
                   >
-                    <Shield className="h-3.5 w-3.5 text-slate-400" />
+                    <Shield className="h-3.5 w-3.5 text-slate-600" />
                     Roles & Permissions
                   </button>
                 </div>
@@ -1351,7 +1373,7 @@ export default function AdminDashboard() {
                 setHeaderSearchOpen(false);
                 setProfileMenuOpen(false);
               }}
-              className="relative p-1.5 hover:bg-white/10 rounded-lg transition text-white/90 cursor-pointer"
+              className="relative p-2 hover:bg-slate-100 rounded-xl transition text-slate-600 cursor-pointer"
               title="Notifications"
             >
               <Bell className="h-4 w-4" />
@@ -1370,7 +1392,7 @@ export default function AdminDashboard() {
                     <button
                       type="button"
                       onClick={() => setUnreadNotifications(0)}
-                      className="text-[10px] text-[#80229a] hover:underline font-semibold"
+                      className="text-[10px] text-[#fe4f29] hover:underline font-semibold"
                     >
                       Mark all as read
                     </button>
@@ -1398,10 +1420,10 @@ export default function AdminDashboard() {
                       setOpenMenu('Fees Collection');
                       setNotificationsOpen(false);
                     }}
-                    className="p-2.5 bg-purple-50/70 hover:bg-purple-50 rounded-xl cursor-pointer transition text-xs border border-purple-100/60"
+                    className="p-2.5 bg-[#fff1ed]/70 hover:bg-[#fff1ed] rounded-xl cursor-pointer transition text-xs border border-[#ffd5cb]/60"
                   >
-                    <p className="font-bold text-purple-900">Monthly Fees Collection</p>
-                    <p className="text-[10px] text-purple-700 mt-0.5">
+                    <p className="font-bold text-[#9a2814]">Monthly Fees Collection</p>
+                    <p className="text-[10px] text-[#c9341c] mt-0.5">
                       ₹ {stats.monthlyFees.toLocaleString('en-IN')} collected this month across batches.
                     </p>
                   </div>
@@ -1428,7 +1450,7 @@ export default function AdminDashboard() {
                       setActiveView('dashboard');
                       setNotificationsOpen(false);
                     }}
-                    className="text-[11px] font-semibold text-[#80229a] hover:underline"
+                    className="text-[11px] font-semibold text-[#fe4f29] hover:underline"
                   >
                     View All in Dashboard Overview
                   </button>
@@ -1442,105 +1464,101 @@ export default function AdminDashboard() {
       {/* ============================================================== */}
       {/* MAIN CONTAINER (SIDEBAR + CONTENT CANVAS) */}
       {/* ============================================================== */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden px-3 pb-3 pt-3 gap-3">
         {/* ============================================================ */}
         {/* LEFT SIDEBAR */}
         {/* ============================================================ */}
         <aside
           className={`${
-            sidebarOpen ? 'w-64 md:w-72' : 'hidden'
-          } p-3 flex flex-col gap-3 h-full overflow-y-auto shrink-0 scrollbar-thin transition-all duration-200`}
+            sidebarOpen ? 'w-64 md:w-[292px]' : 'hidden'
+          } rounded-2xl border border-slate-200 bg-white p-3 flex flex-col gap-3 h-full overflow-y-auto shrink-0 scrollbar-thin transition-all duration-200 shadow-[0_12px_32px_rgba(15,23,42,0.06)]`}
         >
-          {/* Super Admin Profile Card */}
-          <div className="bg-white rounded-2xl p-4 shadow-md text-center flex flex-col items-center">
-            {/* Operator Avatar */}
+          <div className="rounded-2xl p-4 text-center flex flex-col items-center bg-[#fff7f4] border border-[#ffd5cb]">
             <div className="relative mb-2">
-              <div className="h-16 w-16 rounded-full bg-slate-100 border-2 border-purple-200 flex items-center justify-center overflow-hidden">
-                <svg viewBox="0 0 80 80" className="h-14 w-14">
-                  <circle cx="40" cy="35" r="16" fill="#fde68a" />
-                  <path d="M28 26C30 20 50 20 52 26" fill="#334155" />
-                  {/* Headset */}
-                  <path
-                    d="M24 35C24 20 32 12 40 12C48 12 56 20 56 35"
-                    stroke="#0284c7"
-                    strokeWidth="4"
-                    fill="none"
-                  />
-                  <rect x="20" y="30" width="6" height="12" rx="3" fill="#0284c7" />
-                  <rect x="54" y="30" width="6" height="12" rx="3" fill="#0284c7" />
-                  <path d="M54 38C54 46 48 50 42 50" stroke="#0284c7" strokeWidth="2.5" fill="none" />
-                  <circle cx="41" cy="50" r="3" fill="#0284c7" />
-                  {/* Tie / Suit */}
-                  <path d="M24 65C24 50 30 46 40 46C50 46 56 50 56 65" fill="#047857" />
-                  <path d="M37 46L40 56L43 46" fill="#FFFFFF" />
-                  <polygon points="40,50 42,54 40,65 38,54" fill="#E11D48" />
-                </svg>
+              <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-[#fe4f29] to-[#c9341c] text-white flex items-center justify-center text-lg font-bold shadow-lg shadow-[#fe4f29]/25">
+                {adminUser.name?.slice(0, 1)?.toUpperCase() || 'A'}
               </div>
             </div>
 
-            <h3 className="font-bold text-slate-800 text-sm">{adminUser.name}</h3>
-            <p className="text-[11px] text-slate-500 mb-3 capitalize">{adminUser.role}</p>
+            <h3 className="font-bold text-slate-900 text-sm">{adminUser.name}</h3>
+            <p className="text-[11px] text-slate-600 capitalize font-medium">{adminUser.role}</p>
+            {adminUser.institutionName ? (
+              <p className="text-[10px] text-[#c9341c] font-semibold mb-3 truncate max-w-full">
+                {adminUser.institutionName}
+              </p>
+            ) : (
+              <div className="mb-3" />
+            )}
 
             <button
               onClick={() => setClockedIn(!clockedIn)}
-              className={`px-5 py-1.5 rounded-full text-xs font-semibold shadow transition-all transform active:scale-95 ${
+              className={`px-5 py-1.5 rounded-full text-xs font-semibold transition-all transform active:scale-95 ${
                 clockedIn
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                  : 'bg-[#80229a] hover:bg-[#68167f] text-white'
+                  : 'bg-[#fe4f29] hover:bg-[#e03e22] text-white shadow-md shadow-[#fe4f29]/25'
               }`}
             >
               {clockedIn ? 'Clocked In ✓' : 'Clock In / Out'}
             </button>
           </div>
 
-          {/* Search Menu Input */}
-          <div className="bg-white rounded-xl px-3 py-2 flex items-center justify-between shadow-sm border border-slate-100">
+          <div className="rounded-xl px-3 py-2.5 flex items-center justify-between bg-slate-50 border border-slate-200">
             <input
               type="text"
               placeholder="Search Menu"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-xs text-slate-700 placeholder-slate-400 bg-transparent focus:outline-none"
+              className="w-full text-xs text-slate-800 placeholder-slate-500 bg-transparent focus:outline-none font-medium"
             />
-            <Search className="h-4 w-4 text-purple-400 shrink-0" />
+            <Search className="h-4 w-4 text-[#fe4f29] shrink-0" />
           </div>
 
-          {/* Menu Items List */}
-          <nav className="flex flex-col gap-1.5">
-            {/* Dedicated Top Dashboard Navigation Button */}
+          <nav className="flex flex-col gap-1">
+            <p className="px-2 pt-1 pb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-700">
+              {isSuperAdminUser(adminUser) ? 'Platform Menu' : 'Campus Menu'}
+            </p>
+            {!isChildScopedUser(adminUser) && (
             <button
               type="button"
               onClick={() => {
-                setActiveView('dashboard');
-                setOpenMenu(null);
+                setActiveView(isSuperAdminUser(adminUser) ? 'set-institutions' : 'dashboard');
+                setOpenMenu(isSuperAdminUser(adminUser) ? 'Schools & Colleges' : null);
               }}
-              className={`w-full rounded-2xl px-3 py-2 flex items-center justify-between shadow-sm cursor-pointer group transition duration-150 ${
-                activeView === 'dashboard'
-                  ? 'bg-[#80229a] text-white shadow-md'
-                  : 'bg-white hover:bg-purple-50/80 text-slate-700 border border-slate-100/80'
+              className={`w-full rounded-xl px-3 py-2.5 flex items-center justify-between cursor-pointer group transition duration-150 ${
+                activeView === 'dashboard' ||
+                (isSuperAdminUser(adminUser) && activeView === 'set-institutions')
+                  ? 'bg-[#fe4f29] text-white shadow-md shadow-[#fe4f29]/20'
+                  : 'text-slate-900 hover:bg-[#fff1ed]'
               }`}
             >
               <div className="flex items-center gap-3">
                 <div
-                  className={`h-7 w-7 rounded-full flex items-center justify-center shrink-0 shadow-sm transition ${
-                    activeView === 'dashboard'
-                      ? 'bg-[#f43f5e] text-white'
-                      : 'bg-[#80229a] text-white group-hover:bg-[#68167f]'
+                  className={`h-7 w-7 rounded-lg flex items-center justify-center shrink-0 transition ${
+                    activeView === 'dashboard' ||
+                    (isSuperAdminUser(adminUser) && activeView === 'set-institutions')
+                      ? 'bg-white/20 text-white'
+                      : 'bg-[#fff1ed] text-[#fe4f29]'
                   }`}
                 >
-                  <LayoutDashboard className="h-3.5 w-3.5" />
+                  {isSuperAdminUser(adminUser) ? (
+                    <Building2 className="h-3.5 w-3.5" />
+                  ) : (
+                    <LayoutDashboard className="h-3.5 w-3.5" />
+                  )}
                 </div>
                 <span
-                  className={`text-xs font-semibold transition ${
-                    activeView === 'dashboard'
+                  className={`text-sm font-semibold ${
+                    activeView === 'dashboard' ||
+                    (isSuperAdminUser(adminUser) && activeView === 'set-institutions')
                       ? 'text-white font-bold'
-                      : 'text-slate-700 group-hover:text-[#80229a]'
+                      : 'text-slate-900'
                   }`}
                 >
-                  Dashboard
+                  {isSuperAdminUser(adminUser) ? 'Schools & Colleges' : 'Dashboard'}
                 </span>
               </div>
             </button>
+            )}
 
             {filteredMenu.map((item, idx) => {
               const Icon = item.icon;
@@ -1549,7 +1567,6 @@ export default function AdminDashboard() {
 
               return (
                 <div key={idx}>
-                  {/* Parent Menu Item */}
                   <button
                     onClick={() => {
                       if (isOpen) {
@@ -1561,53 +1578,49 @@ export default function AdminDashboard() {
                         }
                       }
                     }}
-                    className={`w-full rounded-2xl px-3 py-2 flex items-center justify-between shadow-sm cursor-pointer group transition duration-150 ${
+                    className={`w-full rounded-xl px-3 py-2.5 flex items-center justify-between cursor-pointer group transition duration-150 ${
                       isOpen
-                        ? 'bg-[#80229a] text-white shadow-md'
-                        : 'bg-white hover:bg-purple-50/80 text-slate-700 border border-slate-100/80'
+                        ? 'bg-[#fe4f29] text-white shadow-md shadow-[#fe4f29]/20'
+                        : 'text-slate-900 hover:bg-[#fff1ed]'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`h-7 w-7 rounded-full flex items-center justify-center shrink-0 shadow-sm transition ${isOpen ? 'bg-[#f43f5e] text-white' : 'bg-[#80229a] text-white group-hover:bg-[#68167f]'
-                          }`}
+                        className={`h-7 w-7 rounded-lg flex items-center justify-center shrink-0 transition ${
+                          isOpen ? 'bg-white/20 text-white' : 'bg-[#fff1ed] text-[#fe4f29]'
+                        }`}
                       >
                         <Icon className="h-3.5 w-3.5" />
                       </div>
-                      <span
-                        className={`text-xs font-semibold transition ${isOpen ? 'text-white font-bold' : 'text-slate-700 group-hover:text-[#80229a]'
-                          }`}
-                      >
+                      <span className={`text-sm font-semibold truncate ${isOpen ? 'text-white font-bold' : 'text-slate-900'}`}>
                         {item.name}
                       </span>
                     </div>
                     {hasChildren ? (
                       <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180 text-white' : 'text-slate-400 group-hover:text-[#80229a]'
-                          }`}
+                        className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-white' : 'text-slate-600'
+                        }`}
                       />
                     ) : (
-                      <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#80229a] group-hover:translate-x-0.5 transition" />
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-600 group-hover:translate-x-0.5 transition" />
                     )}
                   </button>
 
-                  {/* Dropdown Sub-items */}
                   {hasChildren && isOpen && (
-                    <div className="bg-white rounded-2xl p-1.5 mt-1 border border-purple-100 shadow-sm flex flex-col gap-0.5 transition-all">
+                    <div className="mt-1 ml-1 rounded-xl border border-slate-200 bg-slate-50 p-1.5 flex flex-col gap-0.5">
                       {item.children.map((child) => {
                         const isChildActive = activeView === child.id;
-
                         return (
                           <button
                             key={child.id}
                             onClick={() => setActiveView(child.id)}
-                            className={`w-full flex items-start gap-2 px-3 py-2 rounded-xl text-xs transition text-left cursor-pointer ${
+                            className={`w-full flex items-start gap-2 px-3 py-2 rounded-lg text-xs transition text-left cursor-pointer ${
                               isChildActive
-                                ? 'bg-[#ede9fe] text-[#80229a] font-bold shadow-xs'
-                                : 'text-slate-600 hover:text-[#80229a] hover:bg-purple-50/70 font-medium'
+                                ? 'bg-white text-[#c9341c] font-bold border border-[#ffd5cb] shadow-sm'
+                                : 'text-slate-800 hover:text-slate-950 hover:bg-white font-semibold'
                             }`}
                           >
-                            <span className="text-[#80229a] font-bold text-xs leading-none mt-0.5">›</span>
                             <span className="leading-snug">{child.label}</span>
                           </button>
                         );
@@ -1623,7 +1636,7 @@ export default function AdminDashboard() {
         {/* ============================================================ */}
         {/* MAIN DASHBOARD CANVAS */}
         {/* ============================================================ */}
-        <main className="flex-1 bg-[#f8f9fe] rounded-tl-[32px] p-5 md:p-6 overflow-y-auto space-y-5 shadow-inner">
+        <main className="flex-1 bg-white rounded-2xl border border-slate-200 p-5 md:p-6 overflow-y-auto space-y-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           {activeView === 'admission-enquiry' ? (
             <AdmissionEnquiryView onNavigate={setActiveView} />
           ) : activeView === 'visitors-book' ? (
@@ -1774,27 +1787,49 @@ export default function AdminDashboard() {
             <Batch3ViewRenderer activeView={activeView} />
           ) : (BATCH4_VIEW_IDS as readonly string[]).includes(activeView) ? (
             <Batch4ViewRenderer activeView={activeView} />
+          ) : activeView === 'set-institutions' ? (
+            <AccessManagementView
+              initialTab="institutions"
+              onNavigate={setActiveView}
+              currentUser={adminUser}
+            />
+          ) : activeView === 'set-logins' ? (
+            <AccessManagementView
+              initialTab="logins"
+              onNavigate={setActiveView}
+              currentUser={adminUser}
+            />
           ) : activeView === 'set-roles' ? (
-            <RolesPermissionView onNavigate={setActiveView} />
+            <AccessManagementView
+              initialTab="types"
+              onNavigate={setActiveView}
+              currentUser={adminUser}
+            />
+          ) : activeView === 'set-users' ? (
+            <AccessManagementView
+              initialTab="users"
+              onNavigate={setActiveView}
+              currentUser={adminUser}
+            />
           ) : (BATCH5_VIEW_IDS as readonly string[]).includes(activeView) ? (
             <Batch5ViewRenderer activeView={activeView} />
           ) : activeView !== 'dashboard' ? (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center space-y-4">
-              <div className="h-14 w-14 rounded-2xl bg-purple-50 text-[#80229a] flex items-center justify-center text-2xl mx-auto shadow-sm">
+              <div className="h-14 w-14 rounded-2xl bg-[#fff1ed] text-[#fe4f29] flex items-center justify-center text-2xl mx-auto shadow-sm">
                 💼
               </div>
               <div>
                 <h2 className="text-lg font-bold text-slate-800 capitalize">
                   {activeView.replace('-', ' ')}
                 </h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   This module is in progress. You can explore the active Admission Enquiry module below.
                 </p>
               </div>
               <div className="flex items-center justify-center gap-3 pt-2">
                 <button
                   onClick={() => setActiveView('admission-enquiry')}
-                  className="px-4 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow transition"
+                  className="px-4 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow transition"
                 >
                   Open Admission Enquiry
                 </button>
@@ -1808,23 +1843,76 @@ export default function AdminDashboard() {
             </div>
           ) : (
             <>
-              {/* 1. Refresh Dashboard Bar */}
-              <div className="flex justify-end items-center">
+              {isSuperAdminUser(adminUser) ? (
+                <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#fe4f29]">
+                      Platform Overview
+                    </p>
+                    <h2 className="text-xl font-extrabold text-slate-900 tracking-tight mt-1">
+                      Super Admin Console
+                    </h2>
+                    <p className="text-sm text-slate-700 mt-1 font-medium max-w-2xl">
+                      Manage schools and colleges from the left menu. Each campus Admin then manages
+                      their own staff and students.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveView('set-institutions')}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#fe4f29] text-white text-xs font-bold"
+                    >
+                      <Building2 className="h-4 w-4" />
+                      Manage Schools & Colleges
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveView('set-users')}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#ffd5cb] bg-[#fff7f4] text-[#c9341c] text-xs font-bold"
+                    >
+                      <Users className="h-4 w-4" />
+                      Institution Admins
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveView('set-roles')}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-xs font-bold"
+                    >
+                      User Types & Permissions
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+
+              {!isSuperAdminUser(adminUser) && (
+              <>
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#fe4f29]">Overview</p>
+                  <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
+                    {adminUser.institutionName
+                      ? `${adminUser.institutionName} Dashboard`
+                      : 'Campus Dashboard'}
+                  </h2>
+                  <p className="text-sm text-slate-700 mt-0.5 font-medium">
+                    Manage staff, students, academics, and campus operations.
+                  </p>
+                </div>
                 <div className="flex flex-col items-end">
                   <button
                     onClick={handleRefresh}
-                    className="flex items-center gap-1.5 text-xs font-bold text-[#80229a] hover:text-[#631778] transition"
+                    className="flex items-center gap-1.5 text-xs font-bold text-[#fe4f29] hover:text-[#e03e22] transition"
                   >
                     <RotateCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
                     <span>Refresh Dashboard</span>
                   </button>
-                  <span className="text-[11px] text-slate-400 font-medium">
-                    Updated at {refreshMinutes} mins ago
+                  <span className="text-[11px] text-slate-600 font-medium">
+                    Updated {refreshMinutes} mins ago
                   </span>
                 </div>
               </div>
 
-              {/* Helper for clean currency display */}
               {(() => {
                 const formatLakhs = (val: number) => {
                   if (!val) return '₹ 0';
@@ -1834,254 +1922,204 @@ export default function AdminDashboard() {
                   return `₹ ${val.toLocaleString('en-IN')}`;
                 };
 
+                const MetricCard = ({
+                  title,
+                  value,
+                  illustration,
+                  onClick,
+                  badge,
+                  titleHint,
+                }: {
+                  title: string;
+                  value: React.ReactNode;
+                  illustration: React.ReactNode;
+                  onClick: () => void;
+                  badge?: string;
+                  titleHint?: string;
+                }) => (
+                  <button
+                    type="button"
+                    onClick={onClick}
+                    title={titleHint || title}
+                    className="metric-card relative w-full text-left p-4 min-h-[132px] flex items-center gap-3 active:scale-[0.99]"
+                  >
+                    {badge && (
+                      <span className="absolute top-3 right-3 rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 border border-emerald-200">
+                        {badge}
+                      </span>
+                    )}
+                    <div className="shrink-0 scale-90 origin-left">{illustration}</div>
+                    <div className="min-w-0 flex-1 pr-6">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-700">{title}</p>
+                      <div className="mt-1 text-2xl font-extrabold text-slate-900 tracking-tight">{value}</div>
+                    </div>
+                  </button>
+                );
+
                 return (
                   <>
-                    {/* 3. Metric Cards Grid (Row 1 - 5 Cards) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                      {/* Card 1: Today's Enquiry */}
-                      <div
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                      <MetricCard
+                        title="Today's Enquiry"
+                        value={stats.todayEnquiries}
+                        illustration={<HeadsetIllustration />}
                         onClick={() => {
                           setActiveView('admission-enquiry');
                           setOpenMenu('Front Office');
                         }}
-                        className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-between h-[180px] hover:shadow-md hover:border-purple-200 hover:-translate-y-0.5 transition cursor-pointer group active:scale-[0.98]"
-                        title="Click to open Admission Enquiry"
-                      >
-                        <HeadsetIllustration />
-                        <div className="bg-[#80229a] group-hover:bg-[#68167f] text-white text-[11px] font-semibold px-4 py-1 rounded-full shadow-sm mt-1 transition">
-                          Today&apos;s Enquiry
-                        </div>
-                        <div className="text-2xl font-bold text-slate-800">{stats.todayEnquiries}</div>
-                      </div>
-
-                      {/* Card 2: Today's Follow Up */}
-                      <div
+                      />
+                      <MetricCard
+                        title="Today's Follow Up"
+                        value={stats.todayFollowUps}
+                        illustration={<FollowUpIllustration />}
                         onClick={() => {
                           setActiveView('admission-enquiry');
                           setOpenMenu('Front Office');
                         }}
-                        className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-between h-[180px] hover:shadow-md hover:border-purple-200 hover:-translate-y-0.5 transition cursor-pointer group active:scale-[0.98]"
-                        title="Click to open Enquiry Follow Ups"
-                      >
-                        <FollowUpIllustration />
-                        <div className="bg-[#80229a] group-hover:bg-[#68167f] text-white text-[11px] font-semibold px-4 py-1 rounded-full shadow-sm mt-1 transition">
-                          Today&apos;s Follow Up
-                        </div>
-                        <div className="text-2xl font-bold text-slate-800">{stats.todayFollowUps}</div>
-                      </div>
-
-                      {/* Card 3: Student */}
-                      <div
+                      />
+                      <MetricCard
+                        title="Students"
+                        value={stats.totalStudents}
+                        illustration={<StudentIllustration />}
                         onClick={() => {
                           setActiveView('student-details');
                           setOpenMenu('Student Info');
                         }}
-                        className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-between h-[180px] hover:shadow-md hover:border-purple-200 hover:-translate-y-0.5 transition cursor-pointer group active:scale-[0.98]"
-                        title="Click to view Student Details"
-                      >
-                        <StudentIllustration />
-                        <div className="bg-[#80229a] group-hover:bg-[#68167f] text-white text-[11px] font-semibold px-5 py-1 rounded-full shadow-sm mt-1 transition">
-                          Student
-                        </div>
-                        <div className="text-2xl font-bold text-slate-800">{stats.totalStudents}</div>
-                      </div>
-
-                      {/* Card 4: Student Presence */}
-                      <div
+                      />
+                      <MetricCard
+                        title="Student Presence"
+                        value={stats.studentPresent}
+                        badge="Today"
+                        illustration={<PresenceIllustration />}
                         onClick={() => {
                           setActiveView('student-attendance');
                           setOpenMenu('Attendance');
                         }}
-                        className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-between h-[180px] relative hover:shadow-md hover:border-purple-200 hover:-translate-y-0.5 transition cursor-pointer group active:scale-[0.98]"
-                        title="Click to view Student Attendance"
-                      >
-                        {/* Green Today Badge */}
-                        <div className="absolute top-2.5 right-2.5 bg-[#00c853] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
-                          Today
-                        </div>
-                        <PresenceIllustration />
-                        <div className="bg-[#80229a] group-hover:bg-[#68167f] text-white text-[11px] font-semibold px-4 py-1 rounded-full shadow-sm mt-1 transition">
-                          Student Presence
-                        </div>
-                        <div className="text-2xl font-bold text-slate-800">{stats.studentPresent}</div>
-                      </div>
-
-                      {/* Card 5: Monthly Fees */}
-                      <div
+                      />
+                      <MetricCard
+                        title="Monthly Fees"
+                        value={stats.monthlyFees.toLocaleString('en-IN')}
+                        illustration={<FeesIllustration />}
                         onClick={() => {
                           setActiveView('collect-fee');
                           setOpenMenu('Fees Collection');
                         }}
-                        className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-between h-[180px] hover:shadow-md hover:border-purple-200 hover:-translate-y-0.5 transition cursor-pointer group active:scale-[0.98]"
-                        title="Click to view Fees Collection"
-                      >
-                        <FeesIllustration />
-                        <div className="bg-[#80229a] group-hover:bg-[#68167f] text-white text-[11px] font-semibold px-4 py-1 rounded-full shadow-sm mt-1 transition">
-                          Monthly Fees
-                        </div>
-                        <div className="text-2xl font-bold text-slate-800">
-                          {stats.monthlyFees.toLocaleString('en-IN')}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* 4. Metric Cards Grid (Row 2 - 3 Cards + Upcoming Birthday Widget) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                      {/* Card 6: Income / Expense */}
-                      <div
+                      />
+                      <MetricCard
+                        title="Income / Expense"
+                        badge="Monthly"
+                        value={
+                          <div className="flex flex-wrap items-center gap-1.5 text-sm">
+                            <span className="text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 font-bold">
+                              {formatLakhs(stats.totalIncome)}
+                            </span>
+                            <span className="text-slate-500 font-semibold">/</span>
+                            <span className="text-rose-800 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200 font-bold">
+                              {formatLakhs(stats.totalExpense)}
+                            </span>
+                          </div>
+                        }
+                        illustration={<IncomeExpenseIllustration />}
+                        titleHint={`Total Income: ₹ ${stats.totalIncome.toLocaleString('en-IN')} | Total Expense: ₹ ${stats.totalExpense.toLocaleString('en-IN')}`}
                         onClick={() => {
                           setActiveView('search-income');
                           setOpenMenu('Income');
                         }}
-                        className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-between h-[180px] relative hover:shadow-md hover:border-purple-200 hover:-translate-y-0.5 transition cursor-pointer group active:scale-[0.98]"
-                        title={`Total Income: ₹ ${stats.totalIncome.toLocaleString('en-IN')} | Total Expense: ₹ ${stats.totalExpense.toLocaleString('en-IN')}`}
-                      >
-                        <div className="absolute top-2.5 right-2.5 bg-[#00c853] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
-                          Monthly
-                        </div>
-                        <IncomeExpenseIllustration />
-                        <div className="bg-[#80229a] group-hover:bg-[#68167f] text-white text-[11px] font-semibold px-4 py-1 rounded-full shadow-sm mt-1 transition">
-                          Income / Expense
-                        </div>
-                        <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-slate-800 tracking-tight">
-                          <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100/80">
-                            {formatLakhs(stats.totalIncome)}
-                          </span>
-                          <span className="text-slate-300 font-normal">/</span>
-                          <span className="text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-100/80">
-                            {formatLakhs(stats.totalExpense)}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Card 7: Staff */}
-                      <div
+                      />
+                      <MetricCard
+                        title="Staff"
+                        value={stats.totalStaff}
+                        illustration={<StaffIllustration />}
                         onClick={() => {
                           setActiveView('hr-staff');
                           setOpenMenu('Human Resource');
                         }}
-                        className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-between h-[180px] hover:shadow-md hover:border-purple-200 hover:-translate-y-0.5 transition cursor-pointer group active:scale-[0.98]"
-                        title="Click to view Staff Directory"
-                      >
-                        <StaffIllustration />
-                        <div className="bg-[#80229a] group-hover:bg-[#68167f] text-white text-[11px] font-semibold px-6 py-1 rounded-full shadow-sm mt-1 transition">
-                          Staff
-                        </div>
-                        <div className="text-2xl font-bold text-slate-800">{stats.totalStaff}</div>
-                      </div>
-
-                      {/* Card 8: Staff Presence */}
-                      <div
+                      />
+                      <MetricCard
+                        title="Staff Presence"
+                        value={stats.staffPresent}
+                        badge="Today"
+                        illustration={<StaffPresenceIllustration />}
                         onClick={() => {
                           setActiveView('hr-attendance');
                           setOpenMenu('Human Resource');
                         }}
-                        className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-between h-[180px] relative hover:shadow-md hover:border-purple-200 hover:-translate-y-0.5 transition cursor-pointer group active:scale-[0.98]"
-                        title="Click to view Staff Attendance"
-                      >
-                        <div className="absolute top-2.5 right-2.5 bg-[#00c853] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
-                          Today
+                      />
+                    </div>
+
+                    <div className="metric-card p-4 md:p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div>
+                          <h4 className="font-extrabold text-slate-900 text-sm tracking-tight">Upcoming Birthdays</h4>
+                          <p className="text-xs text-slate-700 mt-0.5 font-medium">Next 7 days · notifications active</p>
                         </div>
-                        <StaffPresenceIllustration />
-                        <div className="bg-[#80229a] group-hover:bg-[#68167f] text-white text-[11px] font-semibold px-4 py-1 rounded-full shadow-sm mt-1 transition">
-                          Staff Presence
+                        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+                          <button
+                            onClick={() => setBirthdayTab('student')}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                              birthdayTab === 'student'
+                                ? 'bg-white text-[#c9341c] shadow-sm border border-[#ffd5cb]'
+                                : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            Student
+                          </button>
+                          <button
+                            onClick={() => setBirthdayTab('staff')}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                              birthdayTab === 'staff'
+                                ? 'bg-white text-[#c9341c] shadow-sm border border-[#ffd5cb]'
+                                : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            Staff
+                          </button>
                         </div>
-                        <div className="text-2xl font-bold text-slate-800">{stats.staffPresent}</div>
                       </div>
 
-                      {/* Card 9: Upcoming Birthday Card (Spans 2 columns) */}
-                      <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 lg:col-span-2 flex flex-col justify-between h-[180px] relative hover:shadow-md transition overflow-hidden">
-                        {/* Yellow Upcoming Pill Badge */}
-                        <div className="absolute top-2.5 right-2.5 bg-[#fbc02d] text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm">
-                          Upcoming
-                        </div>
-
-                        {/* Title & Tabs */}
-                        <div>
-                          <div className="flex items-center gap-1.5 mb-1.5">
-                            <span className="text-base">🎂</span>
-                            <h4 className="font-bold text-slate-800 text-xs tracking-tight">Upcoming Birthday</h4>
-                          </div>
-
-                          <div className="flex border-b border-slate-100 pb-1 mb-2 text-xs font-semibold gap-5">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        {(birthdayTab === 'student'
+                          ? stats.studentBirthdays || studentBirthdays
+                          : stats.staffBirthdays || staffBirthdays
+                        )
+                          .slice(0, 3)
+                          .map((item, idx) => (
                             <button
-                              onClick={() => setBirthdayTab('student')}
-                              className={`transition pb-0.5 relative cursor-pointer ${
-                                birthdayTab === 'student'
-                                  ? 'text-[#80229a] border-b-2 border-[#80229a]'
-                                  : 'text-slate-400 hover:text-slate-600'
-                              }`}
+                              key={idx}
+                              type="button"
+                              onClick={() => {
+                                if (birthdayTab === 'student') {
+                                  setActiveView('student-details');
+                                  setOpenMenu('Student Info');
+                                } else {
+                                  setActiveView('hr-staff');
+                                  setOpenMenu('Human Resource');
+                                }
+                              }}
+                              className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#fff7f4] hover:border-[#ffd5cb] px-3 py-2.5 text-left transition cursor-pointer"
                             >
-                              Student
+                              <div className={`h-9 w-9 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${item.avatarBg}`}>
+                                {item.initials}
+                              </div>
+                              <div className="min-w-0">
+                                <p className="text-xs font-bold text-slate-900 truncate">{item.name}</p>
+                                <p className="text-[11px] font-semibold text-slate-700">{item.date} · Birthday</p>
+                              </div>
                             </button>
-                            <button
-                              onClick={() => setBirthdayTab('staff')}
-                              className={`transition pb-0.5 relative cursor-pointer ${
-                                birthdayTab === 'staff'
-                                  ? 'text-[#80229a] border-b-2 border-[#80229a]'
-                                  : 'text-slate-400 hover:text-slate-600'
-                              }`}
-                            >
-                              Staff
-                            </button>
-                          </div>
-
-                          {/* Birthday List - Cleanly capped to top 3 for uniform height */}
-                          <div className="space-y-1">
-                            {(birthdayTab === 'student'
-                              ? stats.studentBirthdays || studentBirthdays
-                              : stats.staffBirthdays || staffBirthdays
-                            )
-                              .slice(0, 3)
-                              .map((item, idx) => (
-                                <div
-                                  key={idx}
-                                  onClick={() => {
-                                    if (birthdayTab === 'student') {
-                                      setActiveView('student-details');
-                                      setOpenMenu('Student Info');
-                                    } else {
-                                      setActiveView('hr-staff');
-                                      setOpenMenu('Human Resource');
-                                    }
-                                  }}
-                                  className="flex items-center justify-between py-0.5 border-b border-slate-50 last:border-0 hover:bg-purple-50/50 px-1 rounded transition cursor-pointer"
-                                  title={birthdayTab === 'student' ? 'View Student Profile' : 'View Staff Profile'}
-                                >
-                                  <div className="flex items-center gap-2">
-                                    <div
-                                      className={`h-5 w-5 rounded-full flex items-center justify-center text-[9px] font-bold shrink-0 ${item.avatarBg}`}
-                                    >
-                                      {item.initials}
-                                    </div>
-                                    <div className="min-w-0">
-                                      <p className="text-[11px] font-bold text-[#80229a] tracking-tight truncate max-w-[130px] md:max-w-[170px]">
-                                        {item.name}
-                                      </p>
-                                      <p className="text-[9px] text-slate-400 leading-none">{item.date}</p>
-                                    </div>
-                                  </div>
-                                  <span className="text-[10px] text-slate-400 font-medium shrink-0">🎂 Birthday</span>
-                                </div>
-                              ))}
-                          </div>
-                        </div>
-
-                        {/* Footer notice */}
-                        <div className="pt-1 border-t border-slate-100 text-[9px] text-slate-400 text-right leading-none">
-                          Next 7 Days Notifications Active
-                        </div>
+                          ))}
                       </div>
                     </div>
                   </>
                 );
               })()}
+              </>
+              )}
             </>
           )}
 
           {/* ERP System Footer */}
-          <footer className="pt-6 pb-2 text-center text-xs text-slate-400 font-medium select-none">
-            Copyright © 2026 NLET. All rights reserved. Version (5.6)
+          <footer className="pt-6 pb-2 text-center text-xs text-slate-700 font-semibold select-none">
+            © 2026 Electro Institute · EINOPAS ERP · Powered by Electro AI Lab
           </footer>
         </main>
       </div>

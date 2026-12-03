@@ -73,13 +73,13 @@ export default function DisabledStudentsView({ onNavigate }: Props) {
           </div>
           <div>
             <h1 className="text-xl font-bold text-slate-800">Disabled Students List</h1>
-            <p className="text-xs text-slate-400">Inactive or suspended student enrolments</p>
+            <p className="text-xs text-slate-600">Inactive or suspended student enrolments</p>
           </div>
         </div>
 
         <button
           onClick={() => onNavigate?.('student-details')}
-          className="text-xs text-[#80229a] font-semibold hover:underline"
+          className="text-xs text-[#fe4f29] font-semibold hover:underline"
         >
           Back to Active Students
         </button>
@@ -112,20 +112,20 @@ export default function DisabledStudentsView({ onNavigate }: Props) {
             <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-400">
+                  <td colSpan={6} className="py-8 text-center text-slate-600">
                     Loading disabled student records...
                   </td>
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-400">
+                  <td colSpan={6} className="py-8 text-center text-slate-600">
                     No disabled students found.
                   </td>
                 </tr>
               ) : (
                 filtered.map((s) => (
                   <tr key={s._id} className="hover:bg-slate-50/80">
-                    <td className="py-3 px-4 font-mono font-bold text-[#80229a]">{s.admissionNo}</td>
+                    <td className="py-3 px-4 font-mono font-bold text-[#fe4f29]">{s.admissionNo}</td>
                     <td className="py-3 px-4 font-semibold text-slate-800">
                       {s.firstName} {s.lastName || ''}
                     </td>

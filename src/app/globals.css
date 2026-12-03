@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Electro AI Lab brand palette (electroailab.com) */
+  --brand: #fe4f29;
+  --brand-hover: #e03e22;
+  --brand-deep: #c9341c;
+  --brand-soft: #fff1ed;
+  --brand-muted: #ffd5cb;
+  --brand-ring: rgba(254, 79, 41, 0.28);
+
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+
+  --surface: #f4f6fb;
+  --surface-elevated: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.82);
+
+  --sidebar: #0f172a;
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-active: rgba(254, 79, 41, 0.16);
+
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --info: #2563eb;
+
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --radius-panel: 1.25rem;
+  --shadow-panel: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-soft: 0 4px 18px rgba(15, 23, 42, 0.05);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-muted: var(--brand-muted);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-surface: var(--surface);
+  --color-sidebar: var(--sidebar);
+  --font-sans: var(--font-plus-jakarta);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(1200px 600px at 8% -10%, rgba(254, 79, 41, 0.12), transparent 55%),
+    radial-gradient(900px 500px at 92% 0%, rgba(37, 99, 235, 0.1), transparent 50%),
+    radial-gradient(700px 420px at 70% 100%, rgba(254, 79, 41, 0.06), transparent 45%),
+    var(--surface);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta), "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Professional scrollbars */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.65);
+}
+
+/* Shared panel utility used across ERP views */
+.erp-panel {
+  background: var(--surface-elevated);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.erp-btn-primary {
+  background: var(--brand);
+  color: #fff;
+  transition: background 160ms ease, transform 120ms ease, box-shadow 160ms ease;
+  box-shadow: 0 8px 18px rgba(254, 79, 41, 0.22);
+}
+.erp-btn-primary:hover {
+  background: var(--brand-hover);
+}
+.erp-btn-primary:active {
+  transform: scale(0.98);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 320ms ease-out both;
+}
+
+/* Readable defaults for common muted utility misuse */
+.text-muted {
+  color: var(--ink-muted);
+}
+.text-secondary {
+  color: var(--ink-secondary);
+}
+
+/* Metric card used on dashboard */
+.metric-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.1rem;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.metric-card:hover {
+  border-color: #ffd5cb;
+  box-shadow: 0 14px 28px rgba(254, 79, 41, 0.1);
+  transform: translateY(-2px);
 }

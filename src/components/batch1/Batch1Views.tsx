@@ -92,7 +92,7 @@ function StatusBadge({ value }: { value?: string }) {
   if (['completed', 'live', 'evaluated', 'present', 'approved', 'active'].includes(lower)) {
     cls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
   } else if (['scheduled', 'submitted', 'in progress'].includes(lower)) {
-    cls = 'bg-purple-50 text-[#80229a] border-purple-200';
+    cls = 'bg-[#fff1ed] text-[#fe4f29] border-[#ffb8a8]';
   } else if (['cancelled', 'absent', 'rejected'].includes(lower)) {
     cls = 'bg-rose-50 text-rose-700 border-rose-200';
   }
@@ -224,7 +224,7 @@ function QuestionPaperGeneratorView() {
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-slate-800">Generate Question Paper</h1>
-          <p className="text-xs text-slate-500 mt-0.5">Question Paper / Generate Question Paper</p>
+          <p className="text-xs text-slate-600 mt-0.5">Question Paper / Generate Question Paper</p>
         </div>
         <button
           onClick={loadGenerated}
@@ -238,7 +238,7 @@ function QuestionPaperGeneratorView() {
         {/* Generator Form */}
         <div className="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 h-fit">
           <h2 className="text-sm font-bold text-slate-800 pb-3 mb-4 border-b border-slate-100 flex items-center gap-2">
-            <FileText className="h-4 w-4 text-[#80229a]" /> Paper Configuration
+            <FileText className="h-4 w-4 text-[#fe4f29]" /> Paper Configuration
           </h2>
           <form onSubmit={handleGenerate} className="space-y-3">
             <div>
@@ -251,7 +251,7 @@ function QuestionPaperGeneratorView() {
                 value={form.title}
                 onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
                 placeholder="e.g. Mid-Term Anatomy Exam"
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
               />
             </div>
 
@@ -390,7 +390,7 @@ function QuestionPaperGeneratorView() {
             <button
               type="submit"
               disabled={generating}
-              className="w-full py-2.5 rounded-lg bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition disabled:opacity-60"
+              className="w-full py-2.5 rounded-lg bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition disabled:opacity-60"
             >
               <Plus className="h-4 w-4" />
               {generating ? 'Generating...' : 'Generate Question Paper'}
@@ -403,13 +403,13 @@ function QuestionPaperGeneratorView() {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 className="text-sm font-bold text-slate-800">Generated Question Papers</h2>
             <div className="relative">
-              <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="h-3.5 w-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search papers..."
-                className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#80229a]/30"
+                className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30"
               />
             </div>
           </div>
@@ -430,37 +430,37 @@ function QuestionPaperGeneratorView() {
               <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
                 {loading ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-400">
+                    <td colSpan={7} className="py-8 text-center text-slate-600">
                       Loading...
                     </td>
                   </tr>
                 ) : filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-400">
+                    <td colSpan={7} className="py-8 text-center text-slate-600">
                       No generated question papers found
                     </td>
                   </tr>
                 ) : (
                   filtered.map((p, idx) => (
                     <tr key={p._id || idx} className="hover:bg-slate-50/80 transition">
-                      <td className="px-3 py-2.5 text-slate-400">{idx + 1}</td>
+                      <td className="px-3 py-2.5 text-slate-600">{idx + 1}</td>
                       <td className="px-3 py-2.5 font-semibold text-slate-800">{p.title || 'Untitled Paper'}</td>
                       <td className="px-3 py-2.5">
-                        {p.course || '-'} <span className="text-slate-400">({p.semester || '-'})</span>
+                        {p.course || '-'} <span className="text-slate-600">({p.semester || '-'})</span>
                       </td>
                       <td className="px-3 py-2.5">{p.subject || '-'}</td>
                       <td className="px-3 py-2.5">
                         {p.totalMarks ?? '-'} Marks · {p.durationMinutes ?? '-'}m
                       </td>
                       <td className="px-3 py-2.5">
-                        <span className="px-2 py-0.5 rounded-full bg-purple-50 text-[#80229a] font-semibold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#fff1ed] text-[#fe4f29] font-semibold">
                           {Array.isArray(p.questions) ? p.questions.length : p.questionCount ?? 0} Qs
                         </span>
                       </td>
                       <td className="px-3 py-2.5 text-right whitespace-nowrap space-x-1.5">
                         <button
                           onClick={() => setPreviewPaper(p)}
-                          className="px-2.5 py-1 rounded bg-purple-50 text-[#80229a] hover:bg-purple-100 font-semibold text-[11px] inline-flex items-center gap-1"
+                          className="px-2.5 py-1 rounded bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] font-semibold text-[11px] inline-flex items-center gap-1"
                         >
                           <Eye className="h-3.5 w-3.5" /> Preview
                         </button>
@@ -490,13 +490,13 @@ function QuestionPaperGeneratorView() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => window.print()}
-                  className="px-3 py-1.5 rounded-lg bg-[#80229a] text-white text-xs font-semibold flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold flex items-center gap-1.5"
                 >
                   <Printer className="h-3.5 w-3.5" /> Print Paper
                 </button>
                 <button
                   onClick={() => setPreviewPaper(null)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60"
+                  className="p-1.5 rounded-lg text-slate-600 hover:text-slate-600 hover:bg-slate-200/60"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -551,7 +551,7 @@ function QuestionPaperGeneratorView() {
                     </div>
                   ))
                 ) : (
-                  <p className="text-xs text-slate-500 text-center py-6">
+                  <p className="text-xs text-slate-600 text-center py-6">
                     No questions matched the selected criteria in the Question Bank.
                   </p>
                 )}
@@ -624,7 +624,7 @@ const downloadColumns: ColumnDef[] = [
           href={row.fileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[#80229a] hover:underline font-semibold"
+          className="inline-flex items-center gap-1 text-[#fe4f29] hover:underline font-semibold"
         >
           Open <ExternalLink className="h-3 w-3" />
         </a>
@@ -754,7 +754,7 @@ export function Batch1ViewRenderer({ activeView }: { activeView: string }) {
                     href={row.meetingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#80229a] font-semibold hover:underline"
+                    className="text-[#fe4f29] font-semibold hover:underline"
                   >
                     Join
                   </a>

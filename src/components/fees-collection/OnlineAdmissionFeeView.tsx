@@ -295,18 +295,18 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
       {/* Breadcrumb & Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 font-medium mb-1">
+          <div className="flex items-center gap-2 text-xs text-slate-600 font-medium mb-1">
             <span
               onClick={() => onNavigate?.('dashboard')}
-              className="hover:text-[#80229a] cursor-pointer"
+              className="hover:text-[#fe4f29] cursor-pointer"
             >
               Fees Collection
             </span>
             <span>/</span>
-            <span className="text-[#80229a] font-semibold">Online Admission Fee</span>
+            <span className="text-[#fe4f29] font-semibold">Online Admission Fee</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-purple-100 flex items-center justify-center text-[#80229a]">
+            <div className="h-9 w-9 rounded-xl bg-[#fff1ed] flex items-center justify-center text-[#fe4f29]">
               <CreditCard className="w-5 h-5" />
             </div>
             <h1 className="text-xl font-bold text-slate-800">Online Admission Fee</h1>
@@ -316,7 +316,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-xl text-sm font-semibold shadow-sm transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-xl text-sm font-semibold shadow-sm transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Record Online Payment</span>
@@ -328,7 +328,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">
+            <p className="text-xs text-slate-600 font-medium uppercase tracking-wider">
               Total Online Collection
             </p>
             <p className="text-2xl font-bold text-slate-800 mt-1">
@@ -338,20 +338,20 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
               <Check className="w-3.5 h-3.5" /> Successfully Verified
             </p>
           </div>
-          <div className="h-12 w-12 rounded-xl bg-purple-50 text-[#80229a] flex items-center justify-center">
+          <div className="h-12 w-12 rounded-xl bg-[#fff1ed] text-[#fe4f29] flex items-center justify-center">
             <CreditCard className="w-6 h-6" />
           </div>
         </div>
 
         <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">
+            <p className="text-xs text-slate-600 font-medium uppercase tracking-wider">
               Total Transactions
             </p>
             <p className="text-2xl font-bold text-slate-800 mt-1">
               {stats.totalTransactions}
             </p>
-            <p className="text-xs text-slate-500 font-medium mt-1">
+            <p className="text-xs text-slate-600 font-medium mt-1">
               {stats.successCount} Successful Admissions
             </p>
           </div>
@@ -362,7 +362,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
 
         <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">
+            <p className="text-xs text-slate-600 font-medium uppercase tracking-wider">
               Pending Approvals
             </p>
             <p className="text-2xl font-bold text-amber-600 mt-1">
@@ -377,7 +377,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
 
         <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">
+            <p className="text-xs text-slate-600 font-medium uppercase tracking-wider">
               Failed / Incomplete
             </p>
             <p className="text-2xl font-bold text-rose-600 mt-1">
@@ -394,7 +394,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
       {/* Select Criteria / Filter Section */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
         <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
-          <Search className="w-4 h-4 text-purple-600" />
+          <Search className="w-4 h-4 text-[#e03e22]" />
           <h2 className="text-sm font-bold text-slate-800">Select Criteria</h2>
         </div>
 
@@ -406,7 +406,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
             <select
               value={selectedCourse}
               onChange={(e) => setSelectedCourse(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-white"
+              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-white"
             >
               {COURSES.map((c) => (
                 <option key={c} value={c}>
@@ -423,7 +423,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
             <select
               value={selectedSemester}
               onChange={(e) => setSelectedSemester(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-white"
+              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-white"
             >
               {SEMESTERS.map((s) => (
                 <option key={s} value={s}>
@@ -440,7 +440,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] bg-white"
+              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] bg-white"
             >
               {STATUS_OPTIONS.map((st) => (
                 <option key={st} value={st}>
@@ -453,7 +453,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
           <div className="flex gap-2">
             <button
               type="submit"
-              className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-xl text-xs font-bold transition-all shadow-sm"
+              className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-xl text-xs font-bold transition-all shadow-sm"
             >
               <Search className="w-3.5 h-3.5" />
               <span>Search</span>
@@ -483,7 +483,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
             <span className="text-sm font-bold text-slate-800">
               Online Admission Fee Records
             </span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-purple-50 text-[#80229a] font-semibold">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-[#fff1ed] text-[#fe4f29] font-semibold">
               {items.length} records
             </span>
           </div>
@@ -496,36 +496,36 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                 placeholder="Search student, txn, phone..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a] w-56"
+                className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29] w-56"
               />
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+              <Search className="w-3.5 h-3.5 text-slate-600 absolute left-2.5 top-2.5" />
             </div>
 
             {/* Export buttons */}
             <button
               onClick={handleCopy}
-              className="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-all"
+              className="p-1.5 text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-all"
               title="Copy table data"
             >
               {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
             </button>
             <button
               onClick={handleExportCSV}
-              className="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-all"
+              className="p-1.5 text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-all"
               title="Export as CSV"
             >
               <Download className="w-4 h-4" />
             </button>
             <button
               onClick={handlePrint}
-              className="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-all"
+              className="p-1.5 text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-all"
               title="Print"
             >
               <Printer className="w-4 h-4" />
             </button>
             <button
               onClick={fetchData}
-              className="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-all"
+              className="p-1.5 text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-all"
               title="Refresh"
             >
               <RefreshCw className="w-4 h-4" />
@@ -551,16 +551,16 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
             <tbody className="divide-y divide-slate-100 text-xs">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-slate-400">
+                  <td colSpan={8} className="py-8 text-center text-slate-600">
                     <div className="flex items-center justify-center gap-2">
-                      <RefreshCw className="w-4 h-4 animate-spin text-[#80229a]" />
+                      <RefreshCw className="w-4 h-4 animate-spin text-[#fe4f29]" />
                       <span>Loading online admission records...</span>
                     </div>
                   </td>
                 </tr>
               ) : items.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-slate-400">
+                  <td colSpan={8} className="py-8 text-center text-slate-600">
                     No online admission fee records found matching criteria.
                   </td>
                 </tr>
@@ -570,23 +570,23 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                     <td className="py-3 px-4 font-mono">
                       <span className="font-bold text-slate-800">{row.applicationNo}</span>
                       {row.admissionNo && (
-                        <div className="text-[10px] text-slate-400">{row.admissionNo}</div>
+                        <div className="text-[10px] text-slate-600">{row.admissionNo}</div>
                       )}
                     </td>
                     <td className="py-3 px-4">
                       <div className="font-semibold text-slate-800">{row.studentName}</div>
                       {row.fatherName && (
-                        <div className="text-[11px] text-slate-400">S/O {row.fatherName}</div>
+                        <div className="text-[11px] text-slate-600">S/O {row.fatherName}</div>
                       )}
-                      <div className="text-[10px] text-slate-400">{row.phone}</div>
+                      <div className="text-[10px] text-slate-600">{row.phone}</div>
                     </td>
                     <td className="py-3 px-4">
                       <div className="font-medium text-slate-700">{row.course}</div>
-                      <div className="text-[11px] text-purple-600">{row.semester}</div>
+                      <div className="text-[11px] text-[#e03e22]">{row.semester}</div>
                     </td>
                     <td className="py-3 px-4">
                       <div className="font-mono text-slate-800 font-medium">{row.transactionId}</div>
-                      <div className="text-[10px] text-slate-400">{row.gateway}</div>
+                      <div className="text-[10px] text-slate-600">{row.gateway}</div>
                     </td>
                     <td className="py-3 px-4 text-right font-bold text-emerald-700">
                       ₹{row.amount.toLocaleString()}
@@ -601,7 +601,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                       <div className="flex items-center justify-center gap-1.5">
                         <button
                           onClick={() => setReceiptModalItem(row)}
-                          className="p-1.5 text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
+                          className="p-1.5 text-[#e03e22] hover:bg-[#fff1ed] rounded-lg transition-colors"
                           title="View & Print Receipt"
                         >
                           <Eye className="w-4 h-4" />
@@ -625,7 +625,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
         </div>
 
         {/* Footer info */}
-        <div className="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+        <div className="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
           <span>Showing {items.length} online transactions</span>
           <span>Copyright © 2026 NLET. All rights reserved. Version (5.6)</span>
         </div>
@@ -636,16 +636,16 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 animate-in fade-in zoom-in-95 duration-150">
             {/* Modal header */}
-            <div className="p-4 bg-purple-50 border-b border-purple-100 flex items-center justify-between">
+            <div className="p-4 bg-[#fff1ed] border-b border-[#ffd5cb] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-[#80229a]" />
+                <GraduationCap className="w-5 h-5 text-[#fe4f29]" />
                 <h3 className="font-bold text-slate-800 text-sm">
                   Online Admission Fee Receipt
                 </h3>
               </div>
               <button
                 onClick={() => setReceiptModalItem(null)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                className="text-slate-600 hover:text-slate-600 p-1 rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -654,10 +654,10 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
             {/* Printable Receipt Content */}
             <div className="p-6 space-y-4 printable-receipt">
               <div className="text-center pb-4 border-b border-slate-100">
-                <h2 className="text-base font-extrabold text-[#80229a] uppercase tracking-wide">
+                <h2 className="text-base font-extrabold text-[#fe4f29] uppercase tracking-wide">
                   Electro Institute of Nursing and Paramedical Sciences
                 </h2>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[11px] text-slate-600 mt-0.5">
                   Affiliated with State Paramedical Faculty & Nursing Council
                 </p>
                 <span className="inline-block mt-2 px-3 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-[10px] font-bold">
@@ -667,43 +667,43 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
 
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Application No</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Application No</span>
                   <span className="font-bold text-slate-800">{receiptModalItem.applicationNo}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Admission No</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Admission No</span>
                   <span className="font-bold text-slate-800">{receiptModalItem.admissionNo || 'Pending'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Candidate Name</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Candidate Name</span>
                   <span className="font-bold text-slate-800">{receiptModalItem.studentName}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Father's Name</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Father's Name</span>
                   <span className="font-medium text-slate-700">{receiptModalItem.fatherName || 'N/A'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Course Enrolled</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Course Enrolled</span>
                   <span className="font-semibold text-slate-800">{receiptModalItem.course}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Semester</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Semester</span>
                   <span className="font-medium text-slate-700">{receiptModalItem.semester}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Transaction ID</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Transaction ID</span>
                   <span className="font-mono font-bold text-slate-800">{receiptModalItem.transactionId}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Payment Mode</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Payment Mode</span>
                   <span className="font-medium text-slate-700">{receiptModalItem.gateway}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Payment Date</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Payment Date</span>
                   <span className="font-medium text-slate-700">{receiptModalItem.paymentDate}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Status</span>
+                  <span className="text-slate-600 block text-[10px] uppercase">Status</span>
                   <span>{renderStatusBadge(receiptModalItem.status)}</span>
                 </div>
               </div>
@@ -711,18 +711,18 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
               {/* Amount Box */}
               <div className="bg-slate-50 rounded-xl p-3 flex items-center justify-between border border-slate-200">
                 <span className="text-xs font-semibold text-slate-600">Total Admission Fee Paid</span>
-                <span className="text-lg font-bold text-[#80229a]">
+                <span className="text-lg font-bold text-[#fe4f29]">
                   ₹{receiptModalItem.amount.toLocaleString()}
                 </span>
               </div>
 
               {receiptModalItem.remarks && (
-                <p className="text-[11px] text-slate-400 italic">
+                <p className="text-[11px] text-slate-600 italic">
                   Note: {receiptModalItem.remarks}
                 </p>
               )}
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-600">
                 <span>Computer Generated Official Receipt</span>
                 <span>Authorized Signatory</span>
               </div>
@@ -738,7 +738,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
               </button>
               <button
                 onClick={() => window.print()}
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-xl shadow-sm transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-xl shadow-sm transition-colors"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print Receipt</span>
@@ -752,16 +752,16 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-100 animate-in fade-in zoom-in-95 duration-150">
-            <div className="p-4 bg-purple-50 border-b border-purple-100 flex items-center justify-between">
+            <div className="p-4 bg-[#fff1ed] border-b border-[#ffd5cb] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CreditCard className="w-5 h-5 text-[#80229a]" />
+                <CreditCard className="w-5 h-5 text-[#fe4f29]" />
                 <h3 className="font-bold text-slate-800 text-sm">
                   Record Online Admission Payment
                 </h3>
               </div>
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                className="text-slate-600 hover:text-slate-600 p-1 rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -779,7 +779,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                     placeholder="e.g. APP2026-007"
                     value={formData.applicationNo}
                     onChange={(e) => setFormData({ ...formData, applicationNo: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -792,7 +792,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                     placeholder="e.g. ADM-2026-107"
                     value={formData.admissionNo}
                     onChange={(e) => setFormData({ ...formData, admissionNo: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -806,7 +806,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                     placeholder="Candidate full name"
                     value={formData.studentName}
                     onChange={(e) => setFormData({ ...formData, studentName: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -819,7 +819,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                     placeholder="Father's name"
                     value={formData.fatherName}
                     onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -830,7 +830,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                   <select
                     value={formData.course}
                     onChange={(e) => setFormData({ ...formData, course: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   >
                     {COURSES.filter((c) => c !== 'All Courses').map((c) => (
                       <option key={c} value={c}>
@@ -847,7 +847,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                   <select
                     value={formData.semester}
                     onChange={(e) => setFormData({ ...formData, semester: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   >
                     {SEMESTERS.filter((s) => s !== 'All Semesters').map((s) => (
                       <option key={s} value={s}>
@@ -867,7 +867,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                     placeholder="10-digit mobile number"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -881,7 +881,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                     placeholder="e.g. TXN_UPI_998124"
                     value={formData.transactionId}
                     onChange={(e) => setFormData({ ...formData, transactionId: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -892,7 +892,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                   <select
                     value={formData.gateway}
                     onChange={(e) => setFormData({ ...formData, gateway: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   >
                     <option value="Razorpay / UPI">Razorpay / UPI</option>
                     <option value="Paytm UPI">Paytm UPI</option>
@@ -914,7 +914,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                     min="1"
                     value={formData.amount}
                     onChange={(e) => setFormData({ ...formData, amount: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -927,7 +927,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                     required
                     value={formData.paymentDate}
                     onChange={(e) => setFormData({ ...formData, paymentDate: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -938,7 +938,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                   >
                     <option value="Success">Success</option>
                     <option value="Pending">Pending</option>
@@ -956,7 +956,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                   placeholder="Optional notes"
                   value={formData.remarks}
                   onChange={(e) => setFormData({ ...formData, remarks: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-[#80229a]"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ffd5cb] focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -971,7 +971,7 @@ export default function OnlineAdmissionFeeView({ onNavigate }: Props) {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 text-xs font-bold bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-xl shadow-sm transition-colors disabled:opacity-50"
+                  className="px-5 py-2 text-xs font-bold bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-xl shadow-sm transition-colors disabled:opacity-50"
                 >
                   {saving ? 'Saving...' : 'Save Record'}
                 </button>

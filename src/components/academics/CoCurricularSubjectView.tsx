@@ -205,7 +205,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
             <button
               type="button"
               onClick={() => onNavigate?.('subjects')}
-              className="inline-flex items-center gap-1.5 text-[#80229a] hover:underline font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[#fe4f29] hover:underline font-medium cursor-pointer"
             >
               <GraduationCap className="w-4 h-4" />
               Academics
@@ -238,7 +238,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter name"
-                  className="w-full h-9 px-3 border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                  className="w-full h-9 px-3 border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -249,7 +249,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
                   placeholder="Enter code"
-                  className="w-full h-9 px-3 border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                  className="w-full h-9 px-3 border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -261,7 +261,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                   required
                   value={course}
                   onChange={(e) => setCourse(e.target.value)}
-                  className="w-full h-9 px-3 bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                  className="w-full h-9 px-3 bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                 >
                   <option value="">Select Course</option>
                   {COURSES.map((c) => (
@@ -277,7 +277,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                 <select
                   value={type}
                   onChange={(e) => setType(e.target.value)}
-                  className="w-full h-9 px-3 bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                  className="w-full h-9 px-3 bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                 >
                   {CO_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -291,7 +291,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 rounded-md bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-semibold shadow-xs transition disabled:opacity-60 cursor-pointer"
+                  className="px-4 py-2 rounded-md bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold shadow-xs transition disabled:opacity-60 cursor-pointer"
                 >
                   {saving ? 'Saving...' : 'Save'}
                 </button>
@@ -308,7 +308,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
 
             <div className="p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-1 bg-[#80229a] rounded-md p-1 relative">
+                <div className="flex flex-wrap items-center gap-1 bg-[#fe4f29] rounded-md p-1 relative">
                   <button
                     type="button"
                     onClick={handleCopy}
@@ -354,7 +354,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                       {Object.entries(visibleCols).map(([k, v]) => (
                         <label
                           key={k}
-                          className="flex items-center gap-2 px-2 py-1 hover:bg-purple-50 rounded cursor-pointer capitalize"
+                          className="flex items-center gap-2 px-2 py-1 hover:bg-[#fff1ed] rounded cursor-pointer capitalize"
                         >
                           <input
                             type="checkbox"
@@ -365,7 +365,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                                 [k]: !p[k as keyof typeof p],
                               }))
                             }
-                            className="accent-[#80229a]"
+                            className="accent-[#fe4f29]"
                           />
                           {k}
                         </label>
@@ -380,7 +380,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="h-8 px-2.5 border border-gray-300 rounded focus:outline-none focus:border-[#80229a]"
+                    className="h-8 px-2.5 border border-gray-300 rounded focus:outline-none focus:border-[#fe4f29]"
                   />
                 </div>
               </div>
@@ -400,7 +400,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                     {loading ? (
                       <tr>
                         <td colSpan={5} className="px-4 py-10 text-center text-gray-500">
-                          <RefreshCw className="w-4 h-4 animate-spin inline mr-2 text-[#80229a]" />
+                          <RefreshCw className="w-4 h-4 animate-spin inline mr-2 text-[#fe4f29]" />
                           Loading subjects...
                         </td>
                       </tr>
@@ -412,7 +412,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                       </tr>
                     ) : (
                       filtered.map((item) => (
-                        <tr key={item._id} className="hover:bg-purple-50/30">
+                        <tr key={item._id} className="hover:bg-[#fff1ed]/30">
                           {visibleCols.name && (
                             <td className="px-4 py-3 font-medium text-gray-800">{item.name}</td>
                           )}
@@ -424,7 +424,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
                           )}
                           {visibleCols.type && (
                             <td className="px-4 py-3">
-                              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-purple-100 text-[#80229a]">
+                              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#fff1ed] text-[#fe4f29]">
                                 {item.type}
                               </span>
                             </td>
@@ -468,7 +468,7 @@ export default function CoCurricularSubjectView({ onNavigate }: Props) {
       </div>
 
       {/* NLET ERP Footer */}
-      <footer className="bg-[#80229a] text-white text-center py-3 px-4 text-xs mt-8">
+      <footer className="bg-[#fe4f29] text-white text-center py-3 px-4 text-xs mt-8">
         Copyright © 2026 NLET. All rights reserved. <span className="font-semibold">Version (5.6)</span>
       </footer>
     </div>

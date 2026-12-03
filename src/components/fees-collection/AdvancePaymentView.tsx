@@ -382,30 +382,30 @@ export default function AdvancePaymentView({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div className="flex items-center gap-2">
           {/* Double Right Arrow icon matching screenshot */}
-          <div className="text-[#80229a]">
-            <FastForward className="h-5 w-5 fill-[#80229a]" />
+          <div className="text-[#fe4f29]">
+            <FastForward className="h-5 w-5 fill-[#fe4f29]" />
           </div>
           <h1 className="text-xl font-bold text-slate-800 tracking-tight">Advance Payment</h1>
         </div>
 
         {/* Breadcrumb matching screenshot: 👛 Fees Collection / Advance Payment */}
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
           <span className="text-sm">👛</span>
           <button
             onClick={() => onNavigate?.('collect-fee')}
-            className="hover:text-[#80229a] transition cursor-pointer"
+            className="hover:text-[#fe4f29] transition cursor-pointer"
           >
             Fees Collection
           </button>
-          <ChevronRight className="h-3 w-3 text-slate-400" />
-          <span className="text-[#80229a] font-semibold">Advance Payment</span>
+          <ChevronRight className="h-3 w-3 text-slate-600" />
+          <span className="text-[#fe4f29] font-semibold">Advance Payment</span>
         </div>
       </div>
 
       {/* Select Criteria Card matching Reference Screenshot Exactly */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
         <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100">
-          <Search className="h-4 w-4 text-[#80229a]" />
+          <Search className="h-4 w-4 text-[#fe4f29]" />
           <h2 className="text-sm font-bold text-slate-700 tracking-wide">Select Criteria</h2>
         </div>
 
@@ -419,7 +419,7 @@ export default function AdvancePaymentView({
               <select
                 value={course}
                 onChange={(e) => setCourse(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
               >
                 <option value="">Select Course</option>
                 {COURSES.map((c) => (
@@ -438,7 +438,7 @@ export default function AdvancePaymentView({
               <select
                 value={semester}
                 onChange={(e) => setSemester(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
               >
                 <option value="">Select Semester</option>
                 {SEMESTERS.map((s) => (
@@ -455,7 +455,7 @@ export default function AdvancePaymentView({
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center gap-2 px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
             >
               <Search className="h-3.5 w-3.5" />
               <span>{loading ? 'Searching...' : 'Search'}</span>
@@ -472,7 +472,7 @@ export default function AdvancePaymentView({
             <h3 className="text-sm font-bold text-slate-800">
               Advance Payments & Deposits
             </h3>
-            <span className="bg-purple-100 text-[#80229a] text-xs font-bold px-2.5 py-0.5 rounded-full">
+            <span className="bg-[#fff1ed] text-[#fe4f29] text-xs font-bold px-2.5 py-0.5 rounded-full">
               {filtered.length} Students
             </span>
             <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
@@ -484,14 +484,14 @@ export default function AdvancePaymentView({
             {/* Collect Advance Button */}
             <button
               onClick={handleOpenCollect}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>+ Collect Advance</span>
             </button>
 
             {/* Export Buttons */}
-            <div className="flex items-center bg-[#80229a] text-white rounded-lg p-0.5 shadow-sm">
+            <div className="flex items-center bg-[#fe4f29] text-white rounded-lg p-0.5 shadow-sm">
               <button
                 onClick={handleCopy}
                 title="Copy Table"
@@ -534,7 +534,7 @@ export default function AdvancePaymentView({
         {/* Live Search Bar */}
         <div className="flex justify-end pt-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-500 font-medium">Search:</span>
+            <span className="text-xs text-slate-600 font-medium">Search:</span>
             <input
               type="text"
               placeholder="Search by student, admission, ref no..."
@@ -543,7 +543,7 @@ export default function AdvancePaymentView({
                 setTableSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] w-64"
+              className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] w-64"
             />
           </div>
         </div>
@@ -559,11 +559,11 @@ export default function AdvancePaymentView({
                     setSortField('studentName');
                     setSortAsc(!sortAsc);
                   }}
-                  className="py-3 px-3 cursor-pointer hover:text-[#80229a] transition"
+                  className="py-3 px-3 cursor-pointer hover:text-[#fe4f29] transition"
                 >
                   <div className="flex items-center gap-1">
                     <span>STUDENT NAME</span>
-                    <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                    <ArrowUpDown className="h-3 w-3 text-slate-600" />
                   </div>
                 </th>
                 <th className="py-3 px-3">ADMISSION NO</th>
@@ -580,14 +580,14 @@ export default function AdvancePaymentView({
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {loading ? (
                 <tr>
-                  <td colSpan={11} className="py-8 text-center text-slate-400">
-                    <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#80229a] border-t-transparent mb-2"></div>
+                  <td colSpan={11} className="py-8 text-center text-slate-600">
+                    <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-[#fe4f29] border-t-transparent mb-2"></div>
                     <div>Loading advance payments...</div>
                   </td>
                 </tr>
               ) : paginated.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="py-8 text-center text-slate-400 font-medium">
+                  <td colSpan={11} className="py-8 text-center text-slate-600 font-medium">
                     No advance payments found for selected criteria.
                   </td>
                 </tr>
@@ -595,14 +595,14 @@ export default function AdvancePaymentView({
                 paginated.map((rec, idx) => {
                   const globalIdx = (currentPage - 1) * pageSize + idx + 1;
                   return (
-                    <tr key={rec._id || idx} className="hover:bg-purple-50/30 transition">
-                      <td className="py-3 px-3 text-center text-slate-400 font-semibold">
+                    <tr key={rec._id || idx} className="hover:bg-[#fff1ed]/30 transition">
+                      <td className="py-3 px-3 text-center text-slate-600 font-semibold">
                         {globalIdx}
                       </td>
                       <td className="py-3 px-3 font-semibold text-slate-800">
-                        <span className="text-[#80229a] font-bold">{rec.studentName}</span>
+                        <span className="text-[#fe4f29] font-bold">{rec.studentName}</span>
                         {rec.note && (
-                          <p className="text-[10px] text-slate-400 font-normal line-clamp-1">
+                          <p className="text-[10px] text-slate-600 font-normal line-clamp-1">
                             {rec.note}
                           </p>
                         )}
@@ -625,7 +625,7 @@ export default function AdvancePaymentView({
                         {rec.paymentDate}
                       </td>
                       <td className="py-3 px-3">
-                        <span className="bg-purple-50 text-[#80229a] px-2 py-0.5 rounded text-[10px] font-semibold">
+                        <span className="bg-[#fff1ed] text-[#fe4f29] px-2 py-0.5 rounded text-[10px] font-semibold">
                           {rec.paymentMode}
                         </span>
                       </td>
@@ -680,7 +680,7 @@ export default function AdvancePaymentView({
         </div>
 
         {/* Pagination */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-500">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-600">
           <div>
             Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1} to{' '}
             {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length} entries
@@ -699,7 +699,7 @@ export default function AdvancePaymentView({
                 key={i}
                 onClick={() => setCurrentPage(i + 1)}
                 className={`px-3 py-1 rounded font-semibold text-xs transition ${currentPage === i + 1
-                    ? 'bg-[#80229a] text-white shadow-sm'
+                    ? 'bg-[#fe4f29] text-white shadow-sm'
                     : 'border border-slate-200 hover:bg-slate-50 text-slate-700'
                   }`}
               >
@@ -721,7 +721,7 @@ export default function AdvancePaymentView({
       {showCollectModal && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-xl overflow-hidden animate-scale-up">
-            <div className="bg-[#80229a] px-6 py-4 flex items-center justify-between text-white">
+            <div className="bg-[#fe4f29] px-6 py-4 flex items-center justify-between text-white">
               <div className="flex items-center gap-2">
                 <FastForward className="h-4 w-4 fill-white" />
                 <h3 className="font-bold text-sm tracking-wide">Collect Advance Payment</h3>
@@ -746,7 +746,7 @@ export default function AdvancePaymentView({
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="Enter student name"
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -760,7 +760,7 @@ export default function AdvancePaymentView({
                     value={formAdmissionNo}
                     onChange={(e) => setFormAdmissionNo(e.target.value)}
                     placeholder="e.g. ADM-2025-10"
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -775,7 +775,7 @@ export default function AdvancePaymentView({
                     value={formAmount}
                     onChange={(e) => setFormAmount(e.target.value)}
                     placeholder="Enter advance deposit"
-                    className="w-full text-xs font-bold text-[#80229a] border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs font-bold text-[#fe4f29] border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -786,7 +786,7 @@ export default function AdvancePaymentView({
                   <select
                     value={formPaymentMode}
                     onChange={(e) => setFormPaymentMode(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   >
                     {PAYMENT_MODES.map((m) => (
                       <option key={m} value={m}>
@@ -803,7 +803,7 @@ export default function AdvancePaymentView({
                   <select
                     value={formCourse}
                     onChange={(e) => setFormCourse(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   >
                     {COURSES.map((c) => (
                       <option key={c} value={c}>
@@ -820,7 +820,7 @@ export default function AdvancePaymentView({
                   <select
                     value={formSemester}
                     onChange={(e) => setFormSemester(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   >
                     {SEMESTERS.map((s) => (
                       <option key={s} value={s}>
@@ -839,7 +839,7 @@ export default function AdvancePaymentView({
                     required
                     value={formDate}
                     onChange={(e) => setFormDate(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -852,7 +852,7 @@ export default function AdvancePaymentView({
                     value={formReferenceNo}
                     onChange={(e) => setFormReferenceNo(e.target.value)}
                     placeholder="e.g. ADV-2026-008"
-                    className="w-full text-xs font-mono border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs font-mono border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
               </div>
@@ -866,7 +866,7 @@ export default function AdvancePaymentView({
                   value={formNote}
                   onChange={(e) => setFormNote(e.target.value)}
                   placeholder="e.g. Advance deposit for upcoming session hostel and lab"
-                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -880,7 +880,7 @@ export default function AdvancePaymentView({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition"
                 >
                   Save Advance Payment
                 </button>
@@ -894,7 +894,7 @@ export default function AdvancePaymentView({
       {showAdjustModal && selectedRecord && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-md overflow-hidden animate-scale-up">
-            <div className="bg-[#80229a] px-6 py-4 flex items-center justify-between text-white">
+            <div className="bg-[#fe4f29] px-6 py-4 flex items-center justify-between text-white">
               <div className="flex items-center gap-2">
                 <ArrowRightLeft className="h-4 w-4" />
                 <h3 className="font-bold text-sm tracking-wide">Adjust Advance Balance</h3>
@@ -908,9 +908,9 @@ export default function AdvancePaymentView({
             </div>
 
             <form onSubmit={handleSaveAdjustment} className="p-6 space-y-4 text-xs">
-              <div className="p-3 bg-purple-50 rounded-xl border border-purple-100 space-y-1">
+              <div className="p-3 bg-[#fff1ed] rounded-xl border border-[#ffd5cb] space-y-1">
                 <div className="font-bold text-slate-800">{selectedRecord.studentName}</div>
-                <div className="text-slate-500 font-mono">{selectedRecord.admissionNo} • {selectedRecord.course}</div>
+                <div className="text-slate-600 font-mono">{selectedRecord.admissionNo} • {selectedRecord.course}</div>
                 <div className="flex justify-between items-center pt-1 font-semibold text-slate-700">
                   <span>Available Advance Balance:</span>
                   <span className="text-emerald-700 font-extrabold text-sm">
@@ -930,7 +930,7 @@ export default function AdvancePaymentView({
                   required
                   value={adjustAmount}
                   onChange={(e) => setAdjustAmount(e.target.value)}
-                  className="w-full text-xs font-bold text-rose-600 border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full text-xs font-bold text-rose-600 border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -944,7 +944,7 @@ export default function AdvancePaymentView({
                   value={adjustReason}
                   onChange={(e) => setAdjustReason(e.target.value)}
                   placeholder="e.g. 2nd Semester Tuition Fee, Examination Fee"
-                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -976,7 +976,7 @@ export default function AdvancePaymentView({
               <h3 className="font-bold text-sm text-slate-800">Advance Deposit Receipt</h3>
               <button
                 onClick={() => setPrintRecord(null)}
-                className="p-1 hover:bg-slate-100 rounded-lg text-slate-500"
+                className="p-1 hover:bg-slate-100 rounded-lg text-slate-600"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -984,32 +984,32 @@ export default function AdvancePaymentView({
 
             <div className="p-4 border border-slate-200 rounded-xl space-y-3 bg-slate-50/50 text-xs">
               <div className="text-center pb-2 border-b border-slate-200">
-                <h4 className="font-bold text-sm text-[#80229a] uppercase">
+                <h4 className="font-bold text-sm text-[#fe4f29] uppercase">
                   Electro Institute of Nursing and Paramedical Sciences
                 </h4>
-                <p className="text-[10px] text-slate-500">Official Advance Fees Receipt</p>
+                <p className="text-[10px] text-slate-600">Official Advance Fees Receipt</p>
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-slate-700">
-                <div><span className="font-semibold text-slate-500">Student Name:</span> {printRecord.studentName}</div>
-                <div><span className="font-semibold text-slate-500">Admission No:</span> {printRecord.admissionNo}</div>
-                <div><span className="font-semibold text-slate-500">Course:</span> {printRecord.course}</div>
-                <div><span className="font-semibold text-slate-500">Semester:</span> {printRecord.semester}</div>
-                <div><span className="font-semibold text-slate-500">Payment Date:</span> {printRecord.paymentDate}</div>
-                <div><span className="font-semibold text-slate-500">Mode:</span> {printRecord.paymentMode}</div>
-                <div><span className="font-semibold text-slate-500">Receipt No:</span> {printRecord.referenceNo || '-'}</div>
-                <div><span className="font-semibold text-slate-500">Status:</span> {printRecord.status}</div>
+                <div><span className="font-semibold text-slate-600">Student Name:</span> {printRecord.studentName}</div>
+                <div><span className="font-semibold text-slate-600">Admission No:</span> {printRecord.admissionNo}</div>
+                <div><span className="font-semibold text-slate-600">Course:</span> {printRecord.course}</div>
+                <div><span className="font-semibold text-slate-600">Semester:</span> {printRecord.semester}</div>
+                <div><span className="font-semibold text-slate-600">Payment Date:</span> {printRecord.paymentDate}</div>
+                <div><span className="font-semibold text-slate-600">Mode:</span> {printRecord.paymentMode}</div>
+                <div><span className="font-semibold text-slate-600">Receipt No:</span> {printRecord.referenceNo || '-'}</div>
+                <div><span className="font-semibold text-slate-600">Status:</span> {printRecord.status}</div>
               </div>
 
-              <div className="p-3 bg-white rounded-lg border border-purple-100 flex items-center justify-between">
+              <div className="p-3 bg-white rounded-lg border border-[#ffd5cb] flex items-center justify-between">
                 <div>
-                  <div className="text-slate-500 font-medium text-[11px]">Advance Amount Paid</div>
-                  <div className="text-base font-extrabold text-[#80229a]">
+                  <div className="text-slate-600 font-medium text-[11px]">Advance Amount Paid</div>
+                  <div className="text-base font-extrabold text-[#fe4f29]">
                     ₹{printRecord.advanceAmount.toLocaleString('en-IN')}
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500 font-medium text-[11px]">Available Remaining</div>
+                  <div className="text-slate-600 font-medium text-[11px]">Available Remaining</div>
                   <div className="text-base font-extrabold text-emerald-700">
                     ₹{printRecord.remainingAmount.toLocaleString('en-IN')}
                   </div>
@@ -1017,12 +1017,12 @@ export default function AdvancePaymentView({
               </div>
 
               {printRecord.note && (
-                <div className="text-[11px] text-slate-500 italic">
+                <div className="text-[11px] text-slate-600 italic">
                   Note: {printRecord.note}
                 </div>
               )}
 
-              <div className="flex justify-between items-end pt-6 text-[10px] text-slate-400">
+              <div className="flex justify-between items-end pt-6 text-[10px] text-slate-600">
                 <span>Printed on: {new Date().toLocaleDateString('en-GB')}</span>
                 <div className="text-center">
                   <div className="w-28 border-b border-slate-400 mb-1"></div>
@@ -1040,7 +1040,7 @@ export default function AdvancePaymentView({
               </button>
               <button
                 onClick={() => window.print()}
-                className="flex items-center gap-1.5 px-4 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow"
+                className="flex items-center gap-1.5 px-4 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow"
               >
                 <Printer className="h-3.5 w-3.5" />
                 <span>Print Document</span>

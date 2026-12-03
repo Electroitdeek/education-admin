@@ -82,7 +82,7 @@ function StatusBadge({ value }: { value?: string }) {
   if (['active', 'paid', 'returned', 'completed', 'in stock', 'ok'].includes(lower)) {
     cls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
   } else if (['issued', 'in progress', 'partial', 'maintenance'].includes(lower)) {
-    cls = 'bg-purple-50 text-[#80229a] border-purple-200';
+    cls = 'bg-[#fff1ed] text-[#fe4f29] border-[#ffb8a8]';
   } else if (['inactive', 'unpaid', 'overdue', 'low stock', 'out of stock', 'vacated'].includes(lower)) {
     cls = 'bg-rose-50 text-rose-700 border-rose-200';
   }
@@ -239,7 +239,7 @@ function InventoryProfitLossView() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-medium text-[#80229a] uppercase tracking-wider">Inventory / Profit & Loss</p>
+          <p className="text-xs font-medium text-[#fe4f29] uppercase tracking-wider">Inventory / Profit & Loss</p>
           <h2 className="text-xl font-bold text-slate-800">Inventory Profit & Loss Report</h2>
         </div>
         <div className="flex items-center gap-2 print:hidden">
@@ -253,7 +253,7 @@ function InventoryProfitLossView() {
           </button>
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#80229a] text-white text-xs font-semibold hover:bg-[#6a1b81]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#fe4f29] text-white text-xs font-semibold hover:bg-[#6a1b81]"
           >
             <Printer className="h-3.5 w-3.5" />
             Print Report
@@ -271,46 +271,46 @@ function InventoryProfitLossView() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Purchase</span>
+            <span className="text-xs font-semibold text-slate-600 uppercase tracking-wide">Total Purchase</span>
             <span className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
               <Package className="h-4 w-4" />
             </span>
           </div>
           <p className="mt-3 text-2xl font-bold text-slate-800">{formatCurrency(data.totalPurchase)}</p>
           {data.stockCount !== undefined && (
-            <p className="mt-1 text-xs text-slate-400">{data.stockCount} stock entries</p>
+            <p className="mt-1 text-xs text-slate-600">{data.stockCount} stock entries</p>
           )}
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Sales</span>
+            <span className="text-xs font-semibold text-slate-600 uppercase tracking-wide">Total Sales</span>
             <span className="p-2 rounded-xl bg-emerald-50 text-emerald-600">
               <ShoppingCart className="h-4 w-4" />
             </span>
           </div>
           <p className="mt-3 text-2xl font-bold text-slate-800">{formatCurrency(data.totalSales)}</p>
           {data.salesCount !== undefined && (
-            <p className="mt-1 text-xs text-slate-400">{data.salesCount} sales transactions</p>
+            <p className="mt-1 text-xs text-slate-600">{data.salesCount} sales transactions</p>
           )}
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Returns</span>
+            <span className="text-xs font-semibold text-slate-600 uppercase tracking-wide">Total Returns</span>
             <span className="p-2 rounded-xl bg-amber-50 text-amber-600">
               <RotateCcw className="h-4 w-4" />
             </span>
           </div>
           <p className="mt-3 text-2xl font-bold text-slate-800">{formatCurrency(data.totalReturns)}</p>
           {data.returnsCount !== undefined && (
-            <p className="mt-1 text-xs text-slate-400">{data.returnsCount} return entries</p>
+            <p className="mt-1 text-xs text-slate-600">{data.returnsCount} return entries</p>
           )}
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+            <span className="text-xs font-semibold text-slate-600 uppercase tracking-wide">
               Estimated Profit & Loss
             </span>
             <span
@@ -324,7 +324,7 @@ function InventoryProfitLossView() {
           <p className={`mt-3 text-2xl font-bold ${isProfit ? 'text-emerald-700' : 'text-rose-700'}`}>
             {formatCurrency(data.estimatedProfitLoss)}
           </p>
-          <p className="mt-1 text-xs text-slate-400">{isProfit ? 'Net Surplus' : 'Net Deficit'}</p>
+          <p className="mt-1 text-xs text-slate-600">{isProfit ? 'Net Surplus' : 'Net Deficit'}</p>
         </div>
       </div>
 
@@ -333,7 +333,7 @@ function InventoryProfitLossView() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+              <tr className="border-b border-slate-200 text-xs uppercase text-slate-600">
                 <th className="py-2.5 px-3">Metric</th>
                 <th className="py-2.5 px-3">Description</th>
                 <th className="py-2.5 px-3 text-right">Amount</th>
@@ -342,21 +342,21 @@ function InventoryProfitLossView() {
             <tbody className="divide-y divide-slate-100">
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-700">Total Sales Revenue</td>
-                <td className="py-3 px-3 text-slate-500">Gross revenue from sold inventory items</td>
+                <td className="py-3 px-3 text-slate-600">Gross revenue from sold inventory items</td>
                 <td className="py-3 px-3 text-right font-semibold text-emerald-700">
                   {formatCurrency(data.totalSales)}
                 </td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-700">Total Stock Purchase</td>
-                <td className="py-3 px-3 text-slate-500">Total cost of stock procured from suppliers</td>
+                <td className="py-3 px-3 text-slate-600">Total cost of stock procured from suppliers</td>
                 <td className="py-3 px-3 text-right font-semibold text-slate-700">
                   {formatCurrency(data.totalPurchase)}
                 </td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-700">Total Returns / Refunds</td>
-                <td className="py-3 px-3 text-slate-500">Value of item and sales returns</td>
+                <td className="py-3 px-3 text-slate-600">Value of item and sales returns</td>
                 <td className="py-3 px-3 text-right font-semibold text-amber-700">
                   {formatCurrency(data.totalReturns)}
                 </td>

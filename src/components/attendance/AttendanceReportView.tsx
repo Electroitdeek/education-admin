@@ -19,6 +19,9 @@ import {
   CheckCircle2,
   AlertCircle,
 } from 'lucide-react';
+import { authFetch } from '@/lib/api';
+import { useAdminUser } from '@/lib/use-admin-user';
+import { filterByLinkedAdmissionNo } from '@/lib/child-scope';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3045';
 
@@ -128,8 +131,8 @@ const REPORT_CARDS: AttCardDef[] = [
     title: 'DETAILED COURSE ATTENDANCE',
     subtitle: 'Detailed Course Attendance',
     icon: BarChart3,
-    bgClass: 'bg-purple-100',
-    iconClass: 'text-[#80229a]',
+    bgClass: 'bg-[#fff1ed]',
+    iconClass: 'text-[#fe4f29]',
   },
 ];
 
@@ -138,6 +141,7 @@ interface Props {
 }
 
 export default function AttendanceReportView({ onNavigate }: Props) {
+  const adminUser = useAdminUser();
   const [activeReport, setActiveReport] = useState<AttReportId | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -169,10 +173,10 @@ export default function AttendanceReportView({ onNavigate }: Props) {
           if (course) params.set('course', course);
           if (semester) params.set('semester', semester);
           params.set('date', date || '17-10-2026');
-          const res = await fetch(`${API}/attendance/roster?${params.toString()}`);
+          const res = await authFetch(`${API}/attendance/roster?${params.toString()}`);
           if (res.ok) {
             const data = await res.json();
-            setRoster(data.roster || []);
+            setRoster(filterByLinkedAdmissionNo(adminUser, data.roster || [], 'admissionNo'));
           }
         } else {
           const params = new URLSearchParams();
@@ -180,10 +184,12 @@ export default function AttendanceReportView({ onNavigate }: Props) {
           if (semester) params.set('semester', semester);
           params.set('month', month);
           params.set('year', year);
-          const res = await fetch(`${API}/attendance/report?${params.toString()}`);
+          const res = await authFetch(`${API}/attendance/report?${params.toString()}`);
           if (res.ok) {
             const data = await res.json();
-            setMonthlyReport(data.report || []);
+            setMonthlyReport(
+              filterByLinkedAdmissionNo(adminUser, data.report || [], 'admissionNo'),
+            );
           }
         }
       } catch {
@@ -192,7 +198,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
         setLoading(false);
       }
     },
-    [course, semester, date, month, year]
+    [course, semester, date, month, year, adminUser]
   );
 
   useEffect(() => {
@@ -369,7 +375,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
             <button
               type="button"
               onClick={() => onNavigate?.('student-attendance')}
-              className="inline-flex items-center gap-1 text-[#80229a] hover:underline font-medium cursor-pointer"
+              className="inline-flex items-center gap-1 text-[#fe4f29] hover:underline font-medium cursor-pointer"
             >
               <Users className="w-3.5 h-3.5" />
               Attendance
@@ -380,7 +386,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
                 <button
                   type="button"
                   onClick={() => setActiveReport(null)}
-                  className="text-[#80229a] hover:underline font-medium cursor-pointer"
+                  className="text-[#fe4f29] hover:underline font-medium cursor-pointer"
                 >
                   Attendance Report
                 </button>
@@ -403,7 +409,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
                   key={card.id}
                   type="button"
                   onClick={() => setActiveReport(card.id)}
-                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md hover:border-[#80229a]/40 transition p-4 flex items-center gap-4 text-left cursor-pointer group"
+                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md hover:border-[#fe4f29]/40 transition p-4 flex items-center gap-4 text-left cursor-pointer group"
                 >
                   <div
                     className={`w-12 h-12 rounded-xl ${card.bgClass} flex items-center justify-center shrink-0 group-hover:scale-105 transition`}
@@ -411,7 +417,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
                     <Icon className={`w-6 h-6 ${card.iconClass}`} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm font-bold text-gray-800 tracking-wide truncate group-hover:text-[#80229a] transition">
+                    <div className="text-sm font-bold text-gray-800 tracking-wide truncate group-hover:text-[#fe4f29] transition">
                       {card.title}
                     </div>
                     <div className="text-xs text-gray-500 mt-0.5 truncate">{card.subtitle}</div>
@@ -446,7 +452,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
                   <select
                     value={course}
                     onChange={(e) => setCourse(e.target.value)}
-                    className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                    className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                   >
                     <option value="">All Courses</option>
                     {COURSES.map((c) => (
@@ -462,7 +468,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
                   <select
                     value={semester}
                     onChange={(e) => setSemester(e.target.value)}
-                    className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                    className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                   >
                     <option value="">All Semesters</option>
                     {SEMESTERS.map((s) => (
@@ -483,7 +489,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
                       placeholder="DD-MM-YYYY"
-                      className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                      className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                     />
                   </div>
                 ) : (
@@ -517,7 +523,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
                   <button
                     type="button"
                     onClick={() => loadData(activeReport)}
-                    className="h-9 px-4 bg-[#80229a] hover:bg-[#6a1b82] text-white rounded-md text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="h-9 px-4 bg-[#fe4f29] hover:bg-[#e03e22] text-white rounded-md text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Search className="w-3.5 h-3.5" /> Search
                   </button>
@@ -538,21 +544,21 @@ export default function AttendanceReportView({ onNavigate }: Props) {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-medium cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" /> Copy
                   </button>
                   <button
                     type="button"
                     onClick={handleDownloadCsv}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-medium cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" /> CSV
                   </button>
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-medium cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" /> Print
                   </button>
@@ -561,7 +567,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
 
               {loading ? (
                 <div className="p-12 flex items-center justify-center gap-2 text-sm text-gray-500">
-                  <RefreshCw className="w-4 h-4 animate-spin text-[#80229a]" />
+                  <RefreshCw className="w-4 h-4 animate-spin text-[#fe4f29]" />
                   Loading report...
                 </div>
               ) : (
@@ -585,7 +591,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
                         </tr>
                       ) : (
                         rows.map((row, rIdx) => (
-                          <tr key={rIdx} className="hover:bg-purple-50/40">
+                          <tr key={rIdx} className="hover:bg-[#fff1ed]/40">
                             {row.map((cell, cIdx) => (
                               <td key={cIdx} className="px-4 py-2.5 text-gray-700 whitespace-nowrap">
                                 {cell}
@@ -604,7 +610,7 @@ export default function AttendanceReportView({ onNavigate }: Props) {
       </div>
 
       {/* NLET ERP Footer */}
-      <footer className="bg-[#80229a] text-white text-center py-3 px-4 text-xs mt-8">
+      <footer className="bg-[#fe4f29] text-white text-center py-3 px-4 text-xs mt-8">
         Copyright © 2026 NLET. All rights reserved. <span className="font-semibold">Version (5.6)</span>
       </footer>
     </div>

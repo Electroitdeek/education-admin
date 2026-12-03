@@ -197,10 +197,10 @@ export default function AdmitCardView({ onNavigate }: Props) {
           <FileText className="w-6 h-6 text-slate-700" />
           <h1 className="text-xl font-bold text-slate-800">Admit Card</h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <span
             onClick={() => onNavigate?.('term-list')}
-            className="text-[#80229a] font-medium cursor-pointer hover:underline"
+            className="text-[#fe4f29] font-medium cursor-pointer hover:underline"
           >
             Examinations
           </span>
@@ -228,7 +228,7 @@ export default function AdmitCardView({ onNavigate }: Props) {
                   setSelectedTerm(e.target.value);
                   setSelectedExam('');
                 }}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
               >
                 <option value="">Select</option>
                 {terms.map((t) => (
@@ -246,7 +246,7 @@ export default function AdmitCardView({ onNavigate }: Props) {
               <select
                 value={selectedExam}
                 onChange={(e) => setSelectedExam(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
               >
                 <option value="">Select</option>
                 {filteredExams.map((ex) => (
@@ -264,7 +264,7 @@ export default function AdmitCardView({ onNavigate }: Props) {
               <select
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
               >
                 <option value="">Select Course</option>
                 {courses.map((c) => (
@@ -282,7 +282,7 @@ export default function AdmitCardView({ onNavigate }: Props) {
               <select
                 value={selectedSemester}
                 onChange={(e) => setSelectedSemester(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
               >
                 <option value="">Select Semester</option>
                 {semesters.map((s) => (
@@ -299,7 +299,7 @@ export default function AdmitCardView({ onNavigate }: Props) {
               type="button"
               onClick={handleSearch}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#80229a] hover:bg-[#6b1b82] rounded-lg shadow-sm transition cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#fe4f29] hover:bg-[#6b1b82] rounded-lg shadow-sm transition cursor-pointer disabled:opacity-60"
             >
               <Search className="w-3.5 h-3.5" /> {loading ? 'Searching...' : 'Search'}
             </button>
@@ -328,7 +328,7 @@ export default function AdmitCardView({ onNavigate }: Props) {
                 <tbody className="divide-y divide-slate-100 text-xs">
                   {admitCardData.candidates.length === 0 ? (
                     <tr>
-                      <td colSpan={3} className="px-4 py-8 text-center text-slate-400">
+                      <td colSpan={3} className="px-4 py-8 text-center text-slate-600">
                         No active students found for selected course & semester
                       </td>
                     </tr>
@@ -336,8 +336,8 @@ export default function AdmitCardView({ onNavigate }: Props) {
                     admitCardData.candidates.map((c) => (
                       <tr
                         key={c.admissionNo}
-                        className={`hover:bg-purple-50/40 ${
-                          selectedCandidate?.admissionNo === c.admissionNo ? 'bg-purple-50/70' : ''
+                        className={`hover:bg-[#fff1ed]/40 ${
+                          selectedCandidate?.admissionNo === c.admissionNo ? 'bg-[#fff1ed]/70' : ''
                         }`}
                       >
                         <td className="px-3 py-2.5 font-medium">{c.admissionNo}</td>
@@ -346,7 +346,7 @@ export default function AdmitCardView({ onNavigate }: Props) {
                           <button
                             type="button"
                             onClick={() => setSelectedCandidate(c)}
-                            className="px-2.5 py-1 bg-[#80229a] text-white rounded-md text-[11px] font-semibold cursor-pointer"
+                            className="px-2.5 py-1 bg-[#fe4f29] text-white rounded-md text-[11px] font-semibold cursor-pointer"
                           >
                             View Card
                           </button>
@@ -362,14 +362,14 @@ export default function AdmitCardView({ onNavigate }: Props) {
           <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#80229a]" />
+                <ShieldCheck className="w-4 h-4 text-[#fe4f29]" />
                 <h3 className="text-sm font-semibold text-slate-800">Admit Card Preview</h3>
               </div>
               {selectedCandidate && (
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#80229a] hover:bg-[#6b1b82] text-white text-xs font-semibold rounded-lg cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#fe4f29] hover:bg-[#6b1b82] text-white text-xs font-semibold rounded-lg cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" /> Print Admit Card
                 </button>
@@ -378,49 +378,49 @@ export default function AdmitCardView({ onNavigate }: Props) {
 
             {selectedCandidate ? (
               <div className="p-6 space-y-5">
-                <div className="border-2 border-[#80229a]/30 rounded-xl p-5 space-y-4">
+                <div className="border-2 border-[#fe4f29]/30 rounded-xl p-5 space-y-4">
                   <div className="flex items-start justify-between border-b border-slate-200 pb-4">
                     <div>
-                      <div className="flex items-center gap-2 text-[#80229a] font-bold text-base">
+                      <div className="flex items-center gap-2 text-[#fe4f29] font-bold text-base">
                         <Building2 className="w-5 h-5" />
                         <span>{admitCardData.instituteName}</span>
                       </div>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-600 mt-0.5">
                         Examination Center: {admitCardData.centerName} • Session {admitCardData.session}
                       </p>
                     </div>
-                    <span className="px-3 py-1 bg-purple-100 text-[#80229a] text-xs font-bold rounded-full">
+                    <span className="px-3 py-1 bg-[#fff1ed] text-[#fe4f29] text-xs font-bold rounded-full">
                       ADMIT CARD
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                     <div>
-                      <span className="text-slate-400 block">Student Name</span>
+                      <span className="text-slate-600 block">Student Name</span>
                       <span className="font-bold text-slate-800 flex items-center gap-1">
-                        <User className="w-3.5 h-3.5 text-[#80229a]" /> {selectedCandidate.studentName}
+                        <User className="w-3.5 h-3.5 text-[#fe4f29]" /> {selectedCandidate.studentName}
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Admission No</span>
+                      <span className="text-slate-600 block">Admission No</span>
                       <span className="font-semibold text-slate-800">{selectedCandidate.admissionNo}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Roll No</span>
+                      <span className="text-slate-600 block">Roll No</span>
                       <span className="font-semibold text-slate-800">{selectedCandidate.rollNo}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Father Name</span>
+                      <span className="text-slate-600 block">Father Name</span>
                       <span className="font-semibold text-slate-800">{selectedCandidate.fatherName}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Course & Semester</span>
+                      <span className="text-slate-600 block">Course & Semester</span>
                       <span className="font-semibold text-slate-800">
                         {admitCardData.course} ({admitCardData.semester})
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block">Exam</span>
+                      <span className="text-slate-600 block">Exam</span>
                       <span className="font-semibold text-slate-800">{admitCardData.examName}</span>
                     </div>
                   </div>
@@ -438,7 +438,7 @@ export default function AdmitCardView({ onNavigate }: Props) {
                       <tbody className="divide-y divide-slate-100">
                         {admitCardData.papers.length === 0 ? (
                           <tr>
-                            <td colSpan={4} className="px-3 py-4 text-center text-slate-400">
+                            <td colSpan={4} className="px-3 py-4 text-center text-slate-600">
                               No exam schedule papers added yet
                             </td>
                           </tr>
@@ -447,7 +447,7 @@ export default function AdmitCardView({ onNavigate }: Props) {
                             <tr key={idx}>
                               <td className="px-3 py-2 font-medium">{p.subject}</td>
                               <td className="px-3 py-2 flex items-center gap-1">
-                                <Calendar className="w-3 h-3 text-slate-400" /> {p.date}
+                                <Calendar className="w-3 h-3 text-slate-600" /> {p.date}
                               </td>
                               <td className="px-3 py-2">
                                 {p.timeFrom} - {p.timeTo}
@@ -462,7 +462,7 @@ export default function AdmitCardView({ onNavigate }: Props) {
                 </div>
               </div>
             ) : (
-              <div className="p-10 text-center text-xs text-slate-400">
+              <div className="p-10 text-center text-xs text-slate-600">
                 Select a student from the list to preview their Admit Card
               </div>
             )}

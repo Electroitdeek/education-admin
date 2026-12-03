@@ -405,8 +405,8 @@ export default function FeesOpeningBalanceView({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div className="flex items-center gap-2">
           {/* Double Right Arrow icon matching screenshot */}
-          <div className="text-[#80229a]">
-            <FastForward className="h-5 w-5 fill-[#80229a]" />
+          <div className="text-[#fe4f29]">
+            <FastForward className="h-5 w-5 fill-[#fe4f29]" />
           </div>
           <h1 className="text-xl font-bold text-slate-800 tracking-tight">
             Fees Opening Balance
@@ -414,23 +414,23 @@ export default function FeesOpeningBalanceView({
         </div>
 
         {/* Breadcrumb matching reference screenshot: 👛 Fees Collection / Fees Opening Balance */}
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
           <span className="text-sm">👛</span>
           <button
             onClick={() => onNavigate?.('collect-fee')}
-            className="hover:text-[#80229a] transition cursor-pointer"
+            className="hover:text-[#fe4f29] transition cursor-pointer"
           >
             Fees Collection
           </button>
-          <ChevronRight className="h-3 w-3 text-slate-400" />
-          <span className="text-[#80229a] font-semibold">Fees Opening Balance</span>
+          <ChevronRight className="h-3 w-3 text-slate-600" />
+          <span className="text-[#fe4f29] font-semibold">Fees Opening Balance</span>
         </div>
       </div>
 
       {/* Select Criteria Card matching Reference Screenshot Exactly */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
         <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100">
-          <Search className="h-4 w-4 text-[#80229a]" />
+          <Search className="h-4 w-4 text-[#fe4f29]" />
           <h2 className="text-sm font-bold text-slate-700 tracking-wide">Select Criteria</h2>
         </div>
 
@@ -444,7 +444,7 @@ export default function FeesOpeningBalanceView({
               <select
                 value={course}
                 onChange={(e) => setCourse(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
               >
                 <option value="">Select Course</option>
                 {COURSES.map((c) => (
@@ -463,7 +463,7 @@ export default function FeesOpeningBalanceView({
               <select
                 value={semester}
                 onChange={(e) => setSemester(e.target.value)}
-                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] transition cursor-pointer"
+                className="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] transition cursor-pointer"
               >
                 <option value="">Select Semester</option>
                 {SEMESTERS.map((s) => (
@@ -480,7 +480,7 @@ export default function FeesOpeningBalanceView({
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center gap-2 px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition transform active:scale-95 disabled:opacity-50"
             >
               <Search className="h-3.5 w-3.5" />
               <span>{loading ? 'Searching...' : 'Search'}</span>
@@ -497,7 +497,7 @@ export default function FeesOpeningBalanceView({
             <h3 className="text-sm font-bold text-slate-800">
               Student Opening Balance List
             </h3>
-            <span className="bg-purple-100 text-[#80229a] text-xs font-semibold px-2.5 py-0.5 rounded-full">
+            <span className="bg-[#fff1ed] text-[#fe4f29] text-xs font-semibold px-2.5 py-0.5 rounded-full">
               {filtered.length} Students
             </span>
             <span className="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">
@@ -509,7 +509,7 @@ export default function FeesOpeningBalanceView({
             {/* Add Student Record Button */}
             <button
               onClick={handleOpenAdd}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add Balance Record</span>
@@ -526,7 +526,7 @@ export default function FeesOpeningBalanceView({
             </button>
 
             {/* Export Buttons */}
-            <div className="flex items-center bg-[#80229a] text-white rounded-lg p-0.5 shadow-sm">
+            <div className="flex items-center bg-[#fe4f29] text-white rounded-lg p-0.5 shadow-sm">
               <button
                 onClick={handleCopy}
                 title="Copy Table"
@@ -576,7 +576,7 @@ export default function FeesOpeningBalanceView({
                 setPageSize(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="border border-slate-200 rounded px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-[#80229a]"
+              className="border border-slate-200 rounded px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-[#fe4f29]"
             >
               <option value={10}>10</option>
               <option value={25}>25</option>
@@ -587,7 +587,7 @@ export default function FeesOpeningBalanceView({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-500 font-medium">Search:</span>
+            <span className="text-xs text-slate-600 font-medium">Search:</span>
             <input
               type="text"
               placeholder="Search by name, roll, admission no..."
@@ -596,7 +596,7 @@ export default function FeesOpeningBalanceView({
                 setTableSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a] w-64"
+              className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29] w-64"
             />
           </div>
         </div>
@@ -612,11 +612,11 @@ export default function FeesOpeningBalanceView({
                     setSortField('studentName');
                     setSortAsc(!sortAsc);
                   }}
-                  className="py-3 px-3 cursor-pointer hover:text-[#80229a] transition"
+                  className="py-3 px-3 cursor-pointer hover:text-[#fe4f29] transition"
                 >
                   <div className="flex items-center gap-1">
                     <span>Student Name</span>
-                    <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                    <ArrowUpDown className="h-3 w-3 text-slate-600" />
                   </div>
                 </th>
                 <th className="py-3 px-3">Admission No</th>
@@ -632,17 +632,17 @@ export default function FeesOpeningBalanceView({
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {loading ? (
                 <tr>
-                  <td colSpan={10} className="py-8 text-center text-slate-400">
-                    <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-[#80229a] border-t-transparent mb-2"></div>
+                  <td colSpan={10} className="py-8 text-center text-slate-600">
+                    <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-[#fe4f29] border-t-transparent mb-2"></div>
                     <div>Loading opening balance records...</div>
                   </td>
                 </tr>
               ) : paginated.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="py-10 text-center text-slate-400">
+                  <td colSpan={10} className="py-10 text-center text-slate-600">
                     <div className="text-3xl mb-1">📋</div>
                     <div className="font-semibold text-slate-600">No data available in table</div>
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-[11px] text-slate-600 mt-1">
                       Try selecting different Course / Semester criteria or add a new record.
                     </p>
                   </td>
@@ -656,16 +656,16 @@ export default function FeesOpeningBalanceView({
                   return (
                     <tr
                       key={rec._id || idx}
-                      className="hover:bg-purple-50/30 transition group"
+                      className="hover:bg-[#fff1ed]/30 transition group"
                     >
-                      <td className="py-3 px-3 text-center text-slate-400 font-semibold">
+                      <td className="py-3 px-3 text-center text-slate-600 font-semibold">
                         {globalIdx}
                       </td>
                       <td className="py-3 px-3 font-semibold text-slate-800">
                         <div className="flex flex-col">
-                          <span className="text-[#80229a] font-bold">{rec.studentName}</span>
+                          <span className="text-[#fe4f29] font-bold">{rec.studentName}</span>
                           {rec.fatherName && (
-                            <span className="text-[10px] text-slate-400">
+                            <span className="text-[10px] text-slate-600">
                               S/O {rec.fatherName}
                             </span>
                           )}
@@ -674,7 +674,7 @@ export default function FeesOpeningBalanceView({
                       <td className="py-3 px-3 font-mono font-medium text-slate-600">
                         {rec.admissionNo}
                       </td>
-                      <td className="py-3 px-3 font-mono text-slate-500">
+                      <td className="py-3 px-3 font-mono text-slate-600">
                         {rec.rollNo || '-'}
                       </td>
                       <td className="py-3 px-3">
@@ -687,7 +687,7 @@ export default function FeesOpeningBalanceView({
                       </td>
                       <td className="py-3 px-3">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-slate-400 font-semibold">₹</span>
+                          <span className="text-slate-600 font-semibold">₹</span>
                           <input
                             type="number"
                             min="0"
@@ -696,7 +696,7 @@ export default function FeesOpeningBalanceView({
                             className={`w-28 text-xs font-bold px-2 py-1 border rounded-lg focus:outline-none transition ${
                               isModified
                                 ? 'border-amber-400 bg-amber-50 text-amber-900 focus:ring-2 focus:ring-amber-300'
-                                : 'border-slate-200 bg-white text-slate-800 focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]'
+                                : 'border-slate-200 bg-white text-slate-800 focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]'
                             }`}
                           />
                           {isModified && (
@@ -721,7 +721,7 @@ export default function FeesOpeningBalanceView({
                           {currentVal > 0 ? 'Pending' : 'Settled'}
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-slate-500 text-[11px] max-w-xs truncate" title={rec.note}>
+                      <td className="py-3 px-3 text-slate-600 text-[11px] max-w-xs truncate" title={rec.note}>
                         {rec.note || '-'}
                       </td>
                       <td className="py-3 px-3 text-right">
@@ -729,7 +729,7 @@ export default function FeesOpeningBalanceView({
                           <button
                             onClick={() => handleOpenEdit(rec)}
                             title="Edit Student Details"
-                            className="p-1.5 hover:bg-purple-100 text-[#80229a] rounded-md transition"
+                            className="p-1.5 hover:bg-[#fff1ed] text-[#fe4f29] rounded-md transition"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
                           </button>
@@ -758,7 +758,7 @@ export default function FeesOpeningBalanceView({
         </div>
 
         {/* Pagination & Summary */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-500">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-600">
           <div>
             Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1} to{' '}
             {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length} entries
@@ -778,7 +778,7 @@ export default function FeesOpeningBalanceView({
                 onClick={() => setCurrentPage(i + 1)}
                 className={`px-3 py-1 rounded font-semibold text-xs transition ${
                   currentPage === i + 1
-                    ? 'bg-[#80229a] text-white shadow-sm'
+                    ? 'bg-[#fe4f29] text-white shadow-sm'
                     : 'border border-slate-200 hover:bg-slate-50 text-slate-700'
                 }`}
               >
@@ -800,7 +800,7 @@ export default function FeesOpeningBalanceView({
       {showAddModal && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-xl overflow-hidden animate-scale-up">
-            <div className="bg-[#80229a] px-6 py-4 flex items-center justify-between text-white">
+            <div className="bg-[#fe4f29] px-6 py-4 flex items-center justify-between text-white">
               <div className="flex items-center gap-2">
                 <FastForward className="h-5 w-5 fill-white" />
                 <h3 className="font-bold text-sm tracking-wide">
@@ -827,7 +827,7 @@ export default function FeesOpeningBalanceView({
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="Enter student name"
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -841,7 +841,7 @@ export default function FeesOpeningBalanceView({
                     value={formAdmissionNo}
                     onChange={(e) => setFormAdmissionNo(e.target.value)}
                     placeholder="e.g. ADM-2025-10"
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -854,7 +854,7 @@ export default function FeesOpeningBalanceView({
                     value={formRollNo}
                     onChange={(e) => setFormRollNo(e.target.value)}
                     placeholder="e.g. RN-110"
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -867,7 +867,7 @@ export default function FeesOpeningBalanceView({
                     value={formFatherName}
                     onChange={(e) => setFormFatherName(e.target.value)}
                     placeholder="Enter father name"
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -878,7 +878,7 @@ export default function FeesOpeningBalanceView({
                   <select
                     value={formCourse}
                     onChange={(e) => setFormCourse(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   >
                     {COURSES.map((c) => (
                       <option key={c} value={c}>
@@ -895,7 +895,7 @@ export default function FeesOpeningBalanceView({
                   <select
                     value={formSemester}
                     onChange={(e) => setFormSemester(e.target.value)}
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   >
                     {SEMESTERS.map((s) => (
                       <option key={s} value={s}>
@@ -916,7 +916,7 @@ export default function FeesOpeningBalanceView({
                     value={formOpeningBalance}
                     onChange={(e) => setFormOpeningBalance(Number(e.target.value) || 0)}
                     placeholder="Enter amount"
-                    className="w-full text-xs font-bold text-[#80229a] border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs font-bold text-[#fe4f29] border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
 
@@ -929,7 +929,7 @@ export default function FeesOpeningBalanceView({
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
                     placeholder="Enter mobile"
-                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                    className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                   />
                 </div>
               </div>
@@ -943,7 +943,7 @@ export default function FeesOpeningBalanceView({
                   value={formNote}
                   onChange={(e) => setFormNote(e.target.value)}
                   placeholder="e.g. Previous year tuition fees or hostel fee carried forward"
-                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/20 focus:border-[#80229a]"
+                  className="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/20 focus:border-[#fe4f29]"
                 />
               </div>
 
@@ -957,7 +957,7 @@ export default function FeesOpeningBalanceView({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition"
                 >
                   {editRecord ? 'Update Record' : 'Save Opening Balance'}
                 </button>
@@ -977,7 +977,7 @@ export default function FeesOpeningBalanceView({
               </h3>
               <button
                 onClick={() => setPrintRecord(null)}
-                className="p-1 hover:bg-slate-100 rounded-lg text-slate-500"
+                className="p-1 hover:bg-slate-100 rounded-lg text-slate-600"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -985,35 +985,35 @@ export default function FeesOpeningBalanceView({
 
             <div ref={printRef} className="p-4 border border-slate-200 rounded-xl space-y-3 bg-slate-50/50 text-xs">
               <div className="text-center pb-2 border-b border-slate-200">
-                <h4 className="font-bold text-sm text-[#80229a] uppercase">
+                <h4 className="font-bold text-sm text-[#fe4f29] uppercase">
                   Electro Institute of Nursing and Paramedical Sciences
                 </h4>
-                <p className="text-[10px] text-slate-500">Official Opening Balance Statement (Academic Year 2025-26)</p>
+                <p className="text-[10px] text-slate-600">Official Opening Balance Statement (Academic Year 2025-26)</p>
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-slate-700">
-                <div><span className="font-semibold text-slate-500">Student Name:</span> {printRecord.studentName}</div>
-                <div><span className="font-semibold text-slate-500">Admission No:</span> {printRecord.admissionNo}</div>
-                <div><span className="font-semibold text-slate-500">Roll No:</span> {printRecord.rollNo || '-'}</div>
-                <div><span className="font-semibold text-slate-500">Father Name:</span> {printRecord.fatherName || '-'}</div>
-                <div><span className="font-semibold text-slate-500">Course:</span> {printRecord.course}</div>
-                <div><span className="font-semibold text-slate-500">Semester:</span> {printRecord.semester}</div>
+                <div><span className="font-semibold text-slate-600">Student Name:</span> {printRecord.studentName}</div>
+                <div><span className="font-semibold text-slate-600">Admission No:</span> {printRecord.admissionNo}</div>
+                <div><span className="font-semibold text-slate-600">Roll No:</span> {printRecord.rollNo || '-'}</div>
+                <div><span className="font-semibold text-slate-600">Father Name:</span> {printRecord.fatherName || '-'}</div>
+                <div><span className="font-semibold text-slate-600">Course:</span> {printRecord.course}</div>
+                <div><span className="font-semibold text-slate-600">Semester:</span> {printRecord.semester}</div>
               </div>
 
-              <div className="p-3 bg-white rounded-lg border border-purple-100 flex items-center justify-between">
+              <div className="p-3 bg-white rounded-lg border border-[#ffd5cb] flex items-center justify-between">
                 <span className="font-bold text-slate-700">Carried Forward Opening Dues:</span>
-                <span className="text-base font-extrabold text-[#80229a]">
+                <span className="text-base font-extrabold text-[#fe4f29]">
                   ₹{(editedBalances[printRecord._id || ''] ?? printRecord.openingBalance).toLocaleString('en-IN')}
                 </span>
               </div>
 
               {printRecord.note && (
-                <div className="text-[11px] text-slate-500 italic">
+                <div className="text-[11px] text-slate-600 italic">
                   Note: {printRecord.note}
                 </div>
               )}
 
-              <div className="flex justify-between items-end pt-6 text-[10px] text-slate-400">
+              <div className="flex justify-between items-end pt-6 text-[10px] text-slate-600">
                 <span>Date: {new Date().toLocaleDateString('en-GB')}</span>
                 <div className="text-center">
                   <div className="w-28 border-b border-slate-400 mb-1"></div>
@@ -1031,7 +1031,7 @@ export default function FeesOpeningBalanceView({
               </button>
               <button
                 onClick={() => window.print()}
-                className="flex items-center gap-1.5 px-4 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow"
+                className="flex items-center gap-1.5 px-4 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow"
               >
                 <Printer className="h-3.5 w-3.5" />
                 <span>Print Document</span>

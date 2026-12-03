@@ -121,8 +121,8 @@ const REPORT_CARDS: ReportCardDef[] = [
     title: 'STUDENT LOGIN CREDENTIAL',
     subtitle: 'Student Login Credential',
     icon: KeyRound,
-    bgClass: 'bg-purple-100',
-    iconClass: 'text-[#80229a]',
+    bgClass: 'bg-[#fff1ed]',
+    iconClass: 'text-[#fe4f29]',
   },
   {
     id: 'custom-field-report',
@@ -577,7 +577,7 @@ export default function StudentReportsView({ onNavigate }: Props) {
             <button
               type="button"
               onClick={() => onNavigate?.('student-details')}
-              className="inline-flex items-center gap-1 text-[#80229a] hover:underline font-medium cursor-pointer"
+              className="inline-flex items-center gap-1 text-[#fe4f29] hover:underline font-medium cursor-pointer"
             >
               <Users className="w-3.5 h-3.5" />
               Students
@@ -588,7 +588,7 @@ export default function StudentReportsView({ onNavigate }: Props) {
                 <button
                   type="button"
                   onClick={() => setActiveReport(null)}
-                  className="text-[#80229a] hover:underline font-medium cursor-pointer"
+                  className="text-[#fe4f29] hover:underline font-medium cursor-pointer"
                 >
                   Student Report
                 </button>
@@ -613,7 +613,7 @@ export default function StudentReportsView({ onNavigate }: Props) {
                   key={card.id}
                   type="button"
                   onClick={() => handleOpenReport(card)}
-                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md hover:border-[#80229a]/40 transition p-4 flex items-center gap-4 text-left cursor-pointer group"
+                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md hover:border-[#fe4f29]/40 transition p-4 flex items-center gap-4 text-left cursor-pointer group"
                 >
                   <div
                     className={`w-12 h-12 rounded-xl ${card.bgClass} flex items-center justify-center shrink-0 group-hover:scale-105 transition`}
@@ -621,7 +621,7 @@ export default function StudentReportsView({ onNavigate }: Props) {
                     <Icon className={`w-6 h-6 ${card.iconClass}`} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm font-bold text-gray-800 tracking-wide truncate group-hover:text-[#80229a] transition">
+                    <div className="text-sm font-bold text-gray-800 tracking-wide truncate group-hover:text-[#fe4f29] transition">
                       {card.title}
                     </div>
                     <div className="text-xs text-gray-500 mt-0.5 truncate">{card.subtitle}</div>
@@ -663,7 +663,7 @@ export default function StudentReportsView({ onNavigate }: Props) {
                       <select
                         value={selectedCourse}
                         onChange={(e) => setSelectedCourse(e.target.value)}
-                        className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                        className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                       >
                         <option value="">All Courses</option>
                         {COURSES.map((c) => (
@@ -678,7 +678,7 @@ export default function StudentReportsView({ onNavigate }: Props) {
                       <select
                         value={selectedSemester}
                         onChange={(e) => setSelectedSemester(e.target.value)}
-                        className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                        className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                       >
                         <option value="">All Semesters</option>
                         {SEMESTERS.map((s) => (
@@ -697,14 +697,14 @@ export default function StudentReportsView({ onNavigate }: Props) {
                         value={keyword}
                         onChange={(e) => setKeyword(e.target.value)}
                         placeholder="Admission No, Name, Mobile..."
-                        className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#80229a]"
+                        className="w-full h-9 px-3 text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#fe4f29]"
                       />
                     </div>
                     <div>
                       <button
                         type="button"
                         onClick={() => loadReportData(activeReport, selectedCourse, selectedSemester)}
-                        className="h-9 px-4 bg-[#80229a] hover:bg-[#6a1b82] text-white rounded-md text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="h-9 px-4 bg-[#fe4f29] hover:bg-[#e03e22] text-white rounded-md text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Search className="w-3.5 h-3.5" /> Search
                       </button>
@@ -727,21 +727,21 @@ export default function StudentReportsView({ onNavigate }: Props) {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-medium cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" /> Copy
                   </button>
                   <button
                     type="button"
                     onClick={handleDownloadCsv}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-medium cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" /> CSV
                   </button>
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-medium cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" /> Print
                   </button>
@@ -750,7 +750,7 @@ export default function StudentReportsView({ onNavigate }: Props) {
 
               {loading ? (
                 <div className="p-12 flex items-center justify-center gap-2 text-sm text-gray-500">
-                  <RefreshCw className="w-4 h-4 animate-spin text-[#80229a]" />
+                  <RefreshCw className="w-4 h-4 animate-spin text-[#fe4f29]" />
                   Loading report data...
                 </div>
               ) : (
@@ -777,7 +777,7 @@ export default function StudentReportsView({ onNavigate }: Props) {
                         </tr>
                       ) : (
                         tableRows.map((row, rIdx) => (
-                          <tr key={rIdx} className="hover:bg-purple-50/40">
+                          <tr key={rIdx} className="hover:bg-[#fff1ed]/40">
                             {row.map((cell, cIdx) => (
                               <td key={cIdx} className="px-4 py-2.5 text-gray-700 whitespace-nowrap">
                                 {cell}
@@ -796,7 +796,7 @@ export default function StudentReportsView({ onNavigate }: Props) {
       </div>
 
       {/* NLET ERP Footer */}
-      <footer className="bg-[#80229a] text-white text-center py-3 px-4 text-xs mt-8">
+      <footer className="bg-[#fe4f29] text-white text-center py-3 px-4 text-xs mt-8">
         Copyright © 2026 NLET. All rights reserved. <span className="font-semibold">Version (5.6)</span>
       </footer>
     </div>

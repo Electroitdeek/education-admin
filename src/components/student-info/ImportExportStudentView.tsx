@@ -341,7 +341,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
             <button
               type="button"
               onClick={() => onNavigate?.('student-update')}
-              className="text-[#80229a] hover:underline font-medium cursor-pointer"
+              className="text-[#fe4f29] hover:underline font-medium cursor-pointer"
             >
               Student Bulk Update
             </button>
@@ -365,7 +365,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
                 <select
                   value={selectedCourse}
                   onChange={(e) => setSelectedCourse(e.target.value)}
-                  className="w-full h-10 px-3 text-sm bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#80229a]/30 focus:border-[#80229a] text-gray-700"
+                  className="w-full h-10 px-3 text-sm bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30 focus:border-[#fe4f29] text-gray-700"
                 >
                   <option value="">Select Course</option>
                   {COURSES.map((c) => (
@@ -382,7 +382,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
                 <select
                   value={selectedSemester}
                   onChange={(e) => setSelectedSemester(e.target.value)}
-                  className="w-full h-10 px-3 text-sm bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#80229a]/30 focus:border-[#80229a] text-gray-700"
+                  className="w-full h-10 px-3 text-sm bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30 focus:border-[#fe4f29] text-gray-700"
                 >
                   <option value="">Select Semester</option>
                   {SEMESTERS.map((s) => (
@@ -399,7 +399,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
                 <button
                   type="button"
                   onClick={() => setFieldsDropdownOpen((o) => !o)}
-                  className="w-full min-h-10 px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-md flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#80229a]/30 focus:border-[#80229a] text-gray-700 text-left"
+                  className="w-full min-h-10 px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-md flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#fe4f29]/30 focus:border-[#fe4f29] text-gray-700 text-left"
                 >
                   <span className="truncate">
                     {selectedFields.length === 1
@@ -415,7 +415,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
                       <button
                         type="button"
                         onClick={selectAllFields}
-                        className="text-[#80229a] font-medium hover:underline cursor-pointer"
+                        className="text-[#fe4f29] font-medium hover:underline cursor-pointer"
                       >
                         Select All
                       </button>
@@ -432,7 +432,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
                       return (
                         <label
                           key={field.key}
-                          className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm cursor-pointer hover:bg-purple-50 ${
+                          className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm cursor-pointer hover:bg-[#fff1ed] ${
                             field.required ? 'opacity-80' : ''
                           }`}
                         >
@@ -441,11 +441,11 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
                             checked={checked}
                             disabled={field.required}
                             onChange={() => toggleField(field.key)}
-                            className="accent-[#80229a] rounded"
+                            className="accent-[#fe4f29] rounded"
                           />
                           <span className="text-gray-700">{field.label}</span>
                           {field.required && (
-                            <span className="ml-auto text-[10px] uppercase tracking-wide text-[#80229a] font-semibold">
+                            <span className="ml-auto text-[10px] uppercase tracking-wide text-[#fe4f29] font-semibold">
                               Required
                             </span>
                           )}
@@ -463,7 +463,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
                 type="button"
                 onClick={handleExportStudent}
                 disabled={exporting}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#80229a] hover:bg-[#6a1b82] text-white text-sm font-medium shadow-sm transition disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#fe4f29] hover:bg-[#e03e22] text-white text-sm font-medium shadow-sm transition disabled:opacity-60 cursor-pointer"
               >
                 {exporting ? (
                   <RefreshCw className="w-4 h-4 animate-spin" />
@@ -480,7 +480,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <FileSpreadsheet className="w-4 h-4 text-[#80229a]" />
+              <FileSpreadsheet className="w-4 h-4 text-[#fe4f29]" />
               <h2 className="text-base font-semibold text-gray-800">
                 Import Student (Bulk Update CSV)
               </h2>
@@ -501,7 +501,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
           </div>
 
           <div className="p-6 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-lg border border-dashed border-purple-300 bg-purple-50/40">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-lg border border-dashed border-[#ffb8a8] bg-[#fff1ed]/40">
               <div className="space-y-1">
                 <p className="text-sm font-medium text-gray-800">
                   Upload modified CSV exported from above
@@ -516,7 +516,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
                 </p>
               </div>
 
-              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white border border-[#80229a] text-[#80229a] hover:bg-purple-50 text-sm font-medium cursor-pointer shrink-0">
+              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white border border-[#fe4f29] text-[#fe4f29] hover:bg-[#fff1ed] text-sm font-medium cursor-pointer shrink-0">
                 <Upload className="w-4 h-4" />
                 {csvFileName ? csvFileName : 'Choose CSV File'}
                 <input
@@ -571,7 +571,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
                     type="button"
                     onClick={handleImportSubmit}
                     disabled={importing}
-                    className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-[#80229a] hover:bg-[#6a1b82] text-white text-sm font-medium shadow-sm transition disabled:opacity-60 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-[#fe4f29] hover:bg-[#e03e22] text-white text-sm font-medium shadow-sm transition disabled:opacity-60 cursor-pointer"
                   >
                     {importing ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -588,7 +588,7 @@ export default function ImportExportStudentView({ onNavigate }: Props) {
       </div>
 
       {/* NLET ERP Footer */}
-      <footer className="bg-[#80229a] text-white text-center py-3 px-4 text-xs mt-8">
+      <footer className="bg-[#fe4f29] text-white text-center py-3 px-4 text-xs mt-8">
         Copyright © 2026 NLET. All rights reserved. <span className="font-semibold">Version (5.6)</span>
       </footer>
     </div>

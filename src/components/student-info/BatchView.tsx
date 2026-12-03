@@ -244,15 +244,15 @@ export default function BatchView({ onNavigate }: Props) {
         </div>
 
         {/* Right Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
           <span
             onClick={() => onNavigate?.('student-admission')}
-            className="hover:text-[#80229a] cursor-pointer"
+            className="hover:text-[#fe4f29] cursor-pointer"
           >
             Student info
           </span>
           <span>/</span>
-          <span className="text-[#80229a] font-semibold">Batch</span>
+          <span className="text-[#fe4f29] font-semibold">Batch</span>
         </div>
       </div>
 
@@ -282,7 +282,7 @@ export default function BatchView({ onNavigate }: Props) {
                 placeholder="Enter name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] focus:border-[#80229a] bg-white text-xs text-slate-700 placeholder-slate-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] focus:border-[#fe4f29] bg-white text-xs text-slate-700 placeholder-slate-500"
               />
             </div>
 
@@ -296,7 +296,7 @@ export default function BatchView({ onNavigate }: Props) {
                 placeholder="Enter Start Date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] focus:border-[#80229a] bg-white text-xs text-slate-700 placeholder-slate-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] focus:border-[#fe4f29] bg-white text-xs text-slate-700 placeholder-slate-500"
               />
             </div>
 
@@ -310,7 +310,7 @@ export default function BatchView({ onNavigate }: Props) {
                 placeholder="Enter End Date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] focus:border-[#80229a] bg-white text-xs text-slate-700 placeholder-slate-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] focus:border-[#fe4f29] bg-white text-xs text-slate-700 placeholder-slate-500"
               />
             </div>
 
@@ -323,7 +323,7 @@ export default function BatchView({ onNavigate }: Props) {
                 placeholder=""
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#80229a] focus:border-[#80229a] bg-white text-xs text-slate-700 placeholder-slate-400 resize-none"
+                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#fe4f29] focus:border-[#fe4f29] bg-white text-xs text-slate-700 placeholder-slate-500 resize-none"
               />
             </div>
 
@@ -340,7 +340,7 @@ export default function BatchView({ onNavigate }: Props) {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded-md text-xs font-semibold transition shadow-xs cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded-md text-xs font-semibold transition shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {saving ? 'Saving...' : editingId ? 'Update' : 'Save'}
               </button>
@@ -362,28 +362,28 @@ export default function BatchView({ onNavigate }: Props) {
             <div className="flex items-center gap-1.5">
               <button
                 onClick={handleCopy}
-                className="p-1.5 rounded bg-[#80229a] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
+                className="p-1.5 rounded bg-[#fe4f29] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
                 title="Copy"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
               <button
                 onClick={handleExportCSV}
-                className="p-1.5 rounded bg-[#80229a] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
+                className="p-1.5 rounded bg-[#fe4f29] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
                 title="Excel / CSV"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={handleExportCSV}
-                className="p-1.5 rounded bg-[#80229a] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
+                className="p-1.5 rounded bg-[#fe4f29] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
                 title="Export Document"
               >
                 <FileText className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => window.print()}
-                className="p-1.5 rounded bg-[#80229a] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
+                className="p-1.5 rounded bg-[#fe4f29] text-white hover:bg-[#6c1c82] transition shadow-xs cursor-pointer"
                 title="Print"
               >
                 <Printer className="w-3.5 h-3.5" />
@@ -393,7 +393,7 @@ export default function BatchView({ onNavigate }: Props) {
               <div className="relative">
                 <button
                   onClick={() => setShowColMenu(!showColMenu)}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#80229a] text-white text-xs font-semibold hover:bg-[#6c1c82] transition cursor-pointer"
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#fe4f29] text-white text-xs font-semibold hover:bg-[#6c1c82] transition cursor-pointer"
                 >
                   <Columns className="w-3.5 h-3.5" />
                   <span>Column visibility ▾</span>
@@ -408,7 +408,7 @@ export default function BatchView({ onNavigate }: Props) {
                           onChange={() =>
                             setVisibleColumns({ ...visibleColumns, [col]: !val })
                           }
-                          className="rounded text-[#80229a] focus:ring-purple-200"
+                          className="rounded text-[#fe4f29] focus:ring-[#ffd5cb]"
                         />
                         <span>{col}</span>
                       </label>
@@ -428,7 +428,7 @@ export default function BatchView({ onNavigate }: Props) {
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="px-2 py-1 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#80229a] w-36 sm:w-44"
+                className="px-2 py-1 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#fe4f29] w-36 sm:w-44"
               />
             </div>
           </div>
@@ -445,7 +445,7 @@ export default function BatchView({ onNavigate }: Props) {
                     >
                       <div className="flex items-center gap-1">
                         <span>ID</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                        <ArrowUpDown className="w-3 h-3 text-slate-600" />
                       </div>
                     </th>
                   )}
@@ -469,16 +469,16 @@ export default function BatchView({ onNavigate }: Props) {
               <tbody className="divide-y divide-slate-100 text-xs">
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-slate-400">
+                    <td colSpan={6} className="py-8 text-center text-slate-600">
                       <div className="flex items-center justify-center gap-2">
-                        <RefreshCw className="w-4 h-4 animate-spin text-[#80229a]" />
+                        <RefreshCw className="w-4 h-4 animate-spin text-[#fe4f29]" />
                         <span>Loading batches...</span>
                       </div>
                     </td>
                   </tr>
                 ) : paginatedBatches.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-slate-400 font-medium">
+                    <td colSpan={6} className="py-8 text-center text-slate-600 font-medium">
                       No data available in table
                     </td>
                   </tr>
@@ -509,7 +509,7 @@ export default function BatchView({ onNavigate }: Props) {
                           </td>
                         )}
                         {visibleColumns.description && (
-                          <td className="py-3 px-4 text-slate-500">
+                          <td className="py-3 px-4 text-slate-600">
                             {b.description || '-'}
                           </td>
                         )}
@@ -519,7 +519,7 @@ export default function BatchView({ onNavigate }: Props) {
                               <button
                                 type="button"
                                 onClick={() => setOpenActionId(isActionOpen ? null : b._id)}
-                                className="inline-flex items-center gap-1 px-3 py-1 bg-[#80229a] hover:bg-[#6c1c82] text-white rounded text-xs font-medium transition cursor-pointer"
+                                className="inline-flex items-center gap-1 px-3 py-1 bg-[#fe4f29] hover:bg-[#6c1c82] text-white rounded text-xs font-medium transition cursor-pointer"
                               >
                                 <span>Action</span>
                                 <ChevronDown className="w-3 h-3" />
@@ -530,7 +530,7 @@ export default function BatchView({ onNavigate }: Props) {
                                 <div className="absolute right-4 mt-1 w-28 bg-white border border-slate-200 rounded-md shadow-lg py-1 z-30 text-xs text-left">
                                   <button
                                     onClick={() => handleEdit(b)}
-                                    className="w-full flex items-center gap-2 px-3 py-1.5 text-slate-700 hover:bg-purple-50 hover:text-[#80229a] transition cursor-pointer"
+                                    className="w-full flex items-center gap-2 px-3 py-1.5 text-slate-700 hover:bg-[#fff1ed] hover:text-[#fe4f29] transition cursor-pointer"
                                   >
                                     <Edit2 className="w-3 h-3" />
                                     <span>Edit</span>
@@ -556,7 +556,7 @@ export default function BatchView({ onNavigate }: Props) {
           </div>
 
           {/* Table Pagination Footer */}
-          <div className="p-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500 bg-white">
+          <div className="p-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600 bg-white">
             <div>
               Showing {totalEntries === 0 ? 0 : (currentPage - 1) * pageSize + 1} to{' '}
               {Math.min(currentPage * pageSize, totalEntries)} of {totalEntries} entries
@@ -576,7 +576,7 @@ export default function BatchView({ onNavigate }: Props) {
                   onClick={() => setCurrentPage(i + 1)}
                   className={`px-3 py-1 rounded transition cursor-pointer ${
                     currentPage === i + 1
-                      ? 'bg-[#80229a] text-white font-bold'
+                      ? 'bg-[#fe4f29] text-white font-bold'
                       : 'border border-slate-200 hover:bg-slate-50'
                   }`}
                 >
@@ -598,7 +598,7 @@ export default function BatchView({ onNavigate }: Props) {
       {/* ============================================================== */}
       {/* 3. FOOTER (EXACT COPYRIGHT NOTICE FROM SCREENSHOT)            */}
       {/* ============================================================== */}
-      <footer className="text-center text-xs text-slate-400 py-4">
+      <footer className="text-center text-xs text-slate-600 py-4">
         Copyright © 2026 NLET. All rights reserved. Version (5.6)
       </footer>
     </div>

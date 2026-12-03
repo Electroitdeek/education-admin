@@ -246,14 +246,14 @@ export default function SetupFrontOfficeView({
             Setup Front Office
           </h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <button
             onClick={() => onNavigate?.('dashboard')}
-            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             💼 Front Office
           </button>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
           <span className="font-semibold text-slate-800">Setup Front Office</span>
         </div>
       </div>
@@ -268,8 +268,8 @@ export default function SetupFrontOfficeView({
               onClick={() => setActiveTab(tab.id)}
               className={`pb-3 text-xs font-semibold whitespace-nowrap transition border-b-2 cursor-pointer ${
                 isActive
-                  ? 'border-[#80229a] text-[#80229a]'
-                  : 'border-transparent text-slate-500 hover:text-[#80229a]'
+                  ? 'border-[#fe4f29] text-[#fe4f29]'
+                  : 'border-transparent text-slate-600 hover:text-[#fe4f29]'
               }`}
             >
               {tab.label}
@@ -310,7 +310,7 @@ export default function SetupFrontOfficeView({
               <button
                 type="button"
                 onClick={handleCancel}
-                className="text-xs text-slate-400 hover:text-slate-600 underline cursor-pointer"
+                className="text-xs text-slate-600 hover:text-slate-600 underline cursor-pointer"
               >
                 Cancel
               </button>
@@ -334,7 +334,7 @@ export default function SetupFrontOfficeView({
                 placeholder={`Enter ${currentTab.singular}`}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 placeholder-slate-400 outline-none transition"
+                className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 placeholder-slate-500 outline-none transition"
               />
             </div>
 
@@ -346,7 +346,7 @@ export default function SetupFrontOfficeView({
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none resize-y transition"
+                className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none resize-y transition"
               />
             </div>
 
@@ -363,7 +363,7 @@ export default function SetupFrontOfficeView({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                className="px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Saving...' : editingId ? 'Update' : 'Save'}
               </button>
@@ -414,7 +414,7 @@ export default function SetupFrontOfficeView({
                 <button
                   type="button"
                   onClick={() => setShowColMenu(!showColMenu)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-white bg-[#80229a] hover:bg-[#68167f] rounded-lg shadow-sm transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-white bg-[#fe4f29] hover:bg-[#e03e22] rounded-lg shadow-sm transition cursor-pointer"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   Column visibility
@@ -423,14 +423,14 @@ export default function SetupFrontOfficeView({
 
                 {showColMenu && (
                   <div className="absolute left-0 top-full mt-1 w-44 bg-white border border-slate-200 rounded-xl shadow-xl z-50 p-2 space-y-1">
-                    <label className="flex items-center gap-2 px-2 py-1 text-xs text-slate-700 hover:bg-purple-50 rounded cursor-pointer">
+                    <label className="flex items-center gap-2 px-2 py-1 text-xs text-slate-700 hover:bg-[#fff1ed] rounded cursor-pointer">
                       <input
                         type="checkbox"
                         checked={visibleCols.description}
                         onChange={() =>
                           setVisibleCols((c) => ({ ...c, description: !c.description }))
                         }
-                        className="rounded text-[#80229a] h-3.5 w-3.5"
+                        className="rounded text-[#fe4f29] h-3.5 w-3.5"
                       />
                       Description
                     </label>
@@ -449,7 +449,7 @@ export default function SetupFrontOfficeView({
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#80229a] bg-white w-32 md:w-44"
+                className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#fe4f29] bg-white w-32 md:w-44"
                 placeholder=""
               />
             </div>
@@ -466,7 +466,7 @@ export default function SetupFrontOfficeView({
                   >
                     <div className="flex items-center gap-1">
                       {currentTab.singular.toUpperCase()}
-                      <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                      <ArrowUpDown className="h-3 w-3 text-slate-600" />
                     </div>
                   </th>
                   {visibleCols.description && (
@@ -485,19 +485,19 @@ export default function SetupFrontOfficeView({
                   <tr>
                     <td
                       colSpan={visibleCols.description ? 3 : 2}
-                      className="py-10 text-center text-slate-400 text-xs"
+                      className="py-10 text-center text-slate-600 text-xs"
                     >
                       {loading ? 'Loading...' : 'No data available in table'}
                     </td>
                   </tr>
                 ) : (
                   paginatedItems.map((item, idx) => (
-                    <tr key={item._id} className="hover:bg-purple-50/30 transition">
+                    <tr key={item._id} className="hover:bg-[#fff1ed]/30 transition">
                       <td className="px-4 py-3 font-medium text-slate-800">
                         {item.name}
                       </td>
                       {visibleCols.description && (
-                        <td className="px-4 py-3 text-slate-500">
+                        <td className="px-4 py-3 text-slate-600">
                           {item.description || '—'}
                         </td>
                       )}
@@ -509,7 +509,7 @@ export default function SetupFrontOfficeView({
                               e.stopPropagation();
                               setOpenActionId((prev) => (prev === item._id ? null : (item._id ?? null)));
                             }}
-                            className="inline-flex items-center gap-1 px-3 py-1 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition cursor-pointer select-none"
+                            className="inline-flex items-center gap-1 px-3 py-1 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition cursor-pointer select-none"
                           >
                             Action
                             <ChevronDown className={`h-3 w-3 transition-transform ${openActionId === item._id ? 'rotate-180' : ''}`} />
@@ -530,7 +530,7 @@ export default function SetupFrontOfficeView({
                                   setOpenActionId(null);
                                   handleEdit(item);
                                 }}
-                                className="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-slate-700 hover:bg-purple-50 hover:text-[#80229a] transition cursor-pointer"
+                                className="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-slate-700 hover:bg-[#fff1ed] hover:text-[#fe4f29] transition cursor-pointer"
                               >
                                 <Edit2 className="h-3.5 w-3.5 text-blue-500" />
                                 Edit
@@ -559,7 +559,7 @@ export default function SetupFrontOfficeView({
 
           {/* Pagination Footer */}
           <div className="flex items-center justify-between px-5 py-3 border-t border-slate-100 bg-slate-50/40">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Showing {filteredItems.length === 0 ? 0 : (page - 1) * pageSize + 1} to{' '}
               {Math.min(page * pageSize, filteredItems.length)} of {filteredItems.length} entries
             </p>
@@ -567,7 +567,7 @@ export default function SetupFrontOfficeView({
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-2 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+                className="px-2 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
               >
                 Previous
               </button>
@@ -577,8 +577,8 @@ export default function SetupFrontOfficeView({
                   onClick={() => setPage(pg)}
                   className={`w-6 h-6 rounded text-xs font-semibold flex items-center justify-center transition cursor-pointer ${
                     pg === page
-                      ? 'bg-[#80229a] text-white shadow-sm'
-                      : 'text-slate-700 hover:bg-purple-50'
+                      ? 'bg-[#fe4f29] text-white shadow-sm'
+                      : 'text-slate-700 hover:bg-[#fff1ed]'
                   }`}
                 >
                   {pg}
@@ -587,7 +587,7 @@ export default function SetupFrontOfficeView({
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="px-2 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+                className="px-2 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
               >
                 Next
               </button>

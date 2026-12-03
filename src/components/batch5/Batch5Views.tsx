@@ -41,7 +41,6 @@ export const BATCH5_VIEW_IDS = [
   'set-remove-session',
   'set-backup',
   'set-disabled-status',
-  'set-users',
   'set-student-privilege',
   'set-staff-privilege',
 ] as const;
@@ -103,7 +102,6 @@ const SETTING_RECORD_TYPES: Record<string, { title: string; recordType: string }
   'set-remove-session': { title: 'Remove Student Session', recordType: 'Remove Student Session' },
   'set-backup': { title: 'Backup / Restore', recordType: 'Backup / Restore' },
   'set-disabled-status': { title: 'Student Disabled Status', recordType: 'Student Disabled Status' },
-  'set-users': { title: 'Users', recordType: 'Users' },
   'set-student-privilege': { title: 'Student Privilege', recordType: 'Student Privilege' },
   'set-staff-privilege': { title: 'Staff Privilege', recordType: 'Staff Privilege' },
 };
@@ -592,7 +590,6 @@ export function Batch5ViewRenderer({ activeView }: { activeView: string }) {
     case 'set-remove-session':
     case 'set-backup':
     case 'set-disabled-status':
-    case 'set-users':
     case 'set-student-privilege':
     case 'set-staff-privilege': {
       const typeMap: Record<string, string> = {
@@ -605,7 +602,6 @@ export function Batch5ViewRenderer({ activeView }: { activeView: string }) {
         'set-remove-session': 'Remove Student Session',
         'set-backup': 'Backup / Restore',
         'set-disabled-status': 'Student Disabled Status',
-        'set-users': 'Users',
         'set-student-privilege': 'Student Privilege',
         'set-staff-privilege': 'Staff Privilege',
       };

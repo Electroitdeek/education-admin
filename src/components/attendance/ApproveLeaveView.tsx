@@ -314,7 +314,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
             <button
               type="button"
               onClick={() => onNavigate?.('student-attendance')}
-              className="inline-flex items-center gap-1.5 text-[#80229a] hover:underline font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[#fe4f29] hover:underline font-medium cursor-pointer"
             >
               <Calendar className="w-3.5 h-3.5" />
               Attendance
@@ -335,7 +335,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
             <button
               type="button"
               onClick={() => setIsAddOpen(true)}
-              className="px-4 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-medium shadow-xs transition cursor-pointer"
+              className="px-4 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-medium shadow-xs transition cursor-pointer"
             >
               Add Leave
             </button>
@@ -344,7 +344,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
           <div className="p-6 space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1 bg-[#80229a] rounded-md p-1 relative">
+              <div className="flex flex-wrap items-center gap-1 bg-[#fe4f29] rounded-md p-1 relative">
                 <button
                   type="button"
                   onClick={handleCopy}
@@ -390,7 +390,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
                     {Object.entries(visibleCols).map(([key, val]) => (
                       <label
                         key={key}
-                        className="flex items-center gap-2 px-2 py-1 hover:bg-purple-50 rounded cursor-pointer capitalize"
+                        className="flex items-center gap-2 px-2 py-1 hover:bg-[#fff1ed] rounded cursor-pointer capitalize"
                       >
                         <input
                           type="checkbox"
@@ -401,7 +401,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
                               [key]: !prev[key as keyof typeof prev],
                             }))
                           }
-                          className="accent-[#80229a]"
+                          className="accent-[#fe4f29]"
                         />
                         {key}
                       </label>
@@ -428,7 +428,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="h-8 px-2.5 border border-gray-300 rounded focus:outline-none focus:border-[#80229a]"
+                    className="h-8 px-2.5 border border-gray-300 rounded focus:outline-none focus:border-[#fe4f29]"
                   />
                 </div>
               </div>
@@ -453,7 +453,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
                   {loading ? (
                     <tr>
                       <td colSpan={8} className="px-4 py-10 text-center text-gray-500">
-                        <RefreshCw className="w-4 h-4 animate-spin inline mr-2 text-[#80229a]" />
+                        <RefreshCw className="w-4 h-4 animate-spin inline mr-2 text-[#fe4f29]" />
                         Loading leave applications...
                       </td>
                     </tr>
@@ -465,7 +465,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
                     </tr>
                   ) : (
                     displayedLeaves.map((leave) => (
-                      <tr key={leave._id} className="hover:bg-purple-50/30">
+                      <tr key={leave._id} className="hover:bg-[#fff1ed]/30">
                         {visibleCols.name && (
                           <td className="px-4 py-3 font-medium text-gray-800">
                             <div>{leave.studentName}</div>
@@ -541,7 +541,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
                                   setReplyStatus(leave.status);
                                 }}
                                 title="Reply / Update"
-                                className="p-1.5 rounded bg-purple-50 text-[#80229a] hover:bg-purple-100 cursor-pointer"
+                                className="p-1.5 rounded bg-[#fff1ed] text-[#fe4f29] hover:bg-[#fff1ed] cursor-pointer"
                               >
                                 <MessageSquare className="w-3.5 h-3.5" />
                               </button>
@@ -573,7 +573,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
             onSubmit={handleAddLeave}
             className="bg-white rounded-xl shadow-xl w-full max-w-lg overflow-hidden"
           >
-            <div className="px-5 py-4 bg-[#80229a] text-white flex items-center justify-between">
+            <div className="px-5 py-4 bg-[#fe4f29] text-white flex items-center justify-between">
               <span className="font-semibold text-sm">Add Student Leave</span>
               <button type="button" onClick={() => setIsAddOpen(false)} className="cursor-pointer">
                 <X className="w-4 h-4" />
@@ -688,7 +688,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold cursor-pointer"
               >
                 {submitting ? 'Saving...' : 'Save Leave'}
               </button>
@@ -704,7 +704,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
             onSubmit={handleSaveReply}
             className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden"
           >
-            <div className="px-5 py-4 bg-[#80229a] text-white flex items-center justify-between">
+            <div className="px-5 py-4 bg-[#fe4f29] text-white flex items-center justify-between">
               <span className="font-semibold text-sm">
                 Leave Reply — {replyModalLeave.studentName}
               </span>
@@ -752,7 +752,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded bg-[#80229a] hover:bg-[#6a1b82] text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-1.5 rounded bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold cursor-pointer"
               >
                 Save Reply
               </button>
@@ -762,7 +762,7 @@ export default function ApproveLeaveView({ onNavigate }: Props) {
       )}
 
       {/* NLET ERP Footer */}
-      <footer className="bg-[#80229a] text-white text-center py-3 px-4 text-xs mt-8">
+      <footer className="bg-[#fe4f29] text-white text-center py-3 px-4 text-xs mt-8">
         Copyright © 2026 NLET. All rights reserved. <span className="font-semibold">Version (5.6)</span>
       </footer>
     </div>

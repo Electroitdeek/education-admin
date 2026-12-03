@@ -58,7 +58,7 @@ function StatusBadge({ value }: { value?: string }) {
   ) {
     cls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
   } else if (['generated', 'open', 'shortlisted', 'interviewed', 'half day', 'late'].includes(lower)) {
-    cls = 'bg-purple-50 text-[#80229a] border-purple-200';
+    cls = 'bg-[#fff1ed] text-[#fe4f29] border-[#ffb8a8]';
   } else if (['inactive', 'failed', 'absent', 'rejected', 'closed', 'archived'].includes(lower)) {
     cls = 'bg-rose-50 text-rose-700 border-rose-200';
   }
@@ -235,7 +235,7 @@ function SendEmailSmsView() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
             Communicate / Send Email / SMS
           </p>
           <h2 className="text-lg font-bold text-slate-800">Send Email / SMS</h2>
@@ -252,7 +252,7 @@ function SendEmailSmsView() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200/80 shadow-sm p-5">
           <h3 className="text-sm font-bold text-slate-800 pb-3 mb-4 border-b border-slate-100 flex items-center gap-2">
-            <Send className="h-4 w-4 text-[#80229a]" /> Compose Message
+            <Send className="h-4 w-4 text-[#fe4f29]" /> Compose Message
           </h3>
 
           <form onSubmit={handleSend} className="space-y-3.5">
@@ -266,7 +266,7 @@ function SendEmailSmsView() {
                 value={form.title}
                 onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
                 placeholder="e.g. Exam Schedule Notification"
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]-500/20 focus:border-[#fe4f29]-500"
               />
             </div>
 
@@ -282,7 +282,7 @@ function SendEmailSmsView() {
                     onClick={() => setForm((p) => ({ ...p, type: channel }))}
                     className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition ${
                       form.type === channel
-                        ? 'bg-[#80229a] text-white border-[#80229a]'
+                        ? 'bg-[#fe4f29] text-white border-[#fe4f29]'
                         : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
                     }`}
                   >
@@ -307,7 +307,7 @@ function SendEmailSmsView() {
                     onClick={() => setForm((p) => ({ ...p, recipients: preset }))}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition ${
                       form.recipients === preset
-                        ? 'bg-purple-50 text-[#80229a] border-purple-200'
+                        ? 'bg-[#fff1ed] text-[#fe4f29] border-[#ffb8a8]'
                         : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -321,7 +321,7 @@ function SendEmailSmsView() {
                 value={form.recipients}
                 onChange={(e) => setForm((p) => ({ ...p, recipients: e.target.value }))}
                 placeholder="All Students, or comma-separated emails/phones"
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]-500/20 focus:border-[#fe4f29]-500"
               />
             </div>
 
@@ -335,7 +335,7 @@ function SendEmailSmsView() {
                 value={form.message}
                 onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
                 placeholder="Write your announcement or message here..."
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]-500/20 focus:border-[#fe4f29]-500"
               />
             </div>
 
@@ -346,14 +346,14 @@ function SendEmailSmsView() {
                 value={form.sentBy}
                 onChange={(e) => setForm((p) => ({ ...p, sentBy: e.target.value }))}
                 placeholder="Admin / Principal"
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fe4f29]-500/20 focus:border-[#fe4f29]-500"
               />
             </div>
 
             <button
               type="submit"
               disabled={sending}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#80229a] hover:bg-[#6b1a82] text-white text-xs font-semibold transition disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#fe4f29] hover:bg-[#6b1a82] text-white text-xs font-semibold transition disabled:opacity-60"
             >
               <Send className="h-3.5 w-3.5" />
               {sending ? 'Sending...' : `Send ${form.type}`}
@@ -365,13 +365,13 @@ function SendEmailSmsView() {
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100">
             <h3 className="text-sm font-bold text-slate-800">Recent Sent Messages</h3>
             <div className="relative">
-              <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="h-3.5 w-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search sent logs..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg w-52 focus:outline-none focus:border-purple-500"
+                className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg w-52 focus:outline-none focus:border-[#fe4f29]-500"
               />
             </div>
           </div>
@@ -379,7 +379,7 @@ function SendEmailSmsView() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                   <th className="px-3 py-2.5">#</th>
                   <th className="px-3 py-2.5">Title</th>
                   <th className="px-3 py-2.5">Channel</th>
@@ -391,20 +391,20 @@ function SendEmailSmsView() {
               <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-slate-400">
+                    <td colSpan={6} className="py-8 text-center text-slate-600">
                       Loading...
                     </td>
                   </tr>
                 ) : filteredLogs.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-slate-400">
+                    <td colSpan={6} className="py-8 text-center text-slate-600">
                       No sent messages found
                     </td>
                   </tr>
                 ) : (
                   filteredLogs.slice(0, 15).map((item, idx) => (
                     <tr key={item._id || idx} className="hover:bg-slate-50/80 transition">
-                      <td className="px-3 py-2.5 text-slate-400">{idx + 1}</td>
+                      <td className="px-3 py-2.5 text-slate-600">{idx + 1}</td>
                       <td className="px-3 py-2.5 font-medium text-slate-800">{item.title || '-'}</td>
                       <td className="px-3 py-2.5">{item.type || '-'}</td>
                       <td className="px-3 py-2.5">{item.recipients || '-'}</td>
@@ -418,7 +418,7 @@ function SendEmailSmsView() {
               </tbody>
             </table>
           </div>
-          <div className="mt-3 text-xs text-slate-500">
+          <div className="mt-3 text-xs text-slate-600">
             Showing {Math.min(filteredLogs.length, 15)} of {logs.length} sent messages
           </div>
         </div>

@@ -16,6 +16,10 @@ import {
   X,
   ArrowUpDown,
 } from 'lucide-react';
+import { authFetch } from '@/lib/api';
+import { useAdminUser } from '@/lib/use-admin-user';
+import { filterByLinkedAdmissionNo } from '@/lib/child-scope';
+import { isChildScopedUser } from '@/lib/permissions';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3045';
 const ENDPOINT = `${API}/fees-collection/collect-fee`;
@@ -79,6 +83,9 @@ export default function CollectFeeView({
 }: {
   onNavigate?: (view: string) => void;
 } = {}) {
+  const adminUser = useAdminUser();
+  const childScoped = isChildScopedUser(adminUser);
+
   // Search Criteria State matching Screenshot
   const [selectedCourse, setSelectedCourse] = useState<string>('');
   const [selectedSemester, setSelectedSemester] = useState<string>('');
@@ -156,16 +163,20 @@ export default function CollectFeeView({
       if (params?.semester && params.semester !== 'Select Semester') q.append('semester', params.semester);
       if (params?.keyword?.trim()) q.append('keyword', params.keyword.trim());
 
-      const res = await fetch(`${ENDPOINT}?${q.toString()}`);
+      const res = await authFetch(`${ENDPOINT}?${q.toString()}`);
       if (res.ok) {
         const data = await res.json();
-        setRecords(Array.isArray(data) ? data : []);
+        const rows = Array.isArray(data) ? data : [];
+        setRecords(filterByLinkedAdmissionNo(adminUser, rows, 'admissionNo'));
+      } else {
+        setRecords([]);
       }
     } catch {
       // offline / api error
+      setRecords([]);
     }
     setLoading(false);
-  }, []);
+  }, [adminUser]);
 
   useEffect(() => {
     fetchRecords();
@@ -223,7 +234,7 @@ export default function CollectFeeView({
     setModalError('');
 
     try {
-      const res = await fetch(`${ENDPOINT}/${selectedRecord._id}/collect`, {
+      const res = await authFetch(`${ENDPOINT}/${selectedRecord._id}/collect`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -263,7 +274,7 @@ export default function CollectFeeView({
     }
 
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await authFetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newFee),
@@ -321,21 +332,21 @@ export default function CollectFeeView({
       {/* ─── Breadcrumb & Title Bar ─────────────────────────────── */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="h-7 w-7 rounded-lg bg-[#80229a] text-white flex items-center justify-center shadow-sm">
+          <div className="h-7 w-7 rounded-lg bg-[#fe4f29] text-white flex items-center justify-center shadow-sm">
             <HandCoins className="h-4 w-4" />
           </div>
           <h1 className="text-lg md:text-xl font-bold text-slate-800 tracking-tight">
             Collect Fee
           </h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <button
             onClick={() => onNavigate?.('dashboard')}
-            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#80229a] transition cursor-pointer"
+            className="flex items-center gap-1 font-medium text-slate-600 hover:text-[#fe4f29] transition cursor-pointer"
           >
             👛 Fees Collection
           </button>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
           <span className="font-semibold text-slate-800">Collect Fee</span>
         </div>
       </div>
@@ -359,17 +370,24 @@ export default function CollectFeeView({
             </h2>
           </div>
           <div className="flex items-center gap-2">
+            {!childScoped && (
             <button
               onClick={() => setShowAddModal(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Student Fee
             </button>
+            )}
+            {childScoped && (
+              <span className="text-[11px] font-semibold text-[#c9341c] bg-[#fff7f4] border border-[#ffd5cb] rounded-lg px-2.5 py-1">
+                View only — your linked fee records
+              </span>
+            )}
             {(selectedCourse || selectedSemester || keyword) && (
               <button
                 onClick={handleReset}
-                className="text-xs text-slate-400 hover:text-slate-600 underline cursor-pointer"
+                className="text-xs text-slate-600 hover:text-slate-600 underline cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -389,7 +407,7 @@ export default function CollectFeeView({
                 <select
                   value={selectedCourse}
                   onChange={(e) => setSelectedCourse(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
+                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
                 >
                   <option value="">Select Course</option>
                   {COURSES.map((c) => (
@@ -407,7 +425,7 @@ export default function CollectFeeView({
                 <select
                   value={selectedSemester}
                   onChange={(e) => setSelectedSemester(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
+                  className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 outline-none transition appearance-none cursor-pointer"
                 >
                   <option value="">Select Semester</option>
                   {SEMESTERS.map((s) => (
@@ -422,7 +440,7 @@ export default function CollectFeeView({
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                className="flex items-center gap-1.5 px-5 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
+                className="flex items-center gap-1.5 px-5 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
               >
                 <Search className="h-3.5 w-3.5" />
                 Search
@@ -441,14 +459,14 @@ export default function CollectFeeView({
                 placeholder="Search by Admission no , Student Nam"
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-700 placeholder-slate-400 outline-none transition"
+                className="w-full px-3.5 py-2.5 text-xs border border-slate-200 focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-700 placeholder-slate-500 outline-none transition"
               />
             </div>
 
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                className="flex items-center gap-1.5 px-5 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
+                className="flex items-center gap-1.5 px-5 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
               >
                 <Search className="h-3.5 w-3.5" />
                 Search
@@ -484,7 +502,7 @@ export default function CollectFeeView({
                 >
                   <div className="flex items-center gap-1">
                     ADMISSION NO
-                    <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                    <ArrowUpDown className="h-3 w-3 text-slate-600" />
                   </div>
                 </th>
                 <th
@@ -496,7 +514,7 @@ export default function CollectFeeView({
                 >
                   <div className="flex items-center gap-1">
                     STUDENT NAME
-                    <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                    <ArrowUpDown className="h-3 w-3 text-slate-600" />
                   </div>
                 </th>
                 <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700">
@@ -514,7 +532,7 @@ export default function CollectFeeView({
                 >
                   <div className="flex items-center justify-end gap-1">
                     TOTAL (₹)
-                    <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                    <ArrowUpDown className="h-3 w-3 text-slate-600" />
                   </div>
                 </th>
                 <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700 text-right">
@@ -529,7 +547,7 @@ export default function CollectFeeView({
                 >
                   <div className="flex items-center justify-end gap-1">
                     BALANCE (₹)
-                    <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                    <ArrowUpDown className="h-3 w-3 text-slate-600" />
                   </div>
                 </th>
                 <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-700 text-center">
@@ -544,26 +562,26 @@ export default function CollectFeeView({
             <tbody className="divide-y divide-slate-100">
               {paginatedRecords.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-slate-400 text-xs font-medium">
+                  <td colSpan={9} className="py-12 text-center text-slate-600 text-xs font-medium">
                     {loading ? 'Loading...' : 'No fee records found for current criteria'}
                   </td>
                 </tr>
               ) : (
                 paginatedRecords.map((r) => (
-                  <tr key={r._id} className="hover:bg-purple-50/30 transition">
-                    <td className="px-4 py-3 font-semibold text-[#80229a]">
+                  <tr key={r._id} className="hover:bg-[#fff1ed]/30 transition">
+                    <td className="px-4 py-3 font-semibold text-[#fe4f29]">
                       {r.admissionNo}
                     </td>
                     <td className="px-4 py-3 font-medium text-slate-800">
                       <div>{r.studentName}</div>
-                      <div className="text-[11px] text-slate-400">{r.fatherName || r.phone}</div>
+                      <div className="text-[11px] text-slate-600">{r.fatherName || r.phone}</div>
                     </td>
                     <td className="px-4 py-3 text-slate-600 font-mono">
                       {r.rollNo || '—'}
                     </td>
                     <td className="px-4 py-3 text-slate-600">
                       <div className="font-medium text-slate-700">{r.course}</div>
-                      <div className="text-[11px] text-slate-400">{r.semester}</div>
+                      <div className="text-[11px] text-slate-600">{r.semester}</div>
                     </td>
                     <td className="px-4 py-3 text-right font-medium text-slate-700">
                       ₹{Number(r.totalFees).toLocaleString()}
@@ -593,17 +611,21 @@ export default function CollectFeeView({
                             Receipt
                           </button>
                         )}
-                        {r.balance > 0 ? (
+                        {!childScoped && r.balance > 0 ? (
                           <button
                             onClick={() => openCollect(r)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
                           >
                             <HandCoins className="h-3.5 w-3.5" />
                             Collect Fees
                           </button>
                         ) : (
                           <span className="text-xs text-emerald-600 font-semibold px-2 py-1 bg-emerald-50 rounded-lg">
-                            ✓ Completed
+                            {childScoped
+                              ? r.balance > 0
+                                ? `Due ₹${r.balance.toLocaleString('en-IN')}`
+                                : '✓ Paid'
+                              : '✓ Completed'}
                           </span>
                         )}
                       </div>
@@ -617,7 +639,7 @@ export default function CollectFeeView({
 
         {/* Pagination Footer */}
         <div className="flex items-center justify-between px-5 py-3 border-t border-slate-100 bg-slate-50/40">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Showing {sortedRecords.length === 0 ? 0 : (page - 1) * pageSize + 1} to{' '}
             {Math.min(page * pageSize, sortedRecords.length)} of {sortedRecords.length} entries
           </p>
@@ -625,7 +647,7 @@ export default function CollectFeeView({
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+              className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
             >
               Previous
             </button>
@@ -635,8 +657,8 @@ export default function CollectFeeView({
                 onClick={() => setPage(pg)}
                 className={`w-7 h-7 rounded text-xs font-semibold flex items-center justify-center transition cursor-pointer ${
                   pg === page
-                    ? 'bg-[#80229a] text-white shadow-sm'
-                    : 'text-slate-700 hover:bg-purple-50'
+                    ? 'bg-[#fe4f29] text-white shadow-sm'
+                    : 'text-slate-700 hover:bg-[#fff1ed]'
                 }`}
               >
                 {pg}
@@ -645,7 +667,7 @@ export default function CollectFeeView({
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="px-2.5 py-1 text-slate-600 hover:text-[#80229a] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
+              className="px-2.5 py-1 text-slate-600 hover:text-[#fe4f29] disabled:opacity-40 disabled:hover:text-slate-600 font-medium transition cursor-pointer"
             >
               Next
             </button>
@@ -654,7 +676,7 @@ export default function CollectFeeView({
       </div>
 
       {/* ─── Footer Branding Matching Screenshot ──────────────────── */}
-      <div className="text-center text-xs text-slate-400 py-3">
+      <div className="text-center text-xs text-slate-600 py-3">
         Copyright © 2026 NLET. All rights reserved. Version (5.6)
       </div>
 
@@ -665,7 +687,7 @@ export default function CollectFeeView({
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-[#80229a] text-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-[#fe4f29] text-white">
               <div className="flex items-center gap-2">
                 <HandCoins className="h-5 w-5" />
                 <h3 className="font-bold text-sm md:text-base">Collect Fee Payment</h3>
@@ -679,13 +701,13 @@ export default function CollectFeeView({
             </div>
 
             {/* Student Summary Card */}
-            <div className="p-5 bg-purple-50/40 border-b border-purple-100 flex items-center justify-between text-xs">
+            <div className="p-5 bg-[#fff1ed]/40 border-b border-[#ffd5cb] flex items-center justify-between text-xs">
               <div>
                 <p className="font-bold text-slate-800 text-sm">{selectedRecord.studentName}</p>
-                <p className="text-slate-500 font-mono mt-0.5">{selectedRecord.admissionNo} • {selectedRecord.course}</p>
+                <p className="text-slate-600 font-mono mt-0.5">{selectedRecord.admissionNo} • {selectedRecord.course}</p>
               </div>
               <div className="text-right">
-                <p className="text-slate-400 text-[10px] uppercase font-bold">Remaining Balance</p>
+                <p className="text-slate-600 text-[10px] uppercase font-bold">Remaining Balance</p>
                 <p className="text-rose-600 font-extrabold text-base">₹{selectedRecord.balance.toLocaleString()}</p>
               </div>
             </div>
@@ -710,7 +732,7 @@ export default function CollectFeeView({
                     max={selectedRecord.balance}
                     value={collectAmount}
                     onChange={(e) => setCollectAmount(Number(e.target.value))}
-                    className="w-full px-3.5 py-2 text-xs border border-purple-300 focus:border-[#80229a] focus:ring-1 focus:ring-[#80229a]/20 rounded-xl bg-white text-slate-800 font-bold outline-none"
+                    className="w-full px-3.5 py-2 text-xs border border-[#ffb8a8] focus:border-[#fe4f29] focus:ring-1 focus:ring-[#fe4f29]/20 rounded-xl bg-white text-slate-800 font-bold outline-none"
                   />
                 </div>
 
@@ -721,7 +743,7 @@ export default function CollectFeeView({
                   <select
                     value={paymentMode}
                     onChange={(e) => setPaymentMode(e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#80229a] rounded-xl bg-white text-slate-700 outline-none"
+                    className="w-full px-3.5 py-2 text-xs border border-slate-200 focus:border-[#fe4f29] rounded-xl bg-white text-slate-700 outline-none"
                   >
                     {PAYMENT_MODES.map((m) => (
                       <option key={m} value={m}>
@@ -783,7 +805,7 @@ export default function CollectFeeView({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 disabled:opacity-50"
+                  className="px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm transition active:scale-95 disabled:opacity-50"
                 >
                   {isSubmitting ? 'Processing...' : 'Pay & Generate Receipt'}
                 </button>
@@ -799,7 +821,7 @@ export default function CollectFeeView({
       {showAddModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-[#80229a] text-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-[#fe4f29] text-white">
               <h3 className="font-bold text-sm md:text-base">Add Student Fee Structure</h3>
               <button
                 onClick={() => setShowAddModal(false)}
@@ -906,7 +928,7 @@ export default function CollectFeeView({
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-[#80229a] hover:bg-[#68167f] text-white text-xs font-semibold rounded-lg shadow-sm"
+                  className="px-6 py-2 bg-[#fe4f29] hover:bg-[#e03e22] text-white text-xs font-semibold rounded-lg shadow-sm"
                 >
                   Save Record
                 </button>
@@ -923,14 +945,14 @@ export default function CollectFeeView({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
           <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 animate-in fade-in zoom-in-95 duration-150">
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#80229a] to-[#601575] px-6 py-4 text-white flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#fe4f29] to-[#601575] px-6 py-4 text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
                   <CheckCircle2 className="h-5 w-5 text-emerald-300" />
                 </div>
                 <div>
                   <h3 className="font-bold text-sm md:text-base leading-tight">Fee Payment Receipt</h3>
-                  <p className="text-[11px] text-purple-200">Official Student Payment Acknowledgment</p>
+                  <p className="text-[11px] text-orange-100">Official Student Payment Acknowledgment</p>
                 </div>
               </div>
               <button
@@ -947,27 +969,27 @@ export default function CollectFeeView({
                 <h4 className="text-sm font-bold text-slate-800 tracking-wide uppercase">
                   Electro Institute of Nursing & Paramedical Sciences
                 </h4>
-                <p className="text-[11px] text-slate-500">Affiliated to RUHS & Rajasthan Nursing Council</p>
-                <div className="inline-block mt-2 px-3.5 py-1 bg-purple-50 text-[#80229a] border border-purple-200 rounded-full font-mono font-bold text-xs">
+                <p className="text-[11px] text-slate-600">Affiliated to RUHS & Rajasthan Nursing Council</p>
+                <div className="inline-block mt-2 px-3.5 py-1 bg-[#fff1ed] text-[#fe4f29] border border-[#ffb8a8] rounded-full font-mono font-bold text-xs">
                   RECEIPT NO: {receiptData.receiptNo || 'RCP-GENERATED'}
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
                 <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400 block">Student Name</span>
+                  <span className="text-[10px] uppercase font-semibold text-slate-600 block">Student Name</span>
                   <span className="font-bold text-slate-800">{receiptData.studentName}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400 block">Admission No</span>
+                  <span className="text-[10px] uppercase font-semibold text-slate-600 block">Admission No</span>
                   <span className="font-mono text-slate-800 font-semibold">{receiptData.admissionNo}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400 block">Course & Year</span>
+                  <span className="text-[10px] uppercase font-semibold text-slate-600 block">Course & Year</span>
                   <span className="font-medium text-slate-800">{receiptData.course} ({receiptData.semester})</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400 block">Payment Date</span>
+                  <span className="text-[10px] uppercase font-semibold text-slate-600 block">Payment Date</span>
                   <span className="font-medium text-slate-800">{receiptData.paymentDate || 'Today'}</span>
                 </div>
               </div>
@@ -975,7 +997,7 @@ export default function CollectFeeView({
               {/* Amount Breakdown */}
               <div className="space-y-1.5 pt-1">
                 <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500">Total Course Fee:</span>
+                  <span className="text-slate-600">Total Course Fee:</span>
                   <span className="font-semibold text-slate-700">₹{Number(receiptData.totalFees).toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-slate-100 bg-emerald-50/60 px-2 rounded">
@@ -983,22 +1005,22 @@ export default function CollectFeeView({
                   <span className="font-bold text-emerald-700 text-sm">₹{Number(receiptData.paidFees).toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500">Payment Mode:</span>
+                  <span className="text-slate-600">Payment Mode:</span>
                   <span className="font-semibold text-slate-800 uppercase">{receiptData.paymentMode || 'Cash'}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500">Remaining Balance:</span>
+                  <span className="text-slate-600">Remaining Balance:</span>
                   <span className="font-bold text-rose-600">₹{Number(receiptData.balance).toLocaleString()}</span>
                 </div>
                 {receiptData.note && (
-                  <div className="flex justify-between py-1 text-slate-500 italic">
+                  <div className="flex justify-between py-1 text-slate-600 italic">
                     <span>Note / Remarks:</span>
                     <span>{receiptData.note}</span>
                   </div>
                 )}
               </div>
 
-              <div className="text-center text-[10px] text-slate-400 pt-2 border-t border-slate-100">
+              <div className="text-center text-[10px] text-slate-600 pt-2 border-t border-slate-100">
                 Official computer-generated fee acknowledgment receipt. Gangapur City, Rajasthan.
               </div>
             </div>
@@ -1015,7 +1037,7 @@ export default function CollectFeeView({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#80229a] hover:bg-[#68167f] rounded-xl shadow-sm transition active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#fe4f29] hover:bg-[#e03e22] rounded-xl shadow-sm transition active:scale-95 cursor-pointer"
               >
                 <Printer className="h-4 w-4" />
                 Print Receipt

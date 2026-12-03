@@ -198,16 +198,16 @@ export default function QuestionBankView({ onNavigate }: Props) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
         <div>
           <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <HelpCircle className="w-7 h-7 text-[#80229a]" />
+            <HelpCircle className="w-7 h-7 text-[#fe4f29]" />
             Question Bank
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Online Examination / Repository • Multiple Choice Question Bank by Subject & Difficulty
           </p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-[#80229a] hover:bg-[#6c1b82] text-white rounded-md text-sm font-semibold shadow-sm transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-[#fe4f29] hover:bg-[#6c1b82] text-white rounded-md text-sm font-semibold shadow-sm transition-colors"
         >
           <Plus className="w-4 h-4" />
           Add Question
@@ -220,7 +220,7 @@ export default function QuestionBankView({ onNavigate }: Props) {
           <select
             value={subjectFilter}
             onChange={(e) => setSubjectFilter(e.target.value)}
-            className="text-xs border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none bg-white font-medium"
+            className="text-xs border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none bg-white font-medium"
           >
             <option value="All">All Subjects</option>
             {subjects.map((s) => (
@@ -233,7 +233,7 @@ export default function QuestionBankView({ onNavigate }: Props) {
           <select
             value={levelFilter}
             onChange={(e) => setLevelFilter(e.target.value)}
-            className="text-xs border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none bg-white font-medium"
+            className="text-xs border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none bg-white font-medium"
           >
             <option value="All">All Levels</option>
             <option value="Easy">Easy</option>
@@ -243,13 +243,13 @@ export default function QuestionBankView({ onNavigate }: Props) {
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-slate-600 absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search questions..."
-            className="w-full text-xs border border-slate-300 rounded-md pl-8 pr-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none"
+            className="w-full text-xs border border-slate-300 rounded-md pl-8 pr-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none"
           />
         </div>
       </div>
@@ -257,30 +257,30 @@ export default function QuestionBankView({ onNavigate }: Props) {
       {/* Questions List */}
       <div className="space-y-4">
         {loading ? (
-          <div className="text-center py-16 text-slate-400">Loading question bank...</div>
+          <div className="text-center py-16 text-slate-600">Loading question bank...</div>
         ) : filteredQuestions.length === 0 ? (
-          <div className="bg-white rounded-xl border border-slate-200 p-12 text-center text-slate-400">
+          <div className="bg-white rounded-xl border border-slate-200 p-12 text-center text-slate-600">
             No questions found. Click "Add Question" to build your question bank.
           </div>
         ) : (
           filteredQuestions.map((q, idx) => (
             <div
               key={q._id}
-              className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3 hover:border-purple-300 transition-colors"
+              className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3 hover:border-[#ffb8a8] transition-colors"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2.5">
-                  <span className="font-bold text-sm text-[#80229a] bg-purple-50 px-2 py-0.5 rounded">
+                  <span className="font-bold text-sm text-[#fe4f29] bg-[#fff1ed] px-2 py-0.5 rounded">
                     Q{idx + 1}.
                   </span>
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm">{q.question}</h3>
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                      <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
                         {q.subject}
                       </span>
                       {getLevelBadge(q.level)}
-                      <span className="text-[11px] text-slate-400 font-medium">
+                      <span className="text-[11px] text-slate-600 font-medium">
                         {q.marks} Mark{q.marks === 1 ? '' : 's'}
                       </span>
                     </div>
@@ -289,7 +289,7 @@ export default function QuestionBankView({ onNavigate }: Props) {
 
                 <button
                   onClick={() => handleDelete(q._id)}
-                  className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors shrink-0"
+                  className="p-1.5 text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors shrink-0"
                   title="Delete Question"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -342,7 +342,7 @@ export default function QuestionBankView({ onNavigate }: Props) {
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="px-6 py-4 bg-gradient-to-r from-[#80229a] to-[#a832c0] text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-gradient-to-r from-[#fe4f29] to-[#a832c0] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <HelpCircle className="w-5 h-5" />
                 <h3 className="font-bold text-lg">Add Question to Bank</h3>
@@ -362,7 +362,7 @@ export default function QuestionBankView({ onNavigate }: Props) {
                   <select
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none bg-white font-medium"
+                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none bg-white font-medium"
                   >
                     {subjects.map((s) => (
                       <option key={s._id} value={s.name}>
@@ -376,7 +376,7 @@ export default function QuestionBankView({ onNavigate }: Props) {
                   <select
                     value={formData.level}
                     onChange={(e) => setFormData({ ...formData, level: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none bg-white font-medium"
+                    className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none bg-white font-medium"
                   >
                     <option value="Easy">Easy</option>
                     <option value="Medium">Medium</option>
@@ -395,7 +395,7 @@ export default function QuestionBankView({ onNavigate }: Props) {
                   value={formData.question}
                   onChange={(e) => setFormData({ ...formData, question: e.target.value })}
                   placeholder="Enter multiple choice question..."
-                  className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#80229a] focus:outline-none resize-none"
+                  className="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none resize-none"
                 />
               </div>
 
@@ -418,7 +418,7 @@ export default function QuestionBankView({ onNavigate }: Props) {
                         name="correctAnswer"
                         checked={formData.correctAnswer === opt.key}
                         onChange={() => setFormData({ ...formData, correctAnswer: opt.key })}
-                        className="text-[#80229a] focus:ring-[#80229a]"
+                        className="text-[#fe4f29] focus:ring-[#fe4f29]"
                         title="Mark as correct answer"
                       />
                       <span className="text-xs font-bold text-slate-700 w-16">{opt.label}:</span>
@@ -429,7 +429,7 @@ export default function QuestionBankView({ onNavigate }: Props) {
                       value={(formData as any)[opt.key]}
                       onChange={(e) => setFormData({ ...formData, [opt.key]: e.target.value })}
                       placeholder={`Enter ${opt.label}...`}
-                      className="flex-1 text-xs border border-slate-300 rounded px-3 py-1.5 focus:ring-2 focus:ring-[#80229a] focus:outline-none"
+                      className="flex-1 text-xs border border-slate-300 rounded px-3 py-1.5 focus:ring-2 focus:ring-[#fe4f29] focus:outline-none"
                     />
                   </div>
                 ))}
@@ -446,7 +446,7 @@ export default function QuestionBankView({ onNavigate }: Props) {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 bg-[#80229a] hover:bg-[#6c1b82] text-white text-sm font-semibold rounded-md shadow-md transition-colors disabled:opacity-60"
+                  className="px-5 py-2 bg-[#fe4f29] hover:bg-[#6c1b82] text-white text-sm font-semibold rounded-md shadow-md transition-colors disabled:opacity-60"
                 >
                   {saving ? 'Saving...' : 'Save Question'}
                 </button>
