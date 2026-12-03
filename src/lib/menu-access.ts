@@ -3,7 +3,7 @@ import {
   hasPermission,
   isChildScopedUser,
   isInstitutionAdminUser,
-  isSuperAdminUser,
+  isInstitutionCreatorUser,
 } from '@/lib/permissions';
 
 export type MenuChild = { id: string; label: string };
@@ -48,32 +48,12 @@ export const MENU_MODULE_MAP: Record<string, string> = {
   'System Setting': 'system-setting',
 };
 
-/** Explicit submenu allow-lists for restricted roles. `*` = all children of that menu. */
+/** Explicit submenu allow-lists for restricted campus roles. `*` = all children of that menu. */
 const ROLE_SUBMENU_ALLOW: Record<string, Record<string, string[] | '*'>> = {
-  'Super Admin': {
-    'Schools & Colleges': [
-      'set-institutions',
-      'set-logins',
-      'set-users',
-      'set-roles',
-    ],
-    'System Setting': [
-      'set-institutions',
-      'set-logins',
-      'set-roles',
-      'set-users',
-      'set-backup',
-      'set-configurations',
-      'set-general',
-    ],
-    Subscription: '*',
-    Report: ['rep-activity', 'rep-app-login'],
-  },
   Parent: {
     'Student Info': ['student-details'],
     Attendance: ['attendance-report'],
     Academics: ['class-timetable', 'daily-timetable'],
-    // Only scoped fee ledger (auth + admissionNo filter). Aggregate reports stay staff-only.
     'Fees Collection': ['collect-fee'],
     Examinations: ['report-card', 'admit-card'],
     Communicate: ['comm-notice'],
@@ -162,40 +142,105 @@ const ROLE_SUBMENU_ALLOW: Record<string, Record<string, string[] | '*'>> = {
   },
 };
 
-const SUPER_ADMIN_MENUS = new Set([
-  'Schools & Colleges',
-  'System Setting',
-  'Subscription',
-  'Report',
-]);
-
 const CAMPUS_ADMIN_HIDDEN_MENUS = new Set(['Schools & Colleges', 'Subscription']);
 
 const CAMPUS_ADMIN_SYSTEM_CHILDREN_HIDDEN = new Set(['set-institutions']);
+
+/** Platform admins manage institutions/users — not day-to-day campus ops menus. */
+const PLATFORM_ADMIN_MENUS = new Set(['Schools & Colleges', 'Subscription', 'System Setting']);
+
+/** Fallback System Setting children when login payload has none yet. */
+const PLATFORM_SS_FALLBACK = [
+  'set-payment',
+  'set-firebase',
+  'set-front-cms',
+  'set-backup',
+  'set-configurations',
+  'set-meta-data',
+  'set-language',
+];
+
+const CAMPUS_ADMIN_SS_FALLBACK = [
+  'set-general',
+  'set-custom-columns',
+  'set-document-master',
+  'set-meta-data',
+  'set-language',
+  'set-session',
+  'set-institute-times',
+  'set-referral',
+  'set-template',
+  'set-staff-slots',
+  'set-communication',
+  'set-biometric',
+  'set-payment',
+  'set-student-delete',
+  'set-remove-session',
+  'set-logins',
+  'set-roles',
+  'set-backup',
+  'set-disabled-status',
+  'set-users',
+  'set-configurations',
+  'set-student-privilege',
+  'set-staff-privilege',
+];
+
+const STAFF_SS_FALLBACK: Record<string, string[]> = {
+  Teacher: ['set-session', 'set-staff-slots', 'set-communication'],
+  Accountant: ['set-payment', 'set-configurations'],
+  Receptionist: ['set-communication', 'set-general'],
+  Librarian: ['set-general'],
+  'Transport Manager': ['set-general', 'set-communication'],
+  'Hostel Warden': ['set-general', 'set-communication', 'set-session'],
+  'Exam Controller': ['set-session', 'set-configurations'],
+  'Medical Officer': ['set-general', 'set-communication'],
+};
 
 function roleKey(user: AdminUser | null | undefined): string {
   return (user?.role || '').trim();
 }
 
-function allowedMenusForRole(user: AdminUser | null | undefined): Set<string> | 'all-campus' {
+function systemSettingChildrenFor(user: AdminUser | null | undefined): string[] {
+  if (!user) return [];
+  if (Array.isArray(user.systemSettingChildren)) {
+    return user.systemSettingChildren;
+  }
+  if (isInstitutionCreatorUser(user)) return PLATFORM_SS_FALLBACK;
+  if (isInstitutionAdminUser(user)) return CAMPUS_ADMIN_SS_FALLBACK;
+  const role = roleKey(user);
+  if (role === 'Parent' || role === 'Student') return [];
+  return STAFF_SS_FALLBACK[role] || [];
+}
+
+function allowedMenusForRole(
+  user: AdminUser | null | undefined,
+): Set<string> | 'platform' | 'all-campus' {
   if (!user) return new Set();
-  if (isSuperAdminUser(user)) return SUPER_ADMIN_MENUS;
+  // Super Admin / System Admin / System Admin Manager → platform panel only
+  if (isInstitutionCreatorUser(user)) return 'platform';
+  // School/college Admin → campus modules for their institution only
   if (isInstitutionAdminUser(user)) return 'all-campus';
 
   const role = roleKey(user);
 
-  // Prefer explicit role menu map (stable even if DB permissions are stale)
   if (ROLE_SUBMENU_ALLOW[role]) {
-    return new Set(Object.keys(ROLE_SUBMENU_ALLOW[role]));
+    const menus = new Set(Object.keys(ROLE_SUBMENU_ALLOW[role]));
+    if (systemSettingChildrenFor(user).length > 0) {
+      menus.add('System Setting');
+    }
+    return menus;
   }
 
-  // Custom roles: build from permission matrix
   const allowed = new Set<string>();
   for (const [menuName, moduleKey] of Object.entries(MENU_MODULE_MAP)) {
     if (menuName === 'Schools & Colleges') continue;
     if (hasPermission(user, moduleKey, 'view')) {
       allowed.add(menuName);
     }
+  }
+  if (systemSettingChildrenFor(user).length > 0) {
+    allowed.add('System Setting');
   }
   return allowed;
 }
@@ -207,18 +252,23 @@ function childAllowed(
 ): boolean {
   if (!user) return false;
 
-  if (isSuperAdminUser(user)) {
-    const allow = ROLE_SUBMENU_ALLOW['Super Admin']?.[menuName];
-    if (!allow) return false;
-    return allow === '*' || allow.includes(childId);
+  // System Setting children are always role-specific (from DB / fallbacks).
+  if (menuName === 'System Setting') {
+    if (CAMPUS_ADMIN_SYSTEM_CHILDREN_HIDDEN.has(childId) && !isInstitutionCreatorUser(user)) {
+      return false;
+    }
+    const allowed = systemSettingChildrenFor(user);
+    return allowed.includes(childId);
   }
 
-  if (isInstitutionAdminUser(user)) {
-    if (CAMPUS_ADMIN_SYSTEM_CHILDREN_HIDDEN.has(childId)) return false;
+  if (isInstitutionCreatorUser(user)) {
     return true;
   }
 
-  // Parent/Student never see System Setting
+  if (isInstitutionAdminUser(user)) {
+    return true;
+  }
+
   if (isChildScopedUser(user) && menuName === 'System Setting') return false;
 
   const role = roleKey(user);
@@ -227,12 +277,6 @@ function childAllowed(
     return allow === '*' || allow.includes(childId);
   }
 
-  // Roles without explicit submenu map: hide System Setting unless permission says so
-  if (menuName === 'System Setting') {
-    return hasPermission(user, 'system-setting', 'view');
-  }
-
-  // Default: if top-level module is visible, show all its children
   return true;
 }
 
@@ -259,15 +303,21 @@ export function filterMenusForUser<T extends MenuItem>(
     .filter((item) => {
       if (item.children.length === 0) return false;
 
-      if (allowedMenus === 'all-campus') {
+      if (allowedMenus === 'platform') {
+        if (!PLATFORM_ADMIN_MENUS.has(item.name)) return false;
+      } else if (allowedMenus === 'all-campus') {
         if (CAMPUS_ADMIN_HIDDEN_MENUS.has(item.name)) return false;
       } else if (!allowedMenus.has(item.name)) {
         return false;
       }
 
-      // Double-check module permission (except dedicated Super Admin Schools menu)
       const modKey = MENU_MODULE_MAP[item.name];
-      if (modKey && item.name !== 'Schools & Colleges') {
+      if (
+        modKey &&
+        item.name !== 'Schools & Colleges' &&
+        allowedMenus !== 'platform' &&
+        allowedMenus !== 'all-campus'
+      ) {
         if (!hasPermission(user, modKey, 'view')) return false;
       }
 
@@ -287,9 +337,9 @@ export function canAccessView(
 ): boolean {
   if (!user) return false;
   if (viewId === 'dashboard') {
-    return !isSuperAdminUser(user) && !isChildScopedUser(user);
+    return !isChildScopedUser(user);
   }
-  if (isSuperAdminUser(user) && viewId === 'set-institutions') return true;
+  if (isInstitutionCreatorUser(user) && viewId === 'set-institutions') return true;
 
   const filtered = filterMenusForUser(menus, user);
   return filtered.some((m) => m.children.some((c) => c.id === viewId));
@@ -300,7 +350,7 @@ export function firstAllowedView(
   menus: MenuItem[],
 ): string {
   if (!user) return 'dashboard';
-  if (isSuperAdminUser(user)) return 'set-institutions';
+  if (isInstitutionCreatorUser(user)) return 'set-institutions';
 
   const filtered = filterMenusForUser(menus, user);
   if (filtered[0]?.children?.[0]?.id) return filtered[0].children[0].id;

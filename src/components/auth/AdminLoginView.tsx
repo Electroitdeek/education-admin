@@ -18,6 +18,8 @@ export interface AdminUser {
   institutionCode?: string;
   linkedStudentAdmissionNos?: string[];
   permissions?: ModulePermission[];
+  /** System Setting page ids allowed for this role (from DB). */
+  systemSettingChildren?: string[];
 }
 
 interface AdminLoginViewProps {
@@ -25,7 +27,7 @@ interface AdminLoginViewProps {
 }
 
 export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) {
-  const [email, setEmail] = useState('admin@ginopas.edu.in');
+  const [email, setEmail] = useState('admin@einopas.edu.in');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -123,7 +125,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@ginopas.edu.in"
+                  placeholder="admin@einopas.edu.in"
                   className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-[#1a1a1a] outline-none transition focus:border-[#fe4f29] focus:ring-2 focus:ring-[rgba(254,79,41,0.22)]"
                 />
               </div>
@@ -177,22 +179,41 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
             </div>
 
             {!showAllLogins ? (
-              <div className="flex items-center justify-between text-[11px] text-slate-600 font-medium">
-                <span>
-                  Super Admin:{' '}
-                  <strong className="text-slate-900">admin@ginopas.edu.in</strong> /{' '}
-                  <strong className="text-slate-900">Admin@123</strong>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('admin@ginopas.edu.in');
-                    setPassword('Admin@123');
-                  }}
-                  className="font-semibold text-[#fe4f29] hover:underline"
-                >
-                  Fill
-                </button>
+              <div className="space-y-1.5 text-[11px] text-slate-600 font-medium">
+                <div className="flex items-center justify-between gap-2">
+                  <span>
+                    Super Admin:{' '}
+                    <strong className="text-slate-900">admin@einopas.edu.in</strong> /{' '}
+                    <strong className="text-slate-900">Admin@123</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEmail('admin@einopas.edu.in');
+                      setPassword('Admin@123');
+                    }}
+                    className="font-semibold text-[#fe4f29] hover:underline shrink-0"
+                  >
+                    Fill
+                  </button>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span>
+                    System Admin:{' '}
+                    <strong className="text-slate-900">systemadmin@einopas.edu.in</strong> /{' '}
+                    <strong className="text-slate-900">System@123</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEmail('systemadmin@einopas.edu.in');
+                      setPassword('System@123');
+                    }}
+                    className="font-semibold text-[#fe4f29] hover:underline shrink-0"
+                  >
+                    Fill
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="max-h-52 overflow-y-auto rounded-xl border border-slate-100 divide-y divide-slate-50">

@@ -171,8 +171,9 @@ export default function InstitutionsAdminView({ onOpenUsers }: InstitutionsAdmin
               Schools & Colleges
             </h2>
             <p className="text-sm text-slate-700 mt-1 font-medium">
-              Super Admin creates multiple schools/colleges. Each institution Admin can then create
-              Teachers, Accountants, Parents, and other user types for that campus only.
+              System Admin and System Admin Manager manage every school/college from the complete
+              admin panel. Each campus Admin then creates Teachers, Accountants, Parents, and other
+              user types for that campus only.
             </p>
           </div>
           <button

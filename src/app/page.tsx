@@ -79,7 +79,7 @@ import { BATCH4_VIEW_IDS, Batch4ViewRenderer } from '@/components/batch4/Batch4V
 import { BATCH5_VIEW_IDS, Batch5ViewRenderer } from '@/components/batch5/Batch5Views';
 import AccessManagementView from '@/components/system-setting/AccessManagementView';
 import {
-  isSuperAdminUser,
+  isInstitutionCreatorUser,
   isChildScopedUser,
   getDefaultLandingView,
 } from '@/lib/permissions';
@@ -322,37 +322,54 @@ export default function AdminDashboard() {
   const [headerSearchOpen, setHeaderSearchOpen] = useState(false);
   const [headerSearchQuery, setHeaderSearchQuery] = useState('');
 
-  // Dynamic Dashboard Metrics loaded directly from MongoDB database
+  // Dynamic Dashboard Metrics — start at zero; fill from scoped /dashboard/stats
   const [stats, setStats] = useState({
-    todayEnquiries: 6,
-    totalEnquiries: 6,
-    todayFollowUps: 4,
-    totalStudents: 30,
-    studentPresent: 5,
-    monthlyFees: 880000,
-    totalIncome: 2151200,
-    totalExpense: 657420,
-    totalStaff: 10,
-    staffPresent: 7,
-    studentBirthdays: undefined as Array<{ name: string; date: string; avatarBg: string; initials: string }> | undefined,
-    staffBirthdays: undefined as Array<{ name: string; date: string; avatarBg: string; initials: string }> | undefined,
+    todayEnquiries: 0,
+    totalEnquiries: 0,
+    todayFollowUps: 0,
+    totalStudents: 0,
+    studentPresent: 0,
+    monthlyFees: 0,
+    totalIncome: 0,
+    totalExpense: 0,
+    totalStaff: 0,
+    staffPresent: 0,
+    studentBirthdays: [] as Array<{ name: string; date: string; avatarBg: string; initials: string }>,
+    staffBirthdays: [] as Array<{ name: string; date: string; avatarBg: string; initials: string }>,
   });
 
   const fetchStats = async () => {
     try {
-      const res = await fetch(`${API_BASE}/dashboard/stats`);
+      const token = localStorage.getItem('ginopas_admin_token');
+      const res = await fetch(`${API_BASE}/dashboard/stats`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
       if (res.ok) {
         const data = await res.json();
-        setStats((prev) => ({ ...prev, ...data }));
+        setStats({
+          todayEnquiries: Number(data.todayEnquiries) || 0,
+          totalEnquiries: Number(data.totalEnquiries) || 0,
+          todayFollowUps: Number(data.todayFollowUps) || 0,
+          totalStudents: Number(data.totalStudents) || 0,
+          studentPresent: Number(data.studentPresent) || 0,
+          monthlyFees: Number(data.monthlyFees) || 0,
+          totalIncome: Number(data.totalIncome) || 0,
+          totalExpense: Number(data.totalExpense) || 0,
+          totalStaff: Number(data.totalStaff) || 0,
+          staffPresent: Number(data.staffPresent) || 0,
+          studentBirthdays: Array.isArray(data.studentBirthdays) ? data.studentBirthdays : [],
+          staffBirthdays: Array.isArray(data.staffBirthdays) ? data.staffBirthdays : [],
+        });
       }
     } catch {
-      // Keep real totals
+      // Keep current totals
     }
   };
 
   useEffect(() => {
+    if (!authChecked || !adminUser) return;
     fetchStats();
-  }, []);
+  }, [authChecked, adminUser?.id, adminUser?.institutionId]);
 
   useEffect(() => {
     const verifySession = async () => {
@@ -369,7 +386,7 @@ export default function AdminDashboard() {
           const data = await res.json();
           setAdminUser(data.user);
           setActiveView(getDefaultLandingView(data.user));
-          if (isSuperAdminUser(data.user)) {
+          if (isInstitutionCreatorUser(data.user)) {
             setOpenMenu('Schools & Colleges');
           }
         } else {
@@ -812,7 +829,7 @@ export default function AdminDashboard() {
     if (!authChecked || !adminUser) return;
     const campusDashboardOk =
       activeView === 'dashboard' &&
-      !isSuperAdminUser(adminUser) &&
+      !isInstitutionCreatorUser(adminUser) &&
       !isChildScopedUser(adminUser);
     if (campusDashboardOk) return;
     if (canAccessView(adminUser, activeView, menuItems)) return;
@@ -824,60 +841,6 @@ export default function AdminDashboard() {
     // menuItems is static structure; depend on role/view only to avoid loops
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authChecked, adminUser?.id, adminUser?.role, activeView]);
-
-  const studentBirthdays = [
-    {
-      name: 'VIVEK KUMAR GHENGHAT',
-      date: '28th Nov',
-      avatarBg: 'bg-emerald-100 text-emerald-800',
-      initials: 'VK',
-    },
-    {
-      name: 'UTTAM SINGH',
-      date: '29th Nov',
-      avatarBg: 'bg-amber-100 text-amber-800',
-      initials: 'US',
-    },
-    {
-      name: 'ANIKET PATIL',
-      date: '30th Nov',
-      avatarBg: 'bg-indigo-100 text-indigo-800',
-      initials: 'AP',
-    },
-    {
-      name: 'SNEHA PATIL',
-      date: '2nd Dec',
-      avatarBg: 'bg-rose-100 text-rose-800',
-      initials: 'SP',
-    },
-  ];
-
-  const staffBirthdays = [
-    {
-      name: 'DR. K. N. JOSHI',
-      date: '28th Nov',
-      avatarBg: 'bg-sky-100 text-sky-800',
-      initials: 'DK',
-    },
-    {
-      name: 'DR. POOJA SHARMA',
-      date: '29th Nov',
-      avatarBg: 'bg-rose-100 text-rose-800',
-      initials: 'PS',
-    },
-    {
-      name: 'PROF. S. R. DIXIT',
-      date: '30th Nov',
-      avatarBg: 'bg-[#fff1ed] text-[#9a2814]',
-      initials: 'PS',
-    },
-    {
-      name: 'PROF. RAJESH KUMAR',
-      date: '1st Dec',
-      avatarBg: 'bg-amber-100 text-amber-800',
-      initials: 'RK',
-    },
-  ];
 
   if (!authChecked) {
     return (
@@ -896,7 +859,7 @@ export default function AdminDashboard() {
         onLoginSuccess={(user) => {
           setAdminUser(user);
           setActiveView(getDefaultLandingView(user));
-          if (isSuperAdminUser(user)) {
+          if (isInstitutionCreatorUser(user)) {
             setOpenMenu('Schools & Colleges');
           }
         }}
@@ -909,7 +872,7 @@ export default function AdminDashboard() {
       {/* ============================================================== */}
       {/* TOP APP HEADER BAR */}
       {/* ============================================================== */}
-      <header className="h-[68px] mx-3 mt-3 px-4 md:px-5 flex items-center justify-between text-[#1a1a1a] rounded-2xl border border-white/80 bg-white/90 shadow-[0_10px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl">
+      <header className="relative z-50 h-[68px] shrink-0 mx-3 mt-3 px-4 md:px-5 flex items-center justify-between text-[#1a1a1a] rounded-2xl border border-white/80 bg-white/90 shadow-[0_10px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl">
         {/* Left: Institute Emblem & Brand Title */}
         <div className="flex items-center gap-3 min-w-0">
           {/* Hamburger Menu Button - Toggles Sidebar */}
@@ -1464,7 +1427,7 @@ export default function AdminDashboard() {
       {/* ============================================================== */}
       {/* MAIN CONTAINER (SIDEBAR + CONTENT CANVAS) */}
       {/* ============================================================== */}
-      <div className="flex-1 flex overflow-hidden px-3 pb-3 pt-3 gap-3">
+      <div className="relative z-0 flex-1 flex overflow-hidden px-3 pb-3 pt-3 gap-3">
         {/* ============================================================ */}
         {/* LEFT SIDEBAR */}
         {/* ============================================================ */}
@@ -1515,18 +1478,18 @@ export default function AdminDashboard() {
 
           <nav className="flex flex-col gap-1">
             <p className="px-2 pt-1 pb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-700">
-              {isSuperAdminUser(adminUser) ? 'Platform Menu' : 'Campus Menu'}
+              {isInstitutionCreatorUser(adminUser) ? 'Platform Menu' : 'Campus Menu'}
             </p>
-            {!isChildScopedUser(adminUser) && (
+            {/* Campus Dashboard shortcut only — platform admins use Schools & Colleges once in the list below */}
+            {!isChildScopedUser(adminUser) && !isInstitutionCreatorUser(adminUser) && (
             <button
               type="button"
               onClick={() => {
-                setActiveView(isSuperAdminUser(adminUser) ? 'set-institutions' : 'dashboard');
-                setOpenMenu(isSuperAdminUser(adminUser) ? 'Schools & Colleges' : null);
+                setActiveView('dashboard');
+                setOpenMenu(null);
               }}
               className={`w-full rounded-xl px-3 py-2.5 flex items-center justify-between cursor-pointer group transition duration-150 ${
-                activeView === 'dashboard' ||
-                (isSuperAdminUser(adminUser) && activeView === 'set-institutions')
+                activeView === 'dashboard'
                   ? 'bg-[#fe4f29] text-white shadow-md shadow-[#fe4f29]/20'
                   : 'text-slate-900 hover:bg-[#fff1ed]'
               }`}
@@ -1534,27 +1497,19 @@ export default function AdminDashboard() {
               <div className="flex items-center gap-3">
                 <div
                   className={`h-7 w-7 rounded-lg flex items-center justify-center shrink-0 transition ${
-                    activeView === 'dashboard' ||
-                    (isSuperAdminUser(adminUser) && activeView === 'set-institutions')
+                    activeView === 'dashboard'
                       ? 'bg-white/20 text-white'
                       : 'bg-[#fff1ed] text-[#fe4f29]'
                   }`}
                 >
-                  {isSuperAdminUser(adminUser) ? (
-                    <Building2 className="h-3.5 w-3.5" />
-                  ) : (
-                    <LayoutDashboard className="h-3.5 w-3.5" />
-                  )}
+                  <LayoutDashboard className="h-3.5 w-3.5" />
                 </div>
                 <span
                   className={`text-sm font-semibold ${
-                    activeView === 'dashboard' ||
-                    (isSuperAdminUser(adminUser) && activeView === 'set-institutions')
-                      ? 'text-white font-bold'
-                      : 'text-slate-900'
+                    activeView === 'dashboard' ? 'text-white font-bold' : 'text-slate-900'
                   }`}
                 >
-                  {isSuperAdminUser(adminUser) ? 'Schools & Colleges' : 'Dashboard'}
+                  Dashboard
                 </span>
               </div>
             </button>
@@ -1843,18 +1798,19 @@ export default function AdminDashboard() {
             </div>
           ) : (
             <>
-              {isSuperAdminUser(adminUser) ? (
+              {isInstitutionCreatorUser(adminUser) ? (
                 <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#fe4f29]">
                       Platform Overview
                     </p>
                     <h2 className="text-xl font-extrabold text-slate-900 tracking-tight mt-1">
-                      Super Admin Console
+                      Complete Admin Panel
                     </h2>
                     <p className="text-sm text-slate-700 mt-1 font-medium max-w-2xl">
-                      Manage schools and colleges from the left menu. Each campus Admin then manages
-                      their own staff and students.
+                      System Admin and System Admin Manager manage the full admin panel across every
+                      school/college. Campus Admin and other roles stay limited to their own
+                      institution.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -1885,18 +1841,18 @@ export default function AdminDashboard() {
                 </div>
               ) : null}
 
-              {!isSuperAdminUser(adminUser) && (
+              {!isInstitutionCreatorUser(adminUser) && (
               <>
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#fe4f29]">Overview</p>
                   <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
-                    {adminUser.institutionName
-                      ? `${adminUser.institutionName} Dashboard`
-                      : 'Campus Dashboard'}
+                    Campus Dashboard
                   </h2>
                   <p className="text-sm text-slate-700 mt-0.5 font-medium">
-                    Manage staff, students, academics, and campus operations.
+                    {adminUser.institutionName
+                      ? `${adminUser.institutionName} · manage staff, students, academics, and campus operations.`
+                      : 'Manage staff, students, academics, and campus operations.'}
                   </p>
                 </div>
                 <div className="flex flex-col items-end">
@@ -2079,34 +2035,43 @@ export default function AdminDashboard() {
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                         {(birthdayTab === 'student'
-                          ? stats.studentBirthdays || studentBirthdays
-                          : stats.staffBirthdays || staffBirthdays
-                        )
-                          .slice(0, 3)
-                          .map((item, idx) => (
-                            <button
-                              key={idx}
-                              type="button"
-                              onClick={() => {
-                                if (birthdayTab === 'student') {
-                                  setActiveView('student-details');
-                                  setOpenMenu('Student Info');
-                                } else {
-                                  setActiveView('hr-staff');
-                                  setOpenMenu('Human Resource');
-                                }
-                              }}
-                              className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#fff7f4] hover:border-[#ffd5cb] px-3 py-2.5 text-left transition cursor-pointer"
-                            >
-                              <div className={`h-9 w-9 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${item.avatarBg}`}>
-                                {item.initials}
-                              </div>
-                              <div className="min-w-0">
-                                <p className="text-xs font-bold text-slate-900 truncate">{item.name}</p>
-                                <p className="text-[11px] font-semibold text-slate-700">{item.date} · Birthday</p>
-                              </div>
-                            </button>
-                          ))}
+                          ? stats.studentBirthdays
+                          : stats.staffBirthdays
+                        ).length === 0 ? (
+                          <p className="text-xs text-slate-500 font-medium col-span-full py-2">
+                            No upcoming birthdays for this institute yet.
+                          </p>
+                        ) : (
+                          (birthdayTab === 'student'
+                            ? stats.studentBirthdays
+                            : stats.staffBirthdays
+                          )
+                            .slice(0, 3)
+                            .map((item, idx) => (
+                              <button
+                                key={idx}
+                                type="button"
+                                onClick={() => {
+                                  if (birthdayTab === 'student') {
+                                    setActiveView('student-details');
+                                    setOpenMenu('Student Info');
+                                  } else {
+                                    setActiveView('hr-staff');
+                                    setOpenMenu('Human Resource');
+                                  }
+                                }}
+                                className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#fff7f4] hover:border-[#ffd5cb] px-3 py-2.5 text-left transition cursor-pointer"
+                              >
+                                <div className={`h-9 w-9 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${item.avatarBg}`}>
+                                  {item.initials}
+                                </div>
+                                <div className="min-w-0">
+                                  <p className="text-xs font-bold text-slate-900 truncate">{item.name}</p>
+                                  <p className="text-[11px] font-semibold text-slate-700">{item.date} · Birthday</p>
+                                </div>
+                              </button>
+                            ))
+                        )}
                       </div>
                     </div>
                   </>

@@ -6,7 +6,7 @@ import { authFetch } from '@/lib/api';
 import type { RoleItem } from '@/components/system-setting/RolesPermissionView';
 import type { InstitutionRow } from '@/components/system-setting/InstitutionsAdminView';
 import type { AdminUser } from '@/components/auth/AdminLoginView';
-import { isSuperAdminUser } from '@/lib/permissions';
+import { isInstitutionCreatorUser, isPlatformRoleName } from '@/lib/permissions';
 
 type UserRow = {
   _id: string;
@@ -30,7 +30,7 @@ export default function UsersAdminView({
   currentUser = null,
   initialInstitutionId = '',
 }: UsersAdminViewProps) {
-  const isSuper = isSuperAdminUser(currentUser);
+  const isSuper = isInstitutionCreatorUser(currentUser);
   const lockedInstitutionId = !isSuper ? currentUser?.institutionId || '' : '';
 
   const [rows, setRows] = useState<UserRow[]>([]);
@@ -58,9 +58,9 @@ export default function UsersAdminView({
   const roleOptions = useMemo(() => {
     const names = roles
       .map((r) => r.name)
-      .filter((name) => (isSuper ? true : name !== 'Super Admin'));
+      .filter((name) => !isPlatformRoleName(name));
     return names.length ? names : ['Teacher', 'Admin', 'Parent', 'Student'];
-  }, [roles, isSuper]);
+  }, [roles]);
 
   const institutionMap = useMemo(() => {
     const map = new Map<string, InstitutionRow>();
@@ -107,13 +107,24 @@ export default function UsersAdminView({
         isSuper && institutionFilter && institutionFilter !== 'All'
           ? `?institutionId=${encodeURIComponent(institutionFilter)}`
           : '';
-      const requests: Promise<Response>[] = [
-        authFetch(`/users${query}`),
-        authFetch('/roles'),
-      ];
+      const roleScopeId =
+        lockedInstitutionId ||
+        (institutionFilter && institutionFilter !== 'All'
+          ? institutionFilter
+          : form.institutionId || '');
+      const rolesQuery = roleScopeId
+        ? `?institutionId=${encodeURIComponent(roleScopeId)}`
+        : '';
+      const requests: Promise<Response>[] = [authFetch(`/users${query}`)];
       if (isSuper) requests.push(authFetch('/institutions'));
+      if (rolesQuery) requests.push(authFetch(`/roles${rolesQuery}`));
 
-      const [usersRes, rolesRes, institutionsRes] = await Promise.all(requests);
+      const responses = await Promise.all(requests);
+      const usersRes = responses[0];
+      const institutionsRes = isSuper ? responses[1] : undefined;
+      const rolesRes = rolesQuery
+        ? responses[isSuper ? 2 : 1]
+        : undefined;
       if (!usersRes.ok) {
         const err = await usersRes.json().catch(() => ({}));
         throw new Error(err.message || 'Failed to load users');
@@ -121,18 +132,20 @@ export default function UsersAdminView({
       const usersData = await usersRes.json();
       setRows(Array.isArray(usersData) ? usersData : []);
 
-      if (rolesRes.ok) {
+      if (rolesRes?.ok) {
         const rolesData: RoleItem[] = await rolesRes.json();
         setRoles(Array.isArray(rolesData) ? rolesData : []);
         setForm((p) => {
           const allowed = (rolesData || [])
             .map((r) => r.name)
-            .filter((name) => (isSuper ? true : name !== 'Super Admin'));
+            .filter((name) => !isPlatformRoleName(name));
           if (allowed.length && !allowed.includes(p.role)) {
             return { ...p, role: allowed.find((n) => n === 'Teacher') || allowed[0] };
           }
           return p;
         });
+      } else if (!rolesQuery) {
+        setRoles([]);
       }
 
       if (institutionsRes?.ok) {
@@ -153,7 +166,7 @@ export default function UsersAdminView({
     } finally {
       setLoading(false);
     }
-  }, [isSuper, institutionFilter, currentUser]);
+  }, [isSuper, institutionFilter, currentUser, lockedInstitutionId, form.institutionId]);
 
   useEffect(() => {
     void load();
@@ -215,12 +228,12 @@ export default function UsersAdminView({
         .map((v) => v.trim())
         .filter(Boolean);
 
-      const institutionId =
-        form.role === 'Super Admin'
-          ? null
-          : lockedInstitutionId || form.institutionId || null;
+      const platformRole = isPlatformRoleName(form.role);
+      const institutionId = platformRole
+        ? null
+        : lockedInstitutionId || form.institutionId || null;
 
-      if (form.role !== 'Super Admin' && !institutionId) {
+      if (!platformRole && !institutionId) {
         throw new Error('Select a school/college for this user');
       }
 
@@ -412,7 +425,7 @@ export default function UsersAdminView({
             )}
           </div>
 
-          {isSuper && form.role !== 'Super Admin' && (
+          {isSuper && !isPlatformRoleName(form.role) && (
             <div>
               <label className="text-xs font-semibold text-slate-700">School / College</label>
               <select
@@ -564,7 +577,7 @@ export default function UsersAdminView({
                       </td>
                       {isSuper && (
                         <td className="py-3 pr-3 text-xs text-slate-700 font-medium">
-                          {row.role === 'Super Admin'
+                          {isPlatformRoleName(row.role)
                             ? 'Platform'
                             : inst?.name || (row.institutionId ? String(row.institutionId) : '—')}
                         </td>

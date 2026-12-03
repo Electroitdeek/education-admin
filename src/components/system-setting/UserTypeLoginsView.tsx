@@ -4,14 +4,14 @@ import React, { useMemo, useState } from 'react';
 import { Copy, Check, KeyRound, Filter } from 'lucide-react';
 import { DEMO_USER_TYPE_LOGINS } from '@/lib/demo-logins';
 import type { AdminUser } from '@/components/auth/AdminLoginView';
-import { isSuperAdminUser } from '@/lib/permissions';
+import { isInstitutionCreatorUser } from '@/lib/permissions';
 
 interface UserTypeLoginsViewProps {
   currentUser?: AdminUser | null;
 }
 
 export default function UserTypeLoginsView({ currentUser = null }: UserTypeLoginsViewProps) {
-  const isSuper = isSuperAdminUser(currentUser);
+  const isSuper = isInstitutionCreatorUser(currentUser);
   const [roleFilter, setRoleFilter] = useState('All');
   const [copied, setCopied] = useState('');
 

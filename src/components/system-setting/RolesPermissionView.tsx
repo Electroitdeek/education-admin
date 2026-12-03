@@ -18,7 +18,9 @@ import {
   RotateCcw,
   AlertCircle,
 } from 'lucide-react';
-import { API_BASE, authFetch } from '@/lib/api';
+import { authFetch } from '@/lib/api';
+import type { AdminUser } from '@/components/auth/AdminLoginView';
+import { isInstitutionCreatorUser } from '@/lib/permissions';
 
 export interface ModulePermission {
   module: string;
@@ -34,14 +36,23 @@ export interface RoleItem {
   name: string;
   description?: string;
   isSystem: boolean;
+  institutionId?: string | null;
   permissions: ModulePermission[];
   userCount?: number;
   createdAt?: string;
   updatedAt?: string;
 }
 
+type InstitutionOption = {
+  _id: string;
+  name: string;
+  code?: string;
+  type?: string;
+};
+
 interface RolesPermissionViewProps {
   onNavigate?: (viewId: string) => void;
+  currentUser?: AdminUser | null;
 }
 
 const CATEGORIES = [
@@ -88,8 +99,20 @@ const MODULE_CATEGORY_MAP: Record<string, string> = {
   'system-setting': 'System',
 };
 
-export default function RolesPermissionView({ onNavigate }: RolesPermissionViewProps) {
+export default function RolesPermissionView({
+  onNavigate,
+  currentUser = null,
+}: RolesPermissionViewProps) {
+  const isPlatformAdmin = isInstitutionCreatorUser(currentUser);
+  const lockedInstitutionId = !isPlatformAdmin
+    ? currentUser?.institutionId || ''
+    : '';
+
   const [roles, setRoles] = useState<RoleItem[]>([]);
+  const [institutions, setInstitutions] = useState<InstitutionOption[]>([]);
+  const [institutionFilter, setInstitutionFilter] = useState(
+    lockedInstitutionId || '',
+  );
   const [selectedRoleId, setSelectedRoleId] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
@@ -119,11 +142,43 @@ export default function RolesPermissionView({ onNavigate }: RolesPermissionViewP
     setTimeout(() => setFeedbackMsg(null), 4000);
   };
 
-  // Fetch Roles from Backend API
+  useEffect(() => {
+    if (lockedInstitutionId) {
+      setInstitutionFilter(lockedInstitutionId);
+    }
+  }, [lockedInstitutionId]);
+
+  useEffect(() => {
+    if (!isPlatformAdmin) return;
+    void (async () => {
+      const res = await authFetch('/institutions').catch(() => null);
+      if (!res?.ok) return;
+      const data = await res.json().catch(() => []);
+      const rows = Array.isArray(data) ? data : [];
+      setInstitutions(rows);
+      if (!institutionFilter && rows[0]?._id) {
+        setInstitutionFilter(String(rows[0]._id));
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPlatformAdmin]);
+
+  // Fetch Roles from Backend API (scoped by school/college)
   const fetchRoles = useCallback(async (selectId?: string) => {
     setLoading(true);
     try {
-      const res = await authFetch(`${API_BASE}/roles`).catch(() => null);
+      const scopeId = lockedInstitutionId || institutionFilter;
+      if (!scopeId && isPlatformAdmin) {
+        setRoles([]);
+        setSelectedRoleId('');
+        setCurrentPermissions([]);
+        setLoading(false);
+        return;
+      }
+      const query = scopeId
+        ? `?institutionId=${encodeURIComponent(scopeId)}`
+        : '';
+      const res = await authFetch(`/roles${query}`).catch(() => null);
       if (res && res.ok) {
         const data: RoleItem[] = await res.json().catch(() => []);
         setRoles(data);
@@ -134,6 +189,9 @@ export default function RolesPermissionView({ onNavigate }: RolesPermissionViewP
           setSelectedRoleId(target._id);
           setCurrentPermissions(JSON.parse(JSON.stringify(target.permissions || [])));
           setHasChanges(false);
+        } else {
+          setSelectedRoleId('');
+          setCurrentPermissions([]);
         }
       }
     } catch {
@@ -141,7 +199,7 @@ export default function RolesPermissionView({ onNavigate }: RolesPermissionViewP
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [institutionFilter, isPlatformAdmin, lockedInstitutionId]);
 
   useEffect(() => {
     fetchRoles();
@@ -163,7 +221,10 @@ export default function RolesPermissionView({ onNavigate }: RolesPermissionViewP
     return roles.find((r) => r._id === selectedRoleId) || null;
   }, [roles, selectedRoleId]);
 
-  const isSuperAdmin = selectedRole?.name === 'Super Admin';
+  const isSuperAdmin =
+    selectedRole?.name === 'Super Admin' ||
+    selectedRole?.name === 'System Admin' ||
+    selectedRole?.name === 'System Admin Manager';
   const isChildScopedRole =
     selectedRole?.name === 'Parent' || selectedRole?.name === 'Student';
 
@@ -261,7 +322,7 @@ export default function RolesPermissionView({ onNavigate }: RolesPermissionViewP
     }
     setSaving(true);
     try {
-      const res = await authFetch(`${API_BASE}/roles/${selectedRole._id}/reset-permissions`, {
+      const res = await authFetch(`/roles/${selectedRole._id}/reset-permissions`, {
         method: 'POST',
       });
       if (!res.ok) {
@@ -297,7 +358,7 @@ export default function RolesPermissionView({ onNavigate }: RolesPermissionViewP
             }))
           : currentPermissions;
 
-      const res = await authFetch(`${API_BASE}/roles/${selectedRole._id}/permissions`, {
+      const res = await authFetch(`/roles/${selectedRole._id}/permissions`, {
         method: 'PUT',
         body: JSON.stringify({ permissions: payloadPermissions }),
       }).catch(() => null);
@@ -332,12 +393,17 @@ export default function RolesPermissionView({ onNavigate }: RolesPermissionViewP
     }
     setModalError('');
     try {
-      const res = await authFetch(`${API_BASE}/roles`, {
+      const scopeId = lockedInstitutionId || institutionFilter;
+      if (!scopeId) {
+        throw new Error('Select a school/college before creating a role');
+      }
+      const res = await authFetch('/roles', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: newRoleName.trim(),
           description: newRoleDesc.trim(),
+          institutionId: scopeId,
         }),
       }).catch(() => null);
 
@@ -366,7 +432,7 @@ export default function RolesPermissionView({ onNavigate }: RolesPermissionViewP
     }
     setModalError('');
     try {
-      const res = await authFetch(`${API_BASE}/roles/${editRoleId}`, {
+      const res = await authFetch(`/roles/${editRoleId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -401,7 +467,7 @@ export default function RolesPermissionView({ onNavigate }: RolesPermissionViewP
       return;
     }
     try {
-      const res = await authFetch(`${API_BASE}/roles/${role._id}`, {
+      const res = await authFetch(`/roles/${role._id}`, {
         method: 'DELETE',
       }).catch(() => null);
       if (!res) throw new Error('API server unreachable');
@@ -436,8 +502,57 @@ export default function RolesPermissionView({ onNavigate }: RolesPermissionViewP
     });
   }, [currentPermissions, moduleSearch, selectedCategory]);
 
+  const selectedInstitutionLabel = useMemo(() => {
+    if (lockedInstitutionId) {
+      return currentUser?.institutionName || 'Your school/college';
+    }
+    const match = institutions.find((i) => String(i._id) === String(institutionFilter));
+    return match ? `${match.name}${match.type ? ` (${match.type})` : ''}` : 'Select school/college';
+  }, [currentUser?.institutionName, institutionFilter, institutions, lockedInstitutionId]);
+
   return (
     <div className="space-y-4">
+      <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#fe4f29]">
+            Institution Roles
+          </p>
+          <h3 className="text-sm font-extrabold text-slate-900 mt-1">
+            Role permissions are separate for each school/college
+          </h3>
+          <p className="text-xs text-slate-600 font-medium mt-1">
+            Editing permissions here only affects{' '}
+            <span className="font-bold text-slate-800">{selectedInstitutionLabel}</span>.
+          </p>
+        </div>
+        {isPlatformAdmin ? (
+          <div className="min-w-[260px]">
+            <label className="text-[11px] font-bold uppercase tracking-wide text-slate-600">
+              School / College
+            </label>
+            <select
+              value={institutionFilter}
+              onChange={(e) => {
+                setHasChanges(false);
+                setInstitutionFilter(e.target.value);
+              }}
+              className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-800"
+            >
+              <option value="">Select school/college</option>
+              {institutions.map((inst) => (
+                <option key={inst._id} value={inst._id}>
+                  {inst.name} {inst.type ? `(${inst.type})` : ''}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : (
+          <div className="rounded-xl border border-[#ffd5cb] bg-[#fff7f4] px-3 py-2 text-xs font-bold text-[#c9341c]">
+            {selectedInstitutionLabel}
+          </div>
+        )}
+      </div>
+
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-[#fe4f29]" />

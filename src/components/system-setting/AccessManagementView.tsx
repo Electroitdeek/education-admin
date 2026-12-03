@@ -7,7 +7,7 @@ import UsersAdminView from '@/components/system-setting/UsersAdminView';
 import InstitutionsAdminView from '@/components/system-setting/InstitutionsAdminView';
 import UserTypeLoginsView from '@/components/system-setting/UserTypeLoginsView';
 import type { AdminUser } from '@/components/auth/AdminLoginView';
-import { isSuperAdminUser } from '@/lib/permissions';
+import { isInstitutionCreatorUser } from '@/lib/permissions';
 
 type TabKey = 'institutions' | 'types' | 'users' | 'logins';
 
@@ -22,8 +22,8 @@ export default function AccessManagementView({
   onNavigate,
   currentUser = null,
 }: AccessManagementViewProps) {
-  const isSuper = isSuperAdminUser(currentUser);
-  const defaultTab: TabKey = initialTab || (isSuper ? 'institutions' : 'logins');
+  const isPlatformAdmin = isInstitutionCreatorUser(currentUser);
+  const defaultTab: TabKey = initialTab || (isPlatformAdmin ? 'institutions' : 'logins');
   const [tab, setTab] = useState<TabKey>(defaultTab);
   const [focusInstitutionId, setFocusInstitutionId] = useState('');
 
@@ -32,10 +32,10 @@ export default function AccessManagementView({
   }, [initialTab]);
 
   useEffect(() => {
-    if (!isSuper && tab === 'institutions') {
+    if (!isPlatformAdmin && tab === 'institutions') {
       setTab('logins');
     }
-  }, [isSuper, tab]);
+  }, [isPlatformAdmin, tab]);
 
   const tabs = useMemo(() => {
     const items: Array<{
@@ -45,11 +45,11 @@ export default function AccessManagementView({
       icon: typeof Building2;
     }> = [];
 
-    if (isSuper) {
+    if (isPlatformAdmin) {
       items.push({
         key: 'institutions',
         label: 'Schools & Colleges',
-        hint: 'Create multiple schools and colleges, then bootstrap each campus Admin',
+        hint: 'Create and manage every school/college on the platform',
         icon: Building2,
       });
     }
@@ -64,7 +64,7 @@ export default function AccessManagementView({
       {
         key: 'types',
         label: 'User Types & Permissions',
-        hint: isSuper
+        hint: isPlatformAdmin
           ? 'Define global permission matrices for every user type'
           : 'Review/adjust permission matrices your campus can assign',
         icon: ShieldCheck,
@@ -72,15 +72,15 @@ export default function AccessManagementView({
       {
         key: 'users',
         label: 'User Accounts',
-        hint: isSuper
-          ? 'Assign Admins and staff across institutions'
+        hint: isPlatformAdmin
+          ? 'Assign Admins and staff across all schools/colleges'
           : 'Create Teachers, Staff, Parents, Students and other types for your campus',
         icon: Users,
       },
     );
 
     return items;
-  }, [isSuper]);
+  }, [isPlatformAdmin]);
 
   return (
     <div className="space-y-4">
@@ -91,14 +91,14 @@ export default function AccessManagementView({
               Access Control
             </p>
             <h1 className="text-xl font-extrabold text-slate-900 mt-1">
-              {isSuper
-                ? 'Schools, Colleges & User Types'
+              {isPlatformAdmin
+                ? 'Complete Admin Panel — Schools, Colleges & User Types'
                 : 'Campus User Types & Accounts'}
             </h1>
             <p className="text-sm text-slate-700 font-medium mt-1 max-w-3xl">
-              {isSuper
-                ? 'Super Admin owns every school/college. Each campus Admin manages their own staff and parent/student accounts.'
-                : `${currentUser?.institutionName || 'Your school/college'} can create multiple user types and assign permissions for campus operations.`}
+              {isPlatformAdmin
+                ? 'System Admin and System Admin Manager manage the full admin panel across every school/college. Campus Admin and other roles stay limited to their own institution.'
+                : `${currentUser?.institutionName || 'Your school/college'} can create multiple user types and assign permissions for campus operations only.`}
             </p>
           </div>
 
@@ -130,7 +130,7 @@ export default function AccessManagementView({
         </p>
       </div>
 
-      {tab === 'institutions' && isSuper ? (
+      {tab === 'institutions' && isPlatformAdmin ? (
         <InstitutionsAdminView
           onOpenUsers={(institutionId) => {
             setFocusInstitutionId(institutionId);
@@ -141,6 +141,7 @@ export default function AccessManagementView({
         <UserTypeLoginsView currentUser={currentUser} />
       ) : tab === 'types' ? (
         <RolesPermissionView
+          currentUser={currentUser}
           onNavigate={(viewId) => {
             if (viewId === 'set-users') {
               setTab('users');

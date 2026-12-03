@@ -2,51 +2,47 @@ import { AdminUser } from '@/components/auth/AdminLoginView';
 
 export type PermissionAction = 'view' | 'add' | 'edit' | 'delete';
 
-/** Platform-only modules for Super Admin (manages schools/colleges). */
-export const SUPER_ADMIN_MODULES = new Set([
-  'system-setting',
-  'subscription',
-  'reports',
-]);
-
-/** System Setting child pages Super Admin can open. */
-export const SUPER_ADMIN_SETTING_CHILDREN = new Set([
-  'set-institutions',
-  'set-logins',
-  'set-roles',
-  'set-users',
-  'set-backup',
-  'set-configurations',
-  'set-general',
-]);
-
 /** System Setting children campus Admin should not see. */
 export const CAMPUS_HIDDEN_SETTING_CHILDREN = new Set(['set-institutions']);
 
-/** Top-level menus Super Admin is allowed to see. */
-export const SUPER_ADMIN_MENUS = new Set([
-  'Schools & Colleges',
-  'System Setting',
-  'Subscription',
-  'Report',
-]);
+function normalizeRoleName(role?: string | null): string {
+  return String(role || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+}
+
+/** System Admin, System Admin Manager, and Super Admin — full platform admin panel. */
+export function isInstitutionCreatorUser(user: AdminUser | null | undefined): boolean {
+  const role = normalizeRoleName(user?.role);
+  return (
+    role === 'super admin' ||
+    role === 'system admin' ||
+    role === 'systemadmin' ||
+    role === 'system admin manager'
+  );
+}
+
+export function isPlatformRoleName(role?: string | null): boolean {
+  return isInstitutionCreatorUser({ role: role || '' } as AdminUser);
+}
 
 export function isSuperAdminUser(user: AdminUser | null | undefined): boolean {
-  return (user?.role || '').toLowerCase() === 'super admin';
+  return normalizeRoleName(user?.role) === 'super admin';
 }
 
 export function isInstitutionAdminUser(user: AdminUser | null | undefined): boolean {
-  return (user?.role || '').toLowerCase() === 'admin';
+  return normalizeRoleName(user?.role) === 'admin';
 }
 
 export function isCampusOperator(user: AdminUser | null | undefined): boolean {
   if (!user) return false;
-  return !isSuperAdminUser(user);
+  return !isInstitutionCreatorUser(user);
 }
 
 export function getDefaultLandingView(user: AdminUser | null | undefined): string {
-  if (isSuperAdminUser(user)) return 'set-institutions';
-  const role = (user?.role || '').toLowerCase();
+  if (isInstitutionCreatorUser(user)) return 'set-institutions';
+  const role = normalizeRoleName(user?.role);
   if (role === 'parent') return 'student-details';
   if (role === 'student') return 'student-details';
   if (role === 'teacher') return 'student-attendance';
@@ -61,10 +57,9 @@ export function getDefaultLandingView(user: AdminUser | null | undefined): strin
 }
 
 /**
- * Check if the given AdminUser has permission for a specific module and action.
- * Super Admin = platform operator (schools/colleges only).
- * Campus Admin = full campus operations (staff + students).
- * Other roles = permission matrix.
+ * Platform admins = complete admin panel across schools/colleges.
+ * Campus Admin = full operations for their own school/college only.
+ * Other roles = permission matrix for their campus.
  */
 export function hasPermission(
   user: AdminUser | null | undefined,
@@ -73,12 +68,12 @@ export function hasPermission(
 ): boolean {
   if (!user) return false;
 
-  if (isSuperAdminUser(user)) {
-    return SUPER_ADMIN_MODULES.has(moduleKey);
+  if (isInstitutionCreatorUser(user)) {
+    return true;
   }
 
   if (isInstitutionAdminUser(user)) {
-    // Campus Admin manages staff/students/operations; not platform subscription billing
+    // Campus Admin manages own campus; not platform subscription billing
     if (moduleKey === 'subscription') return false;
     return true;
   }
@@ -118,11 +113,17 @@ export function canViewMenu(
 ): boolean {
   if (!user) return false;
 
-  if (isSuperAdminUser(user)) {
-    return SUPER_ADMIN_MENUS.has(menuName);
+  if (isInstitutionCreatorUser(user)) {
+    return (
+      menuName === 'Schools & Colleges' ||
+      menuName === 'Subscription' ||
+      menuName === 'System Setting'
+    );
   }
 
-  // Map menu label quirks
+  // Campus users never see platform-only Schools & Colleges top menu
+  if (menuName === 'Schools & Colleges') return false;
+
   const moduleKey =
     menuName === 'Other programs'
       ? 'other-programs'
@@ -130,14 +131,10 @@ export function canViewMenu(
         ? 'reports'
         : undefined;
 
-  // Campus users never see platform-only Schools & Colleges top menu
-  if (menuName === 'Schools & Colleges') return false;
-
   if (moduleKey) {
     return hasPermission(user, moduleKey, 'view');
   }
 
-  // Fall through — caller also checks MENU_MODULE_MAP
   return true;
 }
 
@@ -148,18 +145,21 @@ export function canViewMenuChild(
 ): boolean {
   if (!user) return false;
 
-  if (isSuperAdminUser(user)) {
-    if (menuName === 'Schools & Colleges') {
-      return ['set-institutions', 'set-logins', 'set-users', 'set-roles'].includes(childId);
-    }
+  if (isInstitutionCreatorUser(user)) {
     if (menuName === 'System Setting') {
-      return SUPER_ADMIN_SETTING_CHILDREN.has(childId);
+      const allowed = user.systemSettingChildren;
+      if (Array.isArray(allowed) && allowed.length > 0) {
+        return allowed.includes(childId);
+      }
+      // Platform fallback — no Schools & Colleges duplicates under System Setting
+      return ![
+        'set-institutions',
+        'set-logins',
+        'set-roles',
+        'set-users',
+      ].includes(childId);
     }
-    if (menuName === 'Subscription') return true;
-    if (menuName === 'Report') {
-      return childId === 'rep-activity' || childId === 'rep-app-login';
-    }
-    return false;
+    return true;
   }
 
   // Campus roles: never manage institutions
@@ -174,7 +174,7 @@ export function canViewMenuChild(
 }
 
 export function isChildScopedUser(user: AdminUser | null | undefined): boolean {
-  const role = (user?.role || '').toLowerCase();
+  const role = normalizeRoleName(user?.role);
   return role === 'parent' || role === 'student';
 }
 
